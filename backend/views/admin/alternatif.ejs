@@ -1,6 +1,6 @@
 <%- include('../partials/admin-start') %>
 <div class="alert alert-light border small"><i class="bi bi-info-circle me-1"></i><%- t('Jawaban alternatif adalah kunci jawaban "kesadaran" untuk <b>Side B</b>. Bila jawaban konseli sama (tidak membedakan huruf besar/kecil) dengan salah satu jawaban di sini, konseli mendapat umpan balik <i>"Anda sadar bahwa…"</i>; bila tidak, konseli diajak merenung.') %></div>
-<%- include('../partials/dt-toolbar', { dt: dt, right: '<a href="<%= basePath %>/admin/alternatif/tambah" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>' + t('Tambah') + '</a>' }) %>
+<%- include('../partials/dt-toolbar', { dt: dt, right: '<a href="' + basePath + '/admin/alternatif/tambah" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>' + t('Tambah') + '</a>' }) %>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
   <%- include('../partials/dt-thead', { dt: dt, actions: true }) %>

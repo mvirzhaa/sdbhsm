@@ -33,3 +33,20 @@ test('BASE_PATH=/sdbhsm menyajikan aset statis dan prefix API 404', async () => 
     else process.env.BASE_PATH = prevBase;
   }
 });
+
+test('semua template EJS dapat dikompilasi tanpa syntax error', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const ejs = require('ejs');
+  const viewsDir = path.join(__dirname, '..', 'views');
+  function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (p.endsWith('.ejs')) {
+        ejs.compile(fs.readFileSync(p, 'utf8'), { filename: p });
+      }
+    }
+  }
+  walk(viewsDir);
+});
