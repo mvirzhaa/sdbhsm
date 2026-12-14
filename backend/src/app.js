@@ -22,7 +22,7 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://*.tile.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://*.basemaps.cartocdn.com', 'https://*.tile.openstreetmap.org'],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com'],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
@@ -33,6 +33,7 @@ app.use(helmet({
       upgradeInsecureRequests: config.isProd ? [] : null,
     },
   },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   crossOriginEmbedderPolicy: false,
   crossOriginResourcePolicy: { policy: 'cross-origin' }, // gambar /uploads dipakai aplikasi mobile
 }));
