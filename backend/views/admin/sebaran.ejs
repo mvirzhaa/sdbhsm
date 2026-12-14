@@ -9,11 +9,14 @@
   <a class="btn btn-outline-secondary ms-auto" href="<%= basePath %>/admin/sebaran.csv?from=<%= f.from %>&to=<%= f.to %>&source=<%= f.source %>"><i class="bi bi-download me-1"></i><%= t('Unduh CSV') %></a>
 </form>
 
+<%
+  var qs = (f.from || f.to || f.source) ? '?' + new URLSearchParams({ from: f.from, to: f.to, source: f.source }).toString() : '';
+%>
 <div class="row g-3 mb-3">
-  <% [['bi-geo-alt','#e3ecf8','#1f4f8f', d.points.length, t('Pengguna di peta')],['bi-check2-circle','#e5f6ec','#1f7a44', d.consent.setuju, t('Konseli mengizinkan lokasi')],['bi-x-circle','#fdecea','#a3241b', d.consent.menolak, t('Konseli menolak')],['bi-hourglass','#fbf3dc','#8a5a00', d.consent.belum, t('Belum memilih')]].forEach(function(c){ %>
-  <div class="col-6 col-xl-3"><div class="stat d-flex gap-3 align-items-center">
-    <span class="ico" style="background:<%= c[1] %>;color:<%= c[2] %>"><i class="bi <%= c[0] %>"></i></span>
-    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= c[4] %></div></div></div></div>
+  <% [['peta','bi-geo-alt','#d7f3e6','#047857', d.points.length, t('Pengguna di peta'), qs],['izin','bi-check2-circle','#d9f0f2','#0f766e', d.consent.setuju, t('Konseli mengizinkan lokasi'), ''],['tolak','bi-x-circle','#fdecea','#a3241b', d.consent.menolak, t('Konseli menolak'), ''],['belum','bi-hourglass','#fbf3dc','#8a5a00', d.consent.belum, t('Belum memilih'), '']].forEach(function(c){ %>
+  <div class="col-6 col-xl-3"><a class="stat-link" href="<%= basePath %>/admin/rincian/<%= c[0] %><%= c[6] %>" title="<%= t('Klik untuk melihat rincian') %>"><div class="stat d-flex gap-3 align-items-center">
+    <span class="ico" style="background:<%= c[2] %>;color:<%= c[3] %>"><i class="bi <%= c[1] %>"></i></span>
+    <div><div class="num"><%= c[4] %></div><div class="lbl"><%= c[5] %></div><div class="hint"><%= t('Lihat rincian') %></div></div><i class="bi bi-chevron-right chev"></i></div></a></div>
   <% }) %>
 </div>
 
@@ -24,13 +27,15 @@
   </div></div>
   <div class="col-xl-4">
     <div class="table-wrap mb-3">
-      <div class="p-3"><h2 class="h6 fw-bold m-0"><%= t('Sebaran per wilayah') %></h2></div>
-      <div class="table-responsive" style="max-height:360px"><table class="table table-sm">
-        <thead><tr><th><%= t('Provinsi') %></th><th><%= t('Kota/Kabupaten') %></th><th class="text-end"><%= t('Jumlah') %></th></tr></thead>
+      <div class="p-3 pb-0"><h2 class="h6 fw-bold m-0"><%= t('Sebaran per wilayah') %></h2></div>
+      <div class="p-3 pb-0"><%- include('../partials/dt-toolbar', { dt: wil }) %></div>
+      <div class="table-responsive"><table class="table table-sm">
+        <%- include('../partials/dt-thead', { dt: wil, actions: false }) %>
         <tbody>
-        <% d.byRegion.forEach(function(r){ %><tr><td><%= r.region === '(belum diketahui)' ? t('(belum diketahui)') : r.region %></td><td><%= r.city === '(belum diketahui)' ? t('(belum diketahui)') : r.city %></td><td class="text-end fw-semibold"><%= r.total %></td></tr><% }) %>
-        <% if (!d.byRegion.length) { %><tr><td colspan="3" class="text-center text-muted py-4"><%= t('Belum ada data lokasi') %></td></tr><% } %>
+        <% wil.rows.forEach(function(r){ %><tr><td><%= wil.text(wil.columns[0], r) %></td><td><%= wil.text(wil.columns[1], r) %></td><td class="text-end fw-semibold"><%= r.total %></td></tr><% }) %>
+        <% if (!wil.rows.length) { %><tr><td colspan="3" class="text-center text-muted py-4"><%= t('Belum ada data lokasi') %></td></tr><% } %>
         </tbody></table></div>
+      <div class="px-3 pb-3"><%- include('../partials/dt-pager', { dt: wil }) %></div>
     </div>
     <div class="panel panel-pad">
       <h2 class="h6 fw-bold"><%= t('Per platform') %></h2>

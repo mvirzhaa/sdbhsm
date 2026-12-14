@@ -59,7 +59,7 @@ export default function SideB() {
                 <Text style={{ marginLeft: 4, color: fb.matched ? C.success : '#8a5a00', fontWeight: '700', fontSize: 12 }}>{t(fb.matched ? 'Sadar' : 'Mari renungkan')}</Text>
               </View>
             </Row>
-            <View style={{ borderLeftWidth: 4, borderLeftColor: fb.matched ? '#2e9e5b' : C.aku, backgroundColor: fb.matched ? '#effaf3' : '#f4f7fc', padding: 14, borderRadius: 8, marginVertical: 10 }}>
+            <View style={{ borderLeftWidth: 4, borderLeftColor: fb.matched ? '#2e9e5b' : C.aku, backgroundColor: fb.matched ? '#effaf3' : '#f0faf5', padding: 14, borderRadius: 8, marginVertical: 10 }}>
               <P style={{ marginBottom: 0 }}>{fb.text}</P>
             </View>
             {fb.media?.type === 'image' && <Image source={{ uri: mediaUrl(fb.media.url) }} style={{ width: imgW, height: imgW * 0.5, borderRadius: 8 }} resizeMode="contain" />}

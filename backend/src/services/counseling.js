@@ -110,7 +110,7 @@ async function answerSideB(user, seq, rawAnswer, lang) {
   if (q.seq > allowedMax) throw new AppError(`Jawab dulu pertanyaan nomor ${allowedMax} pada Side B`, 409);
   const answer = cleanAnswer(rawAnswer);
   const match = await db.one(
-    `SELECT id FROM alternative_answers WHERE question_id = $1 AND lower(btrim(answer_text)) = lower(btrim($2)) LIMIT 1`,
+    `SELECT id FROM alternative_answers WHERE question_id = $1 AND (lower(btrim(answer_text)) = lower(btrim($2)) OR lower(btrim(answer_text_en)) = lower(btrim($2))) LIMIT 1`,
     [q.question_id, answer]
   );
   const matched = Boolean(match);
@@ -161,6 +161,10 @@ async function adminList({ q = '', page = 1, pageSize = 10, lang } = {}) {
   return { rows: await localizeRows(rows, lang), total, page: p, pages, pageSize };
 }
 
+async function adminEvery(lang) {
+  return localizeRows(await db.many(`SELECT * FROM v_answers ORDER BY member_id DESC, seq`), lang);
+}
+
 async function adminAll(lang) {
   return localizeRows(await db.many(`SELECT * FROM v_answers WHERE role='konseli' ORDER BY member_id, seq`), lang);
 }
@@ -179,7 +183,7 @@ async function adminUpdate(id, input) {
   let matched = null;
   if (b) {
     matched = Boolean(await db.one(
-      `SELECT 1 FROM alternative_answers WHERE question_id=$1 AND lower(btrim(answer_text))=lower(btrim($2))`,
+      `SELECT 1 FROM alternative_answers WHERE question_id=$1 AND (lower(btrim(answer_text))=lower(btrim($2)) OR lower(btrim(answer_text_en))=lower(btrim($2)))`,
       [cur.question_id, b]
     ));
   }
@@ -199,5 +203,5 @@ async function adminDelete(id) {
 module.exports = {
   localize, localizeRows, questions, question, questionBySeq, media, answersOf, progress, sideATitle,
   saveSideA, answerSideB, sideBFeedback, resetSideB, resetAll,
-  adminList, adminAll, adminGet, adminUpdate, adminDelete,
+  adminList, adminAll, adminEvery, adminGet, adminUpdate, adminDelete,
 };

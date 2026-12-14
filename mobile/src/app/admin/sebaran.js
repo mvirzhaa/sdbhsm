@@ -24,7 +24,7 @@ export default function AdminSebaran() {
         <H2>{t('Sebaran per wilayah')}</H2>
         {!d.byRegion.length && <Text style={{ color: C.muted }}>{t('Belum ada data lokasi')}</Text>}
         {d.byRegion.map((r, i) => (
-          <Row key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f0ede5' }}>
+          <Row key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#e8f1ec' }}>
             <View style={{ flex: 1 }}>
               <Text style={{ fontWeight: '600' }}>{r.city === '(belum diketahui)' ? t('(belum diketahui)') : r.city}</Text>
               <Text style={{ color: C.muted, fontSize: 12 }}>{r.region === '(belum diketahui)' ? t('(belum diketahui)') : r.region}</Text>

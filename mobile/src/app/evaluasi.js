@@ -25,7 +25,7 @@ export default function Evaluasi() {
         <SideTag side="A" text="EVALUASI SIDE A" />
         <H1 style={{ marginTop: 10, fontSize: 20 }}>{t('Berikut hasil jawaban Anda')}</H1>
         {d.answers.map((a) => (
-          <Row key={a.seq} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f0ede5' }}>
+          <Row key={a.seq} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#e8f1ec' }}>
             <Letter seq={a.seq} letter={a.letter} size={26} />
             <Text style={{ flex: 1, marginLeft: 10, color: C.muted, fontSize: 13 }}>{a.question_text}</Text>
             <Text style={{ flex: 1, fontWeight: '700' }}>{a.answer}</Text>

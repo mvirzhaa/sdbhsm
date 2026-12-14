@@ -27,7 +27,9 @@ async function webLocals(req, res, next) {
     }
     res.locals.appName = config.appName;
     res.locals.basePath = config.basePath;
-    res.locals.url = (p) => (p && typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') ? `${config.basePath}${p}` : p);
+    res.locals.url = (p) => (config.basePath && p && typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') && p !== config.basePath && !p.startsWith(`${config.basePath}/`)
+      ? `${config.basePath}${p}`
+      : p);
     res.locals.path = req.path;
     res.locals.fmtDate = (d) => fmtDate(d, req.lang);
     res.locals.fullName = fullName;

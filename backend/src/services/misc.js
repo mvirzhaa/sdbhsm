@@ -48,7 +48,7 @@ const alternatives = {
   async list({ q = '', page = 1, pageSize = 10, questionId, lang } = {}) {
     const kw = `%${str(q, 100)}%`;
     const params = [kw];
-    let where = `(question_id ILIKE $1 OR question_text ILIKE $1 OR answer_text ILIKE $1)`;
+    let where = `(question_id ILIKE $1 OR question_text ILIKE $1 OR answer_text ILIKE $1 OR answer_text_en ILIKE $1)`;
     if (questionId) { params.push(questionId); where += ` AND question_id = $2`; }
     const total = (await db.one(`SELECT count(*) AS n FROM v_alternative_answers WHERE ${where}`, params)).n;
     const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -59,6 +59,9 @@ const alternatives = {
     );
     return { rows: await require('./counseling').localizeRows(rows, lang), total, page: p, pages, pageSize };
   },
+  async all(lang) {
+    return require('./counseling').localizeRows(await db.many(`SELECT * FROM v_alternative_answers ORDER BY seq, answer_text`), lang);
+  },
   async get(id) {
     const row = await db.one(`SELECT * FROM v_alternative_answers WHERE id = $1`, [id]);
     if (!row) throw new AppError('Jawaban alternatif tidak ditemukan', 404);
@@ -67,29 +70,30 @@ const alternatives = {
   _validate(input) {
     const question_id = str(input.question_id, 5);
     const answer_text = str(input.answer_text, 200);
+    const answer_text_en = str(input.answer_text_en, 200) || null;
     const errors = {};
     if (!/^qu[1-6]$/.test(question_id)) errors.question_id = 'Pilih pertanyaan';
     if (!answer_text) errors.answer_text = 'Jawaban alternatif wajib diisi';
     if (Object.keys(errors).length) throw new AppError('Data belum valid', 422, errors);
-    return { question_id, answer_text };
+    return { question_id, answer_text, answer_text_en };
   },
   async create(input) {
     const d = this._validate(input);
     try {
-      return await db.one(`INSERT INTO alternative_answers (question_id, answer_text) VALUES ($1,$2) RETURNING *`, [d.question_id, d.answer_text]);
+      return await db.one(`INSERT INTO alternative_answers (question_id, answer_text, answer_text_en) VALUES ($1,$2,$3) RETURNING *`, [d.question_id, d.answer_text, d.answer_text_en]);
     } catch (e) {
-      if (e.code === '23505') throw new AppError('Jawaban alternatif tersebut sudah ada', 409, { answer_text: 'Sudah ada' });
+      if (e.code === '23505') throw new AppError('Jawaban alternatif tersebut sudah ada', 409, { answer_text: 'Sudah ada', answer_text_en: 'Sudah ada' });
       throw e;
     }
   },
   async update(id, input) {
     const d = this._validate(input);
     try {
-      const row = await db.one(`UPDATE alternative_answers SET question_id=$1, answer_text=$2 WHERE id=$3 RETURNING *`, [d.question_id, d.answer_text, id]);
+      const row = await db.one(`UPDATE alternative_answers SET question_id=$1, answer_text=$2, answer_text_en=$3 WHERE id=$4 RETURNING *`, [d.question_id, d.answer_text, d.answer_text_en, id]);
       if (!row) throw new AppError('Jawaban alternatif tidak ditemukan', 404);
       return row;
     } catch (e) {
-      if (e.code === '23505') throw new AppError('Jawaban alternatif tersebut sudah ada', 409, { answer_text: 'Sudah ada' });
+      if (e.code === '23505') throw new AppError('Jawaban alternatif tersebut sudah ada', 409, { answer_text: 'Sudah ada', answer_text_en: 'Sudah ada' });
       throw e;
     }
   },

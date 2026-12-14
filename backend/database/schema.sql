@@ -90,6 +90,10 @@ CREATE TABLE IF NOT EXISTS alternative_answers (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_alt_answer
   ON alternative_answers (question_id, lower(btrim(answer_text)));
+-- v2.2: satu baris memuat jawaban Indonesia (answer_text) dan Inggris (answer_text_en, opsional)
+ALTER TABLE alternative_answers ADD COLUMN IF NOT EXISTS answer_text_en VARCHAR(200);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_alt_answer_en
+  ON alternative_answers (question_id, lower(btrim(answer_text_en))) WHERE answer_text_en IS NOT NULL;
 
 -- ---------------------------------------------------------------------
 -- 4. answers  (dulu: tbl_answer) - jawaban konseli Side A & Side B
@@ -167,7 +171,7 @@ JOIN questions q ON q.question_id = a.question_id
 JOIN users u     ON u.member_id   = a.member_id;
 
 CREATE OR REPLACE VIEW v_alternative_answers AS
-SELECT aa.id, aa.question_id, q.seq, q.question_text, aa.answer_text
+SELECT aa.id, aa.question_id, q.seq, q.question_text, aa.answer_text, aa.answer_text_en
 FROM alternative_answers aa
 JOIN questions q ON q.question_id = aa.question_id;
 
@@ -228,5 +232,33 @@ ALTER TABLE questions ADD COLUMN IF NOT EXISTS question_text_en    VARCHAR(200);
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS feedback_match_en   TEXT;
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS feedback_reflect_en TEXT;
 ALTER TABLE users     ADD COLUMN IF NOT EXISTS preferred_lang      VARCHAR(2) NOT NULL DEFAULT 'id' CHECK (preferred_lang IN ('id', 'en'));
+
+-- ---------------------------------------------------------------------
+-- 11. Konten halaman yang dikelola admin (evaluasi Side A, perbandingan,
+--     muhasabah, tentang). Teks memakai penanda **tebal**, *miring*, {a1}..{a6}.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS content_blocks (
+  id          SERIAL PRIMARY KEY,
+  section     VARCHAR(12) NOT NULL CHECK (section IN ('evaluasi', 'banding', 'muhasabah', 'tentang')),
+  position    INTEGER     NOT NULL DEFAULT 0,
+  type        VARCHAR(10) NOT NULL CHECK (type IN ('heading', 'text', 'image', 'youtube')),
+  seq         SMALLINT    CHECK (seq BETWEEN 1 AND 6),
+  letter      VARCHAR(2),
+  body_id     TEXT,
+  body_en     TEXT,
+  url         TEXT,
+  caption_id  VARCHAR(255),
+  caption_en  VARCHAR(255),
+  active      BOOLEAN     NOT NULL DEFAULT TRUE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_content_blocks_section ON content_blocks (section, position);
+
+CREATE TABLE IF NOT EXISTS content_settings (
+  key       VARCHAR(50) PRIMARY KEY,
+  value_id  TEXT,
+  value_en  TEXT
+);
 
 COMMIT;

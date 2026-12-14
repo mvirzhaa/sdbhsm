@@ -16,6 +16,9 @@ const db = require('../src/db');
   await db.query(fs.readFileSync(path.join(dir, 'seed.sql'), 'utf8'));
   console.log('✔ Data master (pertanyaan, jawaban alternatif) dimasukkan');
 
+  const seeded = await require('../src/services/content').seedIfEmpty();
+  console.log(seeded ? '✔ Konten evaluasi/muhasabah dimasukkan' : '✔ Konten halaman sudah ada (tidak ditimpa)');
+
   const { ADMIN_USERNAME, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME } = process.env;
   if (ADMIN_USERNAME && ADMIN_EMAIL && ADMIN_PASSWORD) {
     const [first, ...rest] = (ADMIN_NAME || 'Admin SDBHSM').split(' ');

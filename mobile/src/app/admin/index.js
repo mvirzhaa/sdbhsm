@@ -17,9 +17,9 @@ export default function AdminHome() {
   if (!user || user.role !== 'admin') return <Redirect href="/" />;
   if (!s) return <Loading />;
   const stats = [
-    ['people-outline', '#e3ecf8', '#1f4f8f', s.konseli, 'Konseli terdaftar'],
+    ['people-outline', '#d7f3e6', '#047857', s.konseli, 'Konseli terdaftar'],
     ['journal-outline', '#fdecdf', '#a24a12', s.peserta, 'Ikut konseling'],
-    ['flag-outline', '#e5f6ec', '#1f7a44', s.selesai_b, 'Selesai A & B'],
+    ['flag-outline', '#d9f0f2', '#0f766e', s.selesai_b, 'Selesai A & B'],
     ['chatbubbles-outline', '#fbf3dc', '#8a5a00', s.testimoni, 'Testimoni'],
   ];
   const menu = [
@@ -44,7 +44,7 @@ export default function AdminHome() {
             <Letter seq={q.seq} letter={q.letter} size={26} />
             <View style={{ flex: 1, marginLeft: 10 }}>
               <View style={[st.bar, { width: `${(q.side_a / max) * 100}%`, backgroundColor: '#ed7d31' }]} />
-              <View style={[st.bar, { width: `${(q.side_b / max) * 100}%`, backgroundColor: '#4472c4' }]} />
+              <View style={[st.bar, { width: `${(q.side_b / max) * 100}%`, backgroundColor: '#10b981' }]} />
               <View style={[st.bar, { width: `${(q.sadar / max) * 100}%`, backgroundColor: '#70ad47' }]} />
             </View>
             <Text style={{ width: 70, textAlign: 'right', fontSize: 12, color: C.muted }}>{q.side_a}/{q.side_b}/{q.sadar}</Text>

@@ -6,8 +6,11 @@
       <select class="form-select <%= errors.question_id ? 'is-invalid' : '' %>" id="qid" name="question_id">
         <% qs.forEach(function(x){ %><option value="<%= x.question_id %>" <%= old.question_id === x.question_id ? 'selected' : '' %>><%= x.letter %> - <%= x.question_text %></option><% }) %>
       </select><div class="invalid-feedback"><%= t(errors.question_id) %></div></div>
-    <div class="mb-3"><label class="form-label" for="ans"><%= t('Jawaban alternatif') %></label>
+    <div class="mb-3"><label class="form-label" for="ans"><%= t('Jawaban alternatif (Indonesia)') %></label>
       <input class="form-control <%= errors.answer_text ? 'is-invalid' : '' %>" id="ans" name="answer_text" value="<%= old.answer_text || '' %>" maxlength="200" placeholder="<%= t('mis. Hamba Allah') %>"><div class="invalid-feedback"><%= t(errors.answer_text) %></div></div>
+    <div class="mb-3"><label class="form-label" for="ansen"><%= t('Jawaban alternatif (Inggris)') %> <span class="text-muted fw-normal small"><%= t('(opsional)') %></span></label>
+      <input class="form-control <%= errors.answer_text_en ? 'is-invalid' : '' %>" id="ansen" name="answer_text_en" value="<%= old.answer_text_en || '' %>" maxlength="200" placeholder="<%= t('mis. Servant Of Allah') %>"><div class="invalid-feedback"><%= t(errors.answer_text_en) %></div>
+      <div class="form-text"><%= t('Peserta dianggap "sadar" bila jawabannya sama dengan isian Indonesia atau Inggris, tanpa membedakan huruf besar/kecil.') %></div></div>
     <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= t('Simpan') %></button><a class="btn btn-outline-secondary" href="<%= basePath %>/admin/alternatif"><%= t('Batal') %></a></div>
   </form>
 </div>

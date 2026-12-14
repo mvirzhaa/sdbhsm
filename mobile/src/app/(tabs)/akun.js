@@ -75,7 +75,7 @@ const st = StyleSheet.create({
   avatarT: { color: '#fff', fontSize: 26, fontWeight: '800' },
   role: { color: C.gold, fontWeight: '700', fontSize: 11, letterSpacing: 1.4 },
   name: { fontSize: 20, fontWeight: '800', color: C.navy },
-  row: { flexDirection: 'row', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#f0ede5' },
+  row: { flexDirection: 'row', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#e8f1ec' },
   k: { width: 120, color: C.muted },
   v: { flex: 1, color: C.ink, fontWeight: '500' },
 });

@@ -37,6 +37,19 @@ test('alur konseli lewat API', { skip: !url && 'TEST_DATABASE_URL tidak diisi' }
     const no = await call('/counseling/side-b/2', { method: 'POST', token, body: { answer: 'Bogor' } });
     assert.strictEqual(no.json.data.matched, false);
 
+    // Jawaban alternatif satu baris (ID + EN): jawaban Inggris juga dianggap "sadar"
+    await db.query(`INSERT INTO alternative_answers (question_id, answer_text, answer_text_en) VALUES ('qu3', 'Tes Indonesia', 'Test English')`);
+    const altEn = await call('/counseling/side-b/3', { method: 'POST', token, body: { answer: 'test english' } });
+    assert.strictEqual(altEn.json.data.matched, true);
+    await db.query(`DELETE FROM alternative_answers WHERE answer_text = 'Tes Indonesia'`);
+
+    // Konten evaluasi dari basis data, dua bahasa, jawaban peserta disisipkan tebal & di-escape
+    const evId = await call('/counseling/evaluation', { token });
+    const evEn = await call('/counseling/evaluation', { token, lang: 'en' });
+    assert.ok(evId.json.data.blocks.some((b) => b.type === 'heading' && b.text === 'Siapakah Anda?'));
+    assert.ok(evEn.json.data.blocks.some((b) => b.type === 'heading' && b.text === 'Who are you?'));
+    assert.ok(evEn.json.data.blocks.some((b) => b.html && b.html.includes('<b>Jawaban 1</b>')));
+
     const forbidden = await call('/admin/stats', { token });
     assert.strictEqual(forbidden.status, 403);
 

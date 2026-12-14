@@ -38,7 +38,7 @@
       <div class="panel panel-pad h-100">
         <div class="eyebrow"><%= t('Tentang') %></div>
         <h2 class="h4 page-title mb-3"><%= t('Apa itu SDBHSM?') %></h2>
-        <% about.forEach(function(p){ %><p><%= p %></p><% }) %>
+        <% about.forEach(function(p){ %><p><%- p %></p><% }) %>
         <div class="slogan-grid mt-3">
           <% qs.forEach(function(q){ %>
             <div class="slogan"><span class="letter sm l<%= q.seq %>"><%= q.letter %></span><span class="small"><%= q.question_text %></span></div>

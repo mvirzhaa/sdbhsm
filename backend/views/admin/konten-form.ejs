@@ -1,0 +1,51 @@
+<%- include('../partials/admin-start') %>
+<% var o = old || {}; var err = errors || {}; var action = mode === 'edit' ? '/admin/konten/blok/' + b.id + '/edit' : '/admin/konten/' + section + '/tambah'; %>
+<div class="panel panel-pad" style="max-width:900px">
+  <div class="mb-3"><span class="badge text-bg-light border"><%= t(sections[section].label) %></span> <span class="badge text-bg-primary"><%= t(typeLabel[type]) %></span></div>
+  <form method="post" action="<%= url(action) %>" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="type" value="<%= type %>">
+    <% if (type === 'heading') { %>
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3"><label class="form-label" for="seq"><%= t('Nomor pertanyaan') %></label>
+          <select class="form-select <%= err.seq ? 'is-invalid' : '' %>" id="seq" name="seq"><% [1,2,3,4,5,6].forEach(function(n){ %><option value="<%= n %>" <%= Number(o.seq) === n ? 'selected' : '' %>><%= n %></option><% }) %></select><div class="invalid-feedback"><%= t(err.seq) %></div></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="letter"><%= t('Huruf') %></label>
+          <input class="form-control <%= err.letter ? 'is-invalid' : '' %>" id="letter" name="letter" maxlength="1" value="<%= o.letter || '' %>"><div class="invalid-feedback"><%= t(err.letter) %></div></div>
+      </div>
+    <% } %>
+    <% if (type === 'heading' || type === 'text') { %>
+      <div class="row g-3">
+        <div class="col-lg-6"><label class="form-label fw-semibold" for="bid"><%= t('Indonesia') %></label>
+          <% if (type === 'heading') { %><input class="form-control <%= err.body_id ? 'is-invalid' : '' %>" id="bid" name="body_id" value="<%= o.body_id || '' %>">
+          <% } else { %><textarea class="form-control <%= err.body_id ? 'is-invalid' : '' %>" id="bid" name="body_id" rows="9" data-md><%= o.body_id || '' %></textarea><% } %>
+          <div class="invalid-feedback"><%= t(err.body_id) %></div></div>
+        <div class="col-lg-6"><label class="form-label fw-semibold" for="ben"><%= t('Inggris') %> <span class="text-muted fw-normal small"><%= t('(opsional; kosong = memakai teks Indonesia)') %></span></label>
+          <% if (type === 'heading') { %><input class="form-control" id="ben" name="body_en" value="<%= o.body_en || '' %>">
+          <% } else { %><textarea class="form-control" id="ben" name="body_en" rows="9" data-md><%= o.body_en || '' %></textarea><% } %></div>
+      </div>
+      <% if (type === 'text') { %>
+      <div class="form-text mt-2 mb-3"><%- t('Penulisan: <code>**tebal**</code>, <code>*miring*</code>, baris baru = pindah baris.') %>
+        <% if (section === 'evaluasi') { %><%- t('Jawaban peserta disisipkan otomatis (dicetak tebal): ') %>
+          <% [1,2,3,4,5,6].forEach(function(n){ %><button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" data-insert="{a<%= n %>}" title="<%= t('Sisipkan jawaban Side A nomor') %> <%= n %>">{a<%= n %>}</button> <% }) %><% } %>
+      </div>
+      <% } %>
+    <% } %>
+    <% if (type === 'image' || type === 'youtube') { %>
+      <div class="mb-3"><label class="form-label fw-semibold" for="url"><%= t(type === 'image' ? 'Alamat gambar' : 'Tautan atau ID video YouTube') %></label>
+        <div class="input-group">
+          <input class="form-control <%= err.url ? 'is-invalid' : '' %>" id="url" name="url" value="<%= o.url || '' %>" placeholder="<%= type === 'image' ? '/uploads/img/... atau https://...' : 'https://www.youtube.com/watch?v=...' %>">
+          <% if (type === 'image') { %><label class="btn btn-outline-secondary mb-0"><i class="bi bi-upload me-1"></i><%= t('Unggah') %><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden data-upload-target="url" data-upload-url="<%= basePath %>/admin/konten/unggah"></label><% } %>
+          <div class="invalid-feedback"><%= t(err.url) %></div>
+        </div>
+        <% if (type === 'image') { %><div class="form-text"><%= t('Unggah PNG/JPG/WEBP/GIF (maksimal 3 MB) atau isi alamat gambar.') %> <span data-upload-status class="ms-1"></span></div><div class="mt-2"><img id="urlPreview" src="<%= url(o.url || '') %>" alt="" style="max-height:140px;border-radius:6px;<%= o.url ? '' : 'display:none' %>"></div>
+        <% } else { %><div class="form-text"><%= t('Tempel tautan video apa saja (watch, youtu.be, embed, shorts); ID akan diambil otomatis.') %></div><% if (o.url && /^[\w-]{11}$/.test(o.url)) { %><div class="mt-2"><img src="https://i.ytimg.com/vi/<%= o.url %>/mqdefault.jpg" alt="" style="max-height:100px;border-radius:6px"></div><% } %><% } %>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6"><label class="form-label" for="cid"><%= t('Keterangan (Indonesia)') %></label><input class="form-control" id="cid" name="caption_id" value="<%= o.caption_id || '' %>"></div>
+        <div class="col-md-6"><label class="form-label" for="cen"><%= t('Keterangan (Inggris)') %></label><input class="form-control" id="cen" name="caption_en" value="<%= o.caption_en || '' %>"></div>
+      </div>
+    <% } %>
+    <div class="form-check form-switch mb-4"><input class="form-check-input" type="checkbox" role="switch" id="act" name="active" <%= o.active === false ? '' : 'checked' %>><label class="form-check-label" for="act"><%= t('Tampilkan ke peserta') %></label></div>
+    <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= t('Simpan') %></button><a class="btn btn-outline-secondary" href="<%= basePath %>/admin/konten/<%= section %>"><%= t('Batal') %></a></div>
+  </form>
+</div>
+<%- include('../partials/admin-end') %>

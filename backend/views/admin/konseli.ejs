@@ -1,16 +1,10 @@
 <%- include('../partials/admin-start') %>
-<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
-  <%- include('../partials/search', { action: '/admin/konseli', q: q, placeholder: t('Cari nama, email, kontak…'), extraHtml: '<select name="role" class="form-select" style="width:auto"><option value="">' + t('Semua peran') + '</option><option value="konseli"' + (role==='konseli'?' selected':'') + '>' + t('Konseli') + '</option><option value="admin"' + (role==='admin'?' selected':'') + '>Admin</option></select>' }) %>
-  <div class="d-flex gap-2">
-    <a href="<%= basePath %>/admin/cetak/konseli" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i><%= t('Cetak') %></a>
-    <a href="<%= basePath %>/admin/konseli/tambah" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i><%= t('Tambah') %></a>
-  </div>
-</div>
+<%- include('../partials/dt-toolbar', { dt: dt, right: '<a href="<%= basePath %>/admin/cetak/konseli" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>' + t('Cetak') + '</a><a href="<%= basePath %>/admin/konseli/tambah" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>' + t('Tambah') + '</a>' }) %>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
-  <thead><tr><th><%= t('Nama') %></th><th><%= t('Username') %></th><th><%= t('Email') %></th><th><%= t('Kontak') %></th><th><%= t('Peran') %></th><th class="text-end"><%= t('Aksi') %></th></tr></thead>
+  <%- include('../partials/dt-thead', { dt: dt, actions: true }) %>
   <tbody>
-  <% data.rows.forEach(function(r){ %>
+  <% dt.rows.forEach(function(r){ %>
     <tr>
       <td class="fw-semibold"><%= r.firstname %> <%= r.lastname %><% if (!r.is_active) { %> <span class="badge text-bg-secondary"><%= t('nonaktif') %></span><% } %></td>
       <td><%= r.username %></td><td><%= r.email %></td><td><%= r.contact || '-' %></td>
@@ -23,8 +17,8 @@
       </td>
     </tr>
   <% }) %>
-  <% if (!data.rows.length) { %><tr><td colspan="6" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
+  <% if (!dt.rows.length) { %><tr><td colspan="6" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
   </tbody>
 </table></div></div>
-<%- include('../partials/pager', { data: data, base: '/admin/konseli', extra: '&q=' + encodeURIComponent(q) + '&role=' + role }) %>
+<%- include('../partials/dt-pager', { dt: dt }) %>
 <%- include('../partials/admin-end') %>

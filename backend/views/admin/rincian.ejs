@@ -1,0 +1,17 @@
+<%- include('../partials/admin-start') %>
+<div class="mb-3"><a class="btn btn-sm btn-outline-secondary" href="<%= url(back) %>"><i class="bi bi-arrow-left me-1"></i><%= t('Kembali') %></a></div>
+<%- include('../partials/dt-toolbar', { dt: dt }) %>
+<div class="table-wrap"><div class="table-responsive">
+<table class="table table-hover align-middle">
+  <%- include('../partials/dt-thead', { dt: dt, actions: false }) %>
+  <tbody>
+  <% dt.rows.forEach(function(r){ %><tr>
+    <% dt.columns.filter(function(c){ return !c.hidden; }).forEach(function(c){ var v = dt.text(c, r); %>
+      <td class="<%= c.type === 'number' ? 'text-end' : '' %> <%= c.type === 'date' ? 'small text-muted text-nowrap' : '' %>"><% if (c.href) { %><a class="fw-semibold" href="<%= url(c.href(r)) %>"><%= v %></a><% } else { %><%= v %><% } %></td>
+    <% }) %>
+  </tr><% }) %>
+  <% if (!dt.rows.length) { %><tr><td colspan="<%= dt.columns.filter(function(c){ return !c.hidden; }).length %>" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
+  </tbody>
+</table></div></div>
+<%- include('../partials/dt-pager', { dt: dt }) %>
+<%- include('../partials/admin-end') %>

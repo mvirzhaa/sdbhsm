@@ -1,0 +1,51 @@
+<%- include('../partials/admin-start') %>
+<ul class="nav nav-pills mb-3 flex-wrap gap-1">
+  <% Object.keys(sections).forEach(function(k){ %><li class="nav-item"><a class="nav-link <%= k === section ? 'active' : '' %>" href="<%= basePath %>/admin/konten/<%= k %>"><%= t(sections[k].label) %></a></li><% }) %>
+</ul>
+<div class="alert alert-light border small">
+  <i class="bi bi-info-circle me-1"></i><%- t('Setiap blok punya isian <b>Indonesia</b> dan <b>Inggris</b>. Bila isian Inggris dikosongkan, peserta berbahasa Inggris melihat teks Indonesia. Urutan blok = urutan tampil. Blok yang dinonaktifkan tidak ditampilkan ke peserta.') %>
+</div>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+  <a class="btn btn-outline-primary" href="<%= basePath %>/admin/konten/pratinjau/<%= section %>"><i class="bi bi-eye me-1"></i><%= t('Pratinjau') %></a>
+  <div class="d-flex flex-wrap gap-2">
+    <% sections[section].types.forEach(function(tp){ %><a class="btn btn-primary" href="<%= basePath %>/admin/konten/<%= section %>/tambah?type=<%= tp %>"><i class="bi bi-plus-lg me-1"></i><%= t(typeLabel[tp]) %></a><% }) %>
+  </div>
+</div>
+<%- include('../partials/dt-toolbar', { dt: dt }) %>
+<div class="table-wrap"><div class="table-responsive">
+<table class="table table-hover align-middle">
+  <%- include('../partials/dt-thead', { dt: dt, actions: true }) %>
+  <tbody>
+  <% dt.rows.forEach(function(r){ var idTxt = dt.cell('isi_id', r); var hasEn = !!dt.cell('isi_en', r); %>
+    <tr id="blok-<%= r.id %>" class="<%= r.active ? '' : 'text-muted' %>">
+      <td><%= r.no %></td>
+      <td class="text-nowrap"><% if (r.type === 'heading') { %><span class="letter sm l<%= r.seq %>"><%= r.letter %></span> <% } %><span class="badge text-bg-light border"><%= t(typeLabel[r.type]) %></span>
+        <% if (r.type === 'youtube') { %><div><a class="small" href="https://www.youtube.com/watch?v=<%= r.url %>" target="_blank" rel="noopener"><%= r.url %></a></div><% } %>
+        <% if (r.type === 'image') { %><div><img src="<%= url(r.url) %>" alt="" style="height:36px;border-radius:4px"></div><% } %></td>
+      <td style="max-width:26rem"><div class="text-truncate" style="max-width:26rem" title="<%= idTxt %>"><%= idTxt %></div></td>
+      <td><% if (hasEn) { %><span class="badge text-bg-success"><%= t('Terisi') %></span><% } else { %><span class="badge text-bg-secondary"><%= t('Kosong') %></span><% } %></td>
+      <td><form method="post" action="<%= basePath %>/admin/konten/blok/<%= r.id %>/aktif"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="active" value="<%= r.active ? '0' : '1' %>">
+        <button class="btn btn-sm <%= r.active ? 'btn-success' : 'btn-outline-secondary' %>" title="<%= t(r.active ? 'Klik untuk menonaktifkan' : 'Klik untuk mengaktifkan') %>"><%= t(r.active ? 'Aktif' : 'Nonaktif') %></button></form></td>
+      <td class="text-end text-nowrap">
+        <% ['naik','turun'].forEach(function(d){ %><form class="d-inline" method="post" action="<%= basePath %>/admin/konten/blok/<%= r.id %>/geser"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="dir" value="<%= d %>">
+          <button class="btn btn-sm btn-outline-secondary" <%= (d === 'naik' && r.no === 1) || (d === 'turun' && r.no === dt.allCount) ? 'disabled' : '' %> title="<%= t(d === 'naik' ? 'Naikkan' : 'Turunkan') %>"><i class="bi bi-arrow-<%= d === 'naik' ? 'up' : 'down' %>"></i></button></form><% }) %>
+        <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/konten/blok/<%= r.id %>/edit" title="<%= t('Ubah') %>"><i class="bi bi-pencil"></i></a>
+        <form class="d-inline" method="post" action="<%= basePath %>/admin/konten/blok/<%= r.id %>/hapus" data-confirm="Hapus blok ini?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger" title="<%= t('Hapus') %>"><i class="bi bi-trash"></i></button></form></td>
+    </tr>
+  <% }) %>
+  <% if (!dt.rows.length) { %><tr><td colspan="6" class="text-center text-muted py-4"><%= t(dt.allCount ? 'Tidak ada data' : 'Belum ada blok. Tambahkan dengan tombol di atas.') %></td></tr><% } %>
+  </tbody>
+</table></div></div>
+<%- include('../partials/dt-pager', { dt: dt }) %>
+<% if (author) { %>
+<form method="post" action="<%= basePath %>/admin/konten/pengaturan" class="panel panel-pad mt-4" style="max-width:640px">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h2 class="h6 fw-bold"><%= t('Nama penulis muhasabah') %></h2>
+  <div class="row g-2 mb-2">
+    <div class="col-md-6"><label class="form-label small" for="aid"><%= t('Indonesia') %></label><input class="form-control" id="aid" name="author_id" value="<%= author.value_id || '' %>"></div>
+    <div class="col-md-6"><label class="form-label small" for="aen"><%= t('Inggris (opsional)') %></label><input class="form-control" id="aen" name="author_en" value="<%= author.value_en || '' %>"></div>
+  </div>
+  <button class="btn btn-outline-primary btn-sm"><i class="bi bi-save me-1"></i><%= t('Simpan') %></button>
+</form>
+<% } %>
+<%- include('../partials/admin-end') %>

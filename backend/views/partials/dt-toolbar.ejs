@@ -1,0 +1,27 @@
+<%# params: dt, right (HTML tombol aksi tambahan, opsional) %>
+<% var own = { q: 1, page: 1, ps: 1, format: 1, d_from: 1, d_to: 1 }; dt.filters.forEach(function(f){ own['f_' + f.key] = 1; }); var rightHtml = typeof right !== 'undefined' ? right : ''; %>
+<form class="dt-bar d-flex flex-wrap gap-2 align-items-end mb-3" method="get" action="<%= dt.base %>">
+  <% Object.keys(dt.query).forEach(function(k){ if (!own[k] && dt.query[k] !== '' && !Array.isArray(dt.query[k])) { %><input type="hidden" name="<%= k %>" value="<%= dt.query[k] %>"><% } }) %>
+  <div><span class="dt-label"><%= t('Cari') %></span>
+    <div class="input-group" style="max-width:300px"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" type="search" name="q" value="<%= dt.q %>" placeholder="<%= t('Cari…') %>" aria-label="<%= t('Cari') %>"></div></div>
+  <% dt.filters.forEach(function(f){ %>
+    <div><span class="dt-label"><%= t(f.label) %></span>
+      <select class="form-select" name="f_<%= f.key %>" data-autosubmit aria-label="<%= t(f.label) %>"><option value=""><%= t('Semua') %></option>
+        <% f.options.forEach(function(o){ %><option value="<%= o.value %>" <%= String(o.value) === f.value ? 'selected' : '' %>><%= t(o.label) %></option><% }) %></select></div>
+  <% }) %>
+  <% if (dt.dateCol) { %>
+    <div><span class="dt-label"><%= t('Dari tanggal') %></span><input class="form-control" type="date" name="d_from" value="<%= dt.dFrom %>" data-autosubmit></div>
+    <div><span class="dt-label"><%= t('Sampai tanggal') %></span><input class="form-control" type="date" name="d_to" value="<%= dt.dTo %>" data-autosubmit></div>
+  <% } %>
+  <% if (!dt.compact) { %>
+    <div><span class="dt-label"><%= t('Baris per halaman') %></span>
+      <select class="form-select" name="ps" data-autosubmit aria-label="<%= t('Baris per halaman') %>"><% dt.pageSizes.forEach(function(n){ %><option value="<%= n %>" <%= n === dt.pageSize ? 'selected' : '' %>><%= n %></option><% }) %></select></div>
+  <% } %>
+  <button class="btn btn-outline-primary"><%= t('Cari') %></button>
+  <% if (dt.active) { %><a class="btn btn-link px-1" href="<%= dt.resetUrl %>"><%= t('Reset') %></a><% } %>
+  <div class="ms-auto d-flex flex-wrap gap-2 dt-dl">
+    <%- rightHtml %>
+    <a class="btn btn-outline-success" href="<%= dt.url({ format: 'xlsx', page: null }) %>" title="<%= t('Unduh data (sesuai pencarian & filter) sebagai Excel') %>"><i class="bi bi-file-earmark-excel me-1"></i><%= t('Excel') %></a>
+    <a class="btn btn-outline-danger" href="<%= dt.url({ format: 'pdf', page: null }) %>" title="<%= t('Unduh data (sesuai pencarian & filter) sebagai PDF') %>"><i class="bi bi-file-earmark-pdf me-1"></i><%= t('PDF') %></a>
+  </div>
+</form>

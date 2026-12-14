@@ -3,6 +3,8 @@ const config = require('./config');
 const app = require('./app');
 const db = require('./db');
 
+require('./services/content').seedIfEmpty().catch((e) => console.error('[konten] gagal mengisi konten awal:', e.message));
+
 const server = app.listen(config.port, () => {
   console.log(`[sdbhsm] berjalan di http://localhost:${config.port} (${config.env})`);
 });

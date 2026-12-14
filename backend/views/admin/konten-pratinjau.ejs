@@ -1,0 +1,11 @@
+<%- include('../partials/admin-start') %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="small text-muted"><i class="bi bi-eye me-1"></i><%= t('Pratinjau memakai contoh jawaban peserta. Ganti bahasa dengan tombol ID/EN di kanan atas.') %></div>
+  <a class="btn btn-outline-secondary" href="<%= basePath %>/admin/konten/<%= section %>"><i class="bi bi-arrow-left me-1"></i><%= t('Kembali ke daftar') %></a>
+</div>
+<div class="panel panel-pad eval-block" style="max-width:860px">
+  <%- include('../partials/eval-blocks', { blocks: blocks }) %>
+  <% if (author) { %><p class="text-center mt-4 mb-0">_____***_____<br><b><%= author %></b></p><% } %>
+  <% if (!blocks.length) { %><p class="text-muted"><%= t('Belum ada blok aktif.') %></p><% } %>
+</div>
+<%- include('../partials/admin-end') %>

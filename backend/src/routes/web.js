@@ -4,7 +4,7 @@ const { rateLimit } = require('express-rate-limit');
 const users = require('../services/users');
 const counseling = require('../services/counseling');
 const { testimonials } = require('../services/misc');
-const content = require('../content/evaluation');
+const content = require('../services/content');
 const { flash, requireLogin } = require('../lib/middleware');
 const { AppError } = require('../lib/util');
 
@@ -73,7 +73,7 @@ router.get('/dashboard', requireLogin, async (req, res) => {
   const progress = await counseling.progress(req.user.member_id);
   const qs = await counseling.questions(req.lang);
   const location = await require('../services/location').getConsent(req.user.member_id);
-  res.render('konseli/dashboard', { title: 'Beranda', progress, qs, about: content.about(req.lang), location });
+  res.render('konseli/dashboard', { title: 'Beranda', progress, qs, about: await content.about(req.lang), location });
 });
 
 // ---------------- Side A ----------------
@@ -112,7 +112,7 @@ router.get('/konseling/evaluasi', requireLogin, async (req, res) => {
   if (!p.sideAComplete) return res.redirect(`/konseling/side-a/${p.nextASeq}`);
   const answers = await counseling.answersOf(req.user.member_id, req.lang);
   const a = Object.fromEntries(answers.map((x) => [x.seq, x.answer_side_a]));
-  res.render('konseli/evaluasi', { title: 'Evaluasi Side A', answers, blocks: content.sideAEvaluation(a, req.lang), progress: p });
+  res.render('konseli/evaluasi', { title: 'Evaluasi Side A', answers, blocks: await content.sideAEvaluation(a, req.lang), progress: p });
 });
 
 // ---------------- Side B ----------------
@@ -158,7 +158,7 @@ router.get('/konseling', requireLogin, async (req, res) => {
   const answers = await counseling.answersOf(req.user.member_id, req.lang);
   res.render('konseli/hasil', {
     title: 'Hasil Konseling', progress: p, answers,
-    compare: content.compareNote(req.lang), muhasabah: content.muhasabah(req.lang), author: content.MUHASABAH_AUTHOR,
+    compare: await content.compareNote(req.lang), muhasabah: await content.muhasabah(req.lang), author: await content.getSetting('muhasabah_author', req.lang),
   });
 });
 

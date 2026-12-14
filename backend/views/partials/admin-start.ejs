@@ -3,7 +3,7 @@
 <div class="admin-shell">
   <aside class="sidebar">
     <div class="brand"><img src="<%= basePath %>/public/img/logo.png" alt=""><div>SDBHSM<small><%= t('Panel Konselor / Admin') %></small></div></div>
-    <% [['dashboard','/admin','bi-speedometer2','Dashboard'],['konseli','/admin/konseli','bi-people','Konseli'],['konseling','/admin/konseling','bi-journal-text','Konseling'],['testimoni','/admin/testimoni','bi-chat-quote','Testimoni'],['alternatif','/admin/alternatif','bi-check2-square','Jawaban Alternatif'],['pertanyaan','/admin/pertanyaan','bi-card-text','Pertanyaan & Umpan Balik'],['sebaran','/admin/sebaran','bi-geo-alt','Peta Sebaran']].forEach(function(m){ %>
+    <% [['dashboard','/admin','bi-speedometer2','Dashboard'],['konseli','/admin/konseli','bi-people','Konseli'],['konseling','/admin/konseling','bi-journal-text','Konseling'],['testimoni','/admin/testimoni','bi-chat-quote','Testimoni'],['alternatif','/admin/alternatif','bi-check2-square','Jawaban Alternatif'],['pertanyaan','/admin/pertanyaan','bi-card-text','Pertanyaan & Umpan Balik'],['konten','/admin/konten','bi-pencil-square','Konten Halaman'],['sebaran','/admin/sebaran','bi-geo-alt','Peta Sebaran']].forEach(function(m){ %>
       <a class="nav-item-a <%= menu === m[0] ? 'active' : '' %>" href="<%= url(m[1]) %>"><i class="bi <%= m[2] %>"></i><%= t(m[3]) %></a>
     <% }) %>
     <hr class="border-secondary">

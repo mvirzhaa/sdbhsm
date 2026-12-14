@@ -5,8 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { t } from '../lib/i18n';
 
 export const C = {
-  navy: '#1f3a68', navy2: '#2c4f8a', aku: '#4472c4', paper: '#f6f4ee', ink: '#1d2433', muted: '#667085',
-  line: '#e4e0d6', gold: '#c9962b', white: '#fff', danger: '#c0392b', success: '#1f7a44',
+  navy: '#065f46', navy2: '#059669', aku: '#10b981', paper: '#f3f8f5', ink: '#1d2433', muted: '#667085',
+  line: '#dbe8e0', gold: '#c9962b', white: '#fff', danger: '#c0392b', success: '#1f7a44',
   letters: { 1: '#ED7D31', 2: '#8C8C8C', 3: '#E0A800', 4: '#5B9BD5', 5: '#70AD47', 6: '#D9622B' },
 };
 export const LETTERS = ['S', 'D', 'B', 'H', 'S', 'M'];
@@ -118,11 +118,11 @@ export function Steps({ current, done }) {
 
 export function SideTag({ side, text }) {
   const a = side === 'A';
-  return <View style={[s.tag, { backgroundColor: a ? '#fdecdf' : '#e3ecf8' }]}><Text style={[s.tagText, { color: a ? '#a24a12' : '#1f4f8f' }]}>{text || `SIDE ${side}`}</Text></View>;
+  return <View style={[s.tag, { backgroundColor: a ? '#fdecdf' : '#d7f3e6' }]}><Text style={[s.tagText, { color: a ? '#a24a12' : '#047857' }]}>{text || `SIDE ${side}`}</Text></View>;
 }
 
 export function Alert({ type = 'danger', children }) {
-  const m = { danger: ['#fdecea', '#a3241b', 'alert-circle'], success: ['#e5f6ec', C.success, 'checkmark-circle'], info: ['#e8f0fb', '#1f4f8f', 'information-circle'] }[type];
+  const m = { danger: ['#fdecea', '#a3241b', 'alert-circle'], success: ['#e5f6ec', C.success, 'checkmark-circle'], info: ['#e6f6ee', '#047857', 'information-circle'] }[type];
   return (
     <View style={[s.alert, { backgroundColor: m[0] }]}>
       <Ionicons name={m[2]} size={18} color={m[1]} style={{ marginRight: 8 }} />
@@ -166,6 +166,6 @@ export const s = StyleSheet.create({
   tag: { alignSelf: 'flex-start', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
   tagText: { fontSize: 11, fontWeight: '700', letterSpacing: 1.2 },
   alert: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, padding: 12, marginBottom: 14 },
-  track: { height: 10, borderRadius: 99, backgroundColor: '#ece8de', overflow: 'hidden' },
+  track: { height: 10, borderRadius: 99, backgroundColor: '#e3ede7', overflow: 'hidden' },
   bar: { height: 10, backgroundColor: C.gold, borderRadius: 99 },
 });

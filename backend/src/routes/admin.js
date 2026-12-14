@@ -6,8 +6,15 @@ const counseling = require('../services/counseling');
 const { testimonials, alternatives, questionsAdmin, stats, logActivity } = require('../services/misc');
 const { flash, requireAdmin } = require('../lib/middleware');
 const location = require('../services/location');
+const content = require('../services/content');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const { AppError } = require('../lib/util');
 
+const datatable = require('./../lib/datatable');
+const tables = require('./../lib/tables');
+const rincianSvc = require('../services/rincian');
 const router = express.Router();
 router.use(requireAdmin);
 
@@ -27,8 +34,8 @@ router.get('/', async (req, res) => {
 
 // ---------------- Konseli ----------------
 router.get('/konseli', async (req, res) => {
-  const data = await users.list({ ...pg(req), role: req.query.role || undefined });
-  res.render('admin/konseli', { title: 'Konseli', data, q: req.query.q || '', role: req.query.role || '', menu: 'konseli' });
+  const rows = await users.listAll();
+  await datatable.respond(req, res, tables.konseli, rows, 'admin/konseli', { title: 'Konseli', menu: 'konseli' });
 });
 
 router.get('/konseli/tambah', (req, res) => res.render('admin/konseli-form', { title: 'Tambah Konseli', mode: 'create', old: { role: 'konseli' }, menu: 'konseli' }));
@@ -80,8 +87,8 @@ router.post('/konseli/:id/hapus', async (req, res) => {
 
 // ---------------- Konseling ----------------
 router.get('/konseling', async (req, res) => {
-  const data = await counseling.adminList(pg(req));
-  res.render('admin/konseling', { title: 'Konseling', data, q: req.query.q || '', menu: 'konseling' });
+  const rows = await counseling.adminEvery(req.lang);
+  await datatable.respond(req, res, tables.konseling, rows, 'admin/konseling', { title: 'Konseling', menu: 'konseling' });
 });
 
 router.get('/konseling/:id/edit', async (req, res) => {
@@ -110,8 +117,8 @@ router.post('/konseling/:id/hapus', async (req, res) => {
 
 // ---------------- Testimoni ----------------
 router.get('/testimoni', async (req, res) => {
-  const data = await testimonials.list(pg(req));
-  res.render('admin/testimoni', { title: 'Testimoni', data, q: req.query.q || '', menu: 'testimoni' });
+  const rows = await testimonials.all();
+  await datatable.respond(req, res, tables.testimoni, rows, 'admin/testimoni', { title: 'Testimoni', menu: 'testimoni' });
 });
 
 router.get('/testimoni/:memberId/edit', async (req, res) => {
@@ -140,8 +147,8 @@ router.post('/testimoni/:memberId/hapus', async (req, res) => {
 
 // ---------------- Jawaban alternatif (ASDBHSM) ----------------
 router.get('/alternatif', async (req, res) => {
-  const data = await alternatives.list({ ...pg(req), questionId: req.query.qid || undefined });
-  res.render('admin/alternatif', { title: 'Jawaban Alternatif', data, q: req.query.q || '', qid: req.query.qid || '', qs: await counseling.questions(req.lang), menu: 'alternatif' });
+  const rows = await alternatives.all(req.lang);
+  await datatable.respond(req, res, tables.alternatif, rows, 'admin/alternatif', { title: 'Jawaban Alternatif', menu: 'alternatif' });
 });
 
 router.get('/alternatif/tambah', async (req, res) => {
@@ -205,11 +212,128 @@ router.post('/pertanyaan/:qid/edit', async (req, res) => {
   }
 });
 
+
+// ---------------- Konten halaman (evaluasi Side A, perbandingan, muhasabah, tentang) ----------------
+const secOf = (req) => {
+  const k = req.params.section;
+  if (!content.SECTIONS[k]) throw new AppError('Bagian konten tidak ditemukan', 404);
+  return k;
+};
+const kontenCtx = (section, extra = {}) => ({ section, sections: content.SECTIONS, typeLabel: content.TYPE_LABEL, menu: 'konten', ...extra });
+const IMG_MAGIC = [
+  ['image/png', 'png', (b) => b.length > 8 && b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))],
+  ['image/jpeg', 'jpg', (b) => b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff],
+  ['image/webp', 'webp', (b) => b.length > 12 && b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP'],
+  ['image/gif', 'gif', (b) => b.length > 6 && /^GIF8[79]a$/.test(b.slice(0, 6).toString())],
+];
+
+router.get('/konten', (req, res) => res.redirect('/admin/konten/evaluasi'));
+
+router.post('/konten/unggah', express.raw({ type: IMG_MAGIC.map((m) => m[0]), limit: '3mb' }), async (req, res) => {
+  try {
+    const buf = req.body;
+    const kind = Buffer.isBuffer(buf) && IMG_MAGIC.find((m) => m[0] === req.get('content-type') && m[2](buf));
+    if (!kind) throw new AppError('Berkas harus gambar PNG, JPG, WEBP, atau GIF (maksimal 3 MB)', 422);
+    const name = `konten-${Date.now()}-${crypto.randomBytes(3).toString('hex')}.${kind[1]}`;
+    const dir = path.join(__dirname, '..', '..', 'public', 'uploads', 'img');
+    await fs.promises.mkdir(dir, { recursive: true });
+    await fs.promises.writeFile(path.join(dir, name), buf);
+    await logActivity(req.user.member_id, 'upload', 'content_blocks', null, name);
+    res.json({ url: `/uploads/img/${name}` });
+  } catch (e) {
+    res.status(e.status || 500).json({ error: { message: req.t(e.status ? e.message : 'Terjadi kesalahan pada server') } });
+  }
+});
+
+router.post('/konten/pengaturan', async (req, res) => {
+  await content.setSetting('muhasabah_author', req.body.author_id, req.body.author_en);
+  await logActivity(req.user.member_id, 'update', 'content_settings', null, 'muhasabah_author');
+  flash(req, 'success', 'Nama penulis muhasabah disimpan.');
+  res.redirect('/admin/konten/muhasabah');
+});
+
+router.get('/konten/pratinjau/:section', async (req, res) => {
+  const section = secOf(req);
+  const blocks = await content.render(section, req.lang, content.SAMPLE_ANSWERS);
+  const author = section === 'muhasabah' ? await content.getSetting('muhasabah_author', req.lang) : '';
+  res.render('admin/konten-pratinjau', kontenCtx(section, { title: 'Pratinjau Konten', blocks, author }));
+});
+
+router.get('/konten/blok/:id/edit', async (req, res) => {
+  const b = await content.get(req.params.id);
+  if (!b) throw new AppError('Blok tidak ditemukan', 404);
+  res.render('admin/konten-form', kontenCtx(b.section, { title: 'Ubah Blok', mode: 'edit', type: b.type, b, old: b }));
+});
+
+router.post('/konten/blok/:id/edit', async (req, res) => {
+  const b = await content.get(req.params.id);
+  if (!b) throw new AppError('Blok tidak ditemukan', 404);
+  try {
+    await content.update(b.id, req.body);
+    await logActivity(req.user.member_id, 'update', 'content_blocks', b.id);
+    flash(req, 'success', 'Blok konten diperbarui.');
+    res.redirect(`/admin/konten/${b.section}#blok-${b.id}`);
+  } catch (e) {
+    formError(res, 'admin/konten-form', e, kontenCtx(b.section, { title: 'Ubah Blok', mode: 'edit', type: b.type, b, old: { ...req.body, active: req.body.active === 'on' } }));
+  }
+});
+
+router.post('/konten/blok/:id/geser', async (req, res) => {
+  const b = await content.move(req.params.id, req.body.dir === 'naik' ? 'naik' : 'turun');
+  res.redirect(`/admin/konten/${b.section}#blok-${b.id}`);
+});
+
+router.post('/konten/blok/:id/aktif', async (req, res) => {
+  const b = await content.setActive(req.params.id, req.body.active === '1');
+  await logActivity(req.user.member_id, 'update', 'content_blocks', b.id, b.active ? 'aktif' : 'nonaktif');
+  res.redirect(`/admin/konten/${b.section}#blok-${b.id}`);
+});
+
+router.post('/konten/blok/:id/hapus', async (req, res) => {
+  const b = await content.remove(req.params.id);
+  await logActivity(req.user.member_id, 'delete', 'content_blocks', b.id);
+  flash(req, 'success', 'Blok konten dihapus.');
+  res.redirect(`/admin/konten/${b.section}`);
+});
+
+router.get('/konten/:section', async (req, res) => {
+  const section = secOf(req);
+  const rows = await content.list(section);
+  const author = section === 'muhasabah' ? await content.getSettingRaw('muhasabah_author') : null;
+  const numbered = rows.map((r, i) => ({ ...r, no: i + 1 }));
+  await datatable.respond(req, res, (c) => tables.konten({ ...c, t: c.t }), numbered, 'admin/konten', kontenCtx(section, { title: 'Konten Halaman', author, typeLabel: content.TYPE_LABEL }));
+});
+
+router.get('/konten/:section/tambah', async (req, res) => {
+  const section = secOf(req);
+  const types = content.SECTIONS[section].types;
+  const type = types.includes(req.query.type) ? req.query.type : types[0];
+  const next = (await content.list(section)).filter((b) => b.type === 'heading').length + 1;
+  const old = { active: true, seq: Math.min(next, 6), letter: ['S', 'D', 'B', 'H', 'S', 'M'][Math.min(next, 6) - 1] };
+  res.render('admin/konten-form', kontenCtx(section, { title: 'Tambah Blok', mode: 'create', type, old }));
+});
+
+router.post('/konten/:section/tambah', async (req, res) => {
+  const section = secOf(req);
+  const type = String(req.body.type || '');
+  try {
+    const b = await content.create(section, type, { ...req.body, active: req.body.active === 'on' ? 'on' : 'off' });
+    await logActivity(req.user.member_id, 'create', 'content_blocks', b.id, type);
+    flash(req, 'success', 'Blok konten ditambahkan.');
+    res.redirect(`/admin/konten/${section}#blok-${b.id}`);
+  } catch (e) {
+    formError(res, 'admin/konten-form', e, kontenCtx(section, { title: 'Tambah Blok', mode: 'create', type, old: { ...req.body, active: req.body.active === 'on' } }));
+  }
+});
+
 // ---------------- Peta sebaran lokasi ----------------
 router.get('/sebaran', async (req, res) => {
   const f = { from: req.query.from || '', to: req.query.to || '', source: req.query.source || '' };
   const d = await location.summary(f);
-  res.render('admin/sebaran', { title: 'Peta Sebaran Pengguna', d, f, menu: 'sebaran', withMap: true });
+  if (['xlsx', 'pdf'].includes(req.query.format)) return datatable.respond(req, res, tables.wilayah, d.byRegion, null, {});
+  const wctx = { t: req.t, lang: req.lang, base: req.baseUrl + req.path };
+  const wil = datatable.build(tables.wilayah(wctx), d.byRegion, req.query, wctx);
+  res.render('admin/sebaran', { title: 'Peta Sebaran Pengguna', d, f, wil, menu: 'sebaran', withMap: true });
 });
 
 router.get('/sebaran.csv', async (req, res) => {
@@ -218,6 +342,17 @@ router.get('/sebaran.csv', async (req, res) => {
   const lines = [['member_id', 'nama', 'peran', 'latitude', 'longitude', 'kota', 'provinsi', 'negara', 'sumber', 'waktu'].join(',')];
   d.points.forEach((p) => lines.push([p.member_id, esc(`${p.firstname} ${p.lastname}`), p.role, p.lat, p.lng, esc(p.city), esc(p.region), esc(p.country), p.source, new Date(p.created_at).toISOString()].join(',')));
   res.type('text/csv').attachment('sebaran-pengguna-sdbhsm.csv').send('\ufeff' + lines.join('\n'));
+});
+
+// ---------------- Rincian card (dashboard & peta sebaran) ----------------
+router.get('/rincian/:key', async (req, res) => {
+  const key = req.params.key;
+  const meta = tables.RINCIAN[key];
+  if (!meta) return res.status(404).render('error', { title: 'Tidak ditemukan', message: 'Rincian tidak ditemukan.' });
+  const rows = await rincianSvc.rows(key, req.query);
+  const sebaranKeys = ['peta', 'izin', 'tolak', 'belum'];
+  const back = sebaranKeys.includes(key) ? '/admin/sebaran' : '/admin';
+  await datatable.respond(req, res, tables.rincian(key), rows, 'admin/rincian', { title: meta.title, menu: sebaranKeys.includes(key) ? 'sebaran' : 'dashboard', back });
 });
 
 // ---------------- Cetak laporan ----------------

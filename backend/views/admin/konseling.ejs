@@ -1,13 +1,10 @@
 <%- include('../partials/admin-start') %>
-<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
-  <%- include('../partials/search', { action: '/admin/konseling', q: q, placeholder: t('Cari nama, email, jawaban…') }) %>
-  <a href="<%= basePath %>/admin/cetak/konseling" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i><%= t('Cetak') %></a>
-</div>
+<%- include('../partials/dt-toolbar', { dt: dt, right: '<a href="<%= basePath %>/admin/cetak/konseling" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>' + t('Cetak') + '</a>' }) %>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
-  <thead><tr><th><%= t('Nama') %></th><th><%= t('Pertanyaan') %></th><th><%= t('Jawaban Side A') %></th><th><%= t('Tanggal A') %></th><th><%= t('Jawaban Side B') %></th><th><%= t('Tanggal B') %></th><th class="text-end"><%= t('Aksi') %></th></tr></thead>
+  <%- include('../partials/dt-thead', { dt: dt, actions: true }) %>
   <tbody>
-  <% data.rows.forEach(function(r){ %>
+  <% dt.rows.forEach(function(r){ %>
     <tr>
       <td><a class="fw-semibold" href="<%= basePath %>/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a><div class="small text-muted"><%= r.email %></div></td>
       <td><span class="letter sm l<%= r.seq %>" title="<%= r.question_text %>"><%= r.letter %></span></td>
@@ -20,8 +17,8 @@
       </td>
     </tr>
   <% }) %>
-  <% if (!data.rows.length) { %><tr><td colspan="7" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
+  <% if (!dt.rows.length) { %><tr><td colspan="7" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
   </tbody>
 </table></div></div>
-<%- include('../partials/pager', { data: data, base: '/admin/konseling', extra: '&q=' + encodeURIComponent(q) }) %>
+<%- include('../partials/dt-pager', { dt: dt }) %>
 <%- include('../partials/admin-end') %>

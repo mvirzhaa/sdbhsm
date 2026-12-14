@@ -22,7 +22,7 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://server.arcgisonline.com', 'https://*.tile.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://server.arcgisonline.com', 'https://*.tile.openstreetmap.org', 'https:'],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com'],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],

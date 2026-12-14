@@ -9,6 +9,53 @@
     if (msg && !window.confirm(msg)) e.preventDefault();
   });
 
+
+  // Admin konten: sisipkan penanda {aN} ke kolom teks terakhir yang aktif
+  var lastMd = null;
+  document.querySelectorAll('textarea[data-md]').forEach(function (t) {
+    t.addEventListener('focus', function () { lastMd = t; });
+  });
+  document.querySelectorAll('[data-insert]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = lastMd || document.querySelector('textarea[data-md]');
+      if (!t) return;
+      var v = b.getAttribute('data-insert');
+      var a = t.selectionStart || 0, z = t.selectionEnd || 0;
+      t.value = t.value.slice(0, a) + v + t.value.slice(z);
+      t.focus(); t.selectionStart = t.selectionEnd = a + v.length;
+    });
+  });
+
+  // Admin konten: unggah gambar (kirim berkas mentah + token CSRF)
+  document.querySelectorAll('input[data-upload-target]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0];
+      var status = document.querySelector('[data-upload-status]');
+      var target = document.getElementById(inp.getAttribute('data-upload-target'));
+      var meta = document.querySelector('meta[name="csrf-token"]');
+      if (!file || !target) return;
+      if (status) status.textContent = '…';
+      fetch(inp.getAttribute('data-upload-url'), {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': file.type, 'x-csrf-token': meta ? meta.content : '' }, body: file
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok) { if (status) status.textContent = (r.j && r.j.error && r.j.error.message) || 'Gagal'; return; }
+          target.value = r.j.url;
+          var img = document.getElementById('urlPreview');
+          if (img) { img.src = r.j.url; img.style.display = ''; }
+          if (status) status.textContent = '✔';
+        }).catch(function () { if (status) status.textContent = 'Gagal'; });
+    });
+  });
+
+
+  // Tabel data: kirim ulang formulir otomatis saat filter/baris per halaman diubah
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el && el.hasAttribute && el.hasAttribute('data-autosubmit') && el.form) el.form.submit();
+  });
+
   // Tombol cetak
   document.querySelectorAll('[data-print]').forEach(function (b) {
     b.addEventListener('click', function () { window.print(); });
@@ -55,7 +102,7 @@
         labels: d.labels,
         datasets: [
           { label: (d.names || [])[0] || 'Side A', data: d.a, backgroundColor: '#ed7d31', borderRadius: 6 },
-          { label: (d.names || [])[1] || 'Side B', data: d.b, backgroundColor: '#4472c4', borderRadius: 6 },
+          { label: (d.names || [])[1] || 'Side B', data: d.b, backgroundColor: '#10b981', borderRadius: 6 },
           { label: (d.names || [])[2] || 'Jawaban "sadar"', data: d.s, backgroundColor: '#70ad47', borderRadius: 6 },
         ],
       },
@@ -135,14 +182,14 @@
     var map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([-2.5, 118], 5);
     // Garis batas negara (offline) sebagai dasar bila ubin peta tidak dapat dimuat
     fetch(bp + '/public/vendor/geo/asia-tenggara.geojson').then(function (r) { return r.json(); }).then(function (g) {
-      window.L.geoJSON(g, { style: function (f) { var id = f.properties.name === 'Indonesia'; return { color: '#9aa3b5', weight: 1, fillColor: id ? '#e8e2cf' : '#f1efe8', fillOpacity: 1 }; } }).addTo(map).bringToBack();
+      window.L.geoJSON(g, { style: function (f) { var id = f.properties.name === 'Indonesia'; return { color: '#9aa3b5', weight: 1, fillColor: id ? '#e8e2cf' : '#edf4f0', fillOpacity: 1 }; } }).addTo(map).bringToBack();
     }).catch(function () {});
     window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }).addTo(map);
-    var colors = { web: '#1f3a68', android: '#70ad47', ios: '#ed7d31' };
+    var colors = { web: '#065f46', android: '#70ad47', ios: '#ed7d31' };
     var group = window.L.markerClusterGroup ? window.L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 40 }) : window.L.featureGroup();
     var esc = function (v) { var d = document.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; };
     pts.forEach(function (p) {
-      var m = window.L.circleMarker([p.lat, p.lng], { radius: 8, color: '#fff', weight: 2, fillColor: colors[p.s] || '#1f3a68', fillOpacity: 0.95 });
+      var m = window.L.circleMarker([p.lat, p.lng], { radius: 8, color: '#fff', weight: 2, fillColor: colors[p.s] || '#065f46', fillOpacity: 0.95 });
       m.bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.c || '-') + '<br><span class="text-muted">' + esc(p.s) + ' · ' + esc(p.w) + '</span><br><a href="' + bp + '/admin/konseli/' + Number(p.id) + '">' + esc(mapEl.getAttribute('data-label-detail')) + '</a>');
       group.addLayer(m);
     });

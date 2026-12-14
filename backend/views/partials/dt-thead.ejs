@@ -1,0 +1,7 @@
+<%# params: dt, actions (boolean) %>
+<thead><tr>
+<% dt.columns.filter(function(c){ return !c.hidden; }).forEach(function(c){ var act = dt.sort === c.key; %>
+  <th class="<%= c.thClass || '' %>"><% if (c.sortable !== false) { %><a class="dt-sort <%= act ? 'active' : '' %>" href="<%= dt.url({ sort: c.key, dir: act && dt.dir === 'asc' ? 'desc' : 'asc', page: null }) %>" title="<%= t('Urutkan') %>"><%= t(c.label) %><i class="bi bi-<%= act ? (dt.dir === 'asc' ? 'sort-up' : 'sort-down') : 'arrow-down-up' %>"></i></a><% } else { %><%= t(c.label) %><% } %></th>
+<% }) %>
+<% if (typeof actions !== 'undefined' && actions) { %><th class="text-end"><%= t('Aksi') %></th><% } %>
+</tr></thead>

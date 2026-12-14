@@ -27,7 +27,7 @@ export default function KonseliDetail() {
         <H2>{t('Jawaban Konseling')}</H2>
         {!d.answers.length && <Text style={{ color: C.muted }}>{t('Belum mengikuti konseling.')}</Text>}
         {d.answers.map((a) => (
-          <Row key={a.id} style={{ alignItems: 'flex-start', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f0ede5' }}>
+          <Row key={a.id} style={{ alignItems: 'flex-start', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#e8f1ec' }}>
             <Letter seq={a.seq} letter={a.letter} size={26} />
             <View style={{ flex: 1, marginLeft: 10 }}>
               <Text style={{ color: C.muted, fontSize: 12 }}>{a.question_text}</Text>

@@ -1,9 +1,9 @@
 <%- include('../partials/admin-start') %>
 <div class="row g-3 mb-4">
-  <% [['bi-people','#e3ecf8','#1f4f8f',s.konseli,'Konseli terdaftar'],['bi-journal-check','#fdecdf','#a24a12',s.peserta,'Konseli ikut konseling'],['bi-flag','#e5f6ec','#1f7a44',s.selesai_b,'Selesai Side A & B'],['bi-chat-quote','#fbf3dc','#8a5a00',s.testimoni,'Testimoni']].forEach(function(c){ %>
-  <div class="col-6 col-xl-3"><div class="stat d-flex gap-3 align-items-center">
+  <% [['bi-people','#d7f3e6','#047857',s.konseli,'Konseli terdaftar'],['bi-journal-check','#fdecdf','#a24a12',s.peserta,'Konseli ikut konseling'],['bi-flag','#d9f0f2','#0f766e',s.selesai_b,'Selesai Side A & B'],['bi-chat-quote','#fbf3dc','#8a5a00',s.testimoni,'Testimoni']].forEach(function(c, i){ %>
+  <div class="col-6 col-xl-3"><a class="stat-link" href="<%= basePath %>/admin/rincian/<%= ['konseli','peserta','selesai','testimoni'][i] %>" title="<%= t('Klik untuk melihat rincian') %>"><div class="stat d-flex gap-3 align-items-center">
     <span class="ico" style="background:<%= c[1] %>;color:<%= c[2] %>"><i class="bi <%= c[0] %>"></i></span>
-    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= t(c[4]) %></div></div></div></div>
+    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= t(c[4]) %></div><div class="hint"><%= t('Lihat rincian') %></div></div><i class="bi bi-chevron-right chev"></i></div></a></div>
   <% }) %>
 </div>
 <div class="row g-3 mb-4">

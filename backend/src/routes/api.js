@@ -10,7 +10,7 @@ const config = require('../config');
 const users = require('../services/users');
 const counseling = require('../services/counseling');
 const { testimonials, alternatives, stats, logActivity } = require('../services/misc');
-const content = require('../content/evaluation');
+const content = require('../services/content');
 const { signToken, apiAuth, apiAdmin } = require('../lib/middleware');
 const location = require('../services/location');
 const { htmlToText } = require('../lib/util');
@@ -29,7 +29,7 @@ function withText(blocks) {
 // ---------------- Info & autentikasi ----------------
 router.get('/health', async (req, res) => ok(res, { status: 'ok', app: config.appName, time: new Date().toISOString() }));
 
-router.get('/about', (req, res) => ok(res, { paragraphs: content.about(req.lang) }));
+router.get('/about', async (req, res) => ok(res, { paragraphs: (await content.about(req.lang)).map(htmlToText) }));
 
 router.post('/auth/register', authLimiter, async (req, res) => {
   const u = await users.register(req.body);
@@ -77,7 +77,7 @@ router.get('/counseling/evaluation', async (req, res) => {
   const a = Object.fromEntries(answers.map((x) => [x.seq, x.answer_side_a]));
   ok(res, {
     answers: answers.map((x) => ({ seq: x.seq, letter: x.letter, question_text: x.question_text, answer: x.answer_side_a, date: x.date_side_a })),
-    blocks: answers.length === 6 ? withText(content.sideAEvaluation(a, req.lang)) : [],
+    blocks: answers.length === 6 ? withText(await content.sideAEvaluation(a, req.lang)) : [],
   });
 });
 
@@ -112,9 +112,9 @@ router.get('/counseling/result', async (req, res) => {
       seq: x.seq, letter: x.letter, question_text: x.question_text,
       side_a: x.answer_side_a, date_a: x.date_side_a, side_b: x.answer_side_b, date_b: x.date_side_b, matched: x.side_b_matched,
     })),
-    compare: content.compareNote(req.lang).map(htmlToText),
-    muhasabah: content.muhasabah(req.lang),
-    author: content.MUHASABAH_AUTHOR,
+    compare: (await content.compareNote(req.lang)).map(htmlToText),
+    muhasabah: (await content.muhasabah(req.lang)).map(htmlToText),
+    author: await content.getSetting('muhasabah_author', req.lang),
   });
 });
 

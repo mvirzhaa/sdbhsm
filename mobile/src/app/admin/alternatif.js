@@ -42,7 +42,7 @@ export default function AdminAlternatif() {
           <Card key={n}>
             <Row style={{ marginBottom: 8 }}><Letter seq={n} size={28} /><Text style={{ marginLeft: 10, fontWeight: '700', color: C.navy, flex: 1 }}>{list[0].question_text}</Text></Row>
             {list.map((r) => (
-              <Row key={r.id} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f0ede5' }}>
+              <Row key={r.id} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#e8f1ec' }}>
                 <Text style={{ flex: 1 }}>{r.answer_text}</Text>
                 <Pressable onPress={() => del(r)} hitSlop={10}><Ionicons name="trash-outline" size={18} color={C.danger} /></Pressable>
               </Row>
