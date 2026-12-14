@@ -11,6 +11,6 @@
   <link rel="stylesheet" href="<%= basePath %>/public/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= basePath %>/public/vendor/icons/bootstrap-icons.min.css">
   <% if (typeof withMap !== 'undefined' && withMap) { %><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/MarkerCluster.css"><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/MarkerCluster.Default.css"><% } %>
-  <link rel="stylesheet" href="<%= basePath %>/public/css/app.css">
+  <link rel="stylesheet" href="<%= basePath %>/public/css/app.css?v=<%= typeof assetV !== 'undefined' ? assetV : '1' %>">
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>" data-loc="<%= user && user.location_consent === true && user.role === 'konseli' ? 1 : 0 %>">

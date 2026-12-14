@@ -1,10 +1,19 @@
 'use strict';
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 const users = require('../services/users');
 const { AppError, fmtDate, fullName } = require('./util');
 const { LETTER_COLORS } = require('../content/evaluation');
+
+const assetV = ['css/app.css', 'js/app.js']
+  .map((f) => {
+    try { return Math.floor(fs.statSync(path.join(__dirname, '..', '..', 'public', f)).mtimeMs); }
+    catch { return 0; }
+  })
+  .join('-');
 
 // ---------------- Web (sesi) ----------------
 
@@ -27,6 +36,7 @@ async function webLocals(req, res, next) {
     }
     res.locals.appName = config.appName;
     res.locals.basePath = config.basePath;
+    res.locals.assetV = assetV;
     res.locals.url = (p) => (config.basePath && p && typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') && p !== config.basePath && !p.startsWith(`${config.basePath}/`)
       ? `${config.basePath}${p}`
       : p);
