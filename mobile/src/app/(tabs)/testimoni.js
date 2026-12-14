@@ -5,46 +5,47 @@ import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../lib/api';
 import { Alert, Button, C, Card, Eyebrow, Field, H2, P, Screen } from '../../components/ui';
 import { fmtDate } from '../../lib/format';
+import { t } from '../../lib/i18n';
 
 export default function Testimoni() {
-  const [t, setT] = useState(null);
+  const [testi, setTesti] = useState(null);
   const [text, setText] = useState('');
   const [edit, setEdit] = useState(false);
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
 
   useFocusEffect(useCallback(() => {
-    api.testimonial().then((r) => { setT(r); setText(r ? r.testimoni : ''); setEdit(!r); }).catch(() => {});
+    api.testimonial().then((r) => { setTesti(r); setText(r ? r.testimoni : ''); setEdit(!r); }).catch(() => {});
   }, []));
 
   async function save() {
     setBusy(true); setMsg(null);
     try {
       const r = await api.saveTestimonial(text);
-      setT(r); setEdit(false); setMsg({ type: 'success', text: 'Terima kasih, testimoni Anda tersimpan.' });
+      setTesti(r); setEdit(false); setMsg({ type: 'success', text: 'Terima kasih, testimoni Anda tersimpan.' });
     } catch (e) { setMsg({ type: 'danger', text: e.message }); } finally { setBusy(false); }
   }
 
   return (
     <Screen>
       <Card>
-        <Eyebrow>Testimoni</Eyebrow>
-        <H2>Kesan Anda tentang SDBHSM</H2>
-        <P muted>Bagikan pengalaman Anda setelah mengikuti permainan kartu. Satu testimoni per konseli, dapat diperbarui kapan saja.</P>
+        <Eyebrow>{t('Testimoni')}</Eyebrow>
+        <H2>{t('Kesan Anda tentang SDBHSM')}</H2>
+        <P muted>{t('Bagikan pengalaman Anda setelah mengikuti permainan kartu. Satu testimoni per konseli, dapat diperbarui kapan saja.')}</P>
         {msg ? <Alert type={msg.type}>{msg.text}</Alert> : null}
-        {!edit && t ? (
+        {!edit && testi ? (
           <>
             <Card style={{ backgroundColor: '#effaf3', borderColor: '#cfead9' }}>
               <Ionicons name="chatbox-ellipses-outline" size={22} color={C.success} />
-              <Text style={{ fontSize: 16, lineHeight: 24, marginTop: 6 }}>{t.testimoni}</Text>
-              <Text style={{ color: C.muted, fontSize: 12, marginTop: 8 }}>Diperbarui {fmtDate(t.updated_at)}</Text>
+              <Text style={{ fontSize: 16, lineHeight: 24, marginTop: 6 }}>{testi.testimoni}</Text>
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 8 }}>{t('Diperbarui')} {fmtDate(testi.updated_at)}</Text>
             </Card>
-            <Button title="Ubah Testimoni" icon="create-outline" onPress={() => setEdit(true)} />
+            <Button title={t('Ubah Testimoni')} icon="create-outline" onPress={() => setEdit(true)} />
           </>
         ) : (
           <>
-            <Field label="Testimoni" value={text} onChangeText={setText} multiline placeholder="Silakan isi testimoni Anda di sini" maxLength={2000} />
-            <Button title={t ? 'Perbarui' : 'Simpan'} icon="save-outline" onPress={save} loading={busy} disabled={!text.trim()} />
+            <Field label={t('Testimoni')} value={text} onChangeText={setText} multiline placeholder={t('Silakan isi testimoni Anda di sini')} maxLength={2000} />
+            <Button title={t(testi ? 'Perbarui' : 'Simpan')} icon="save-outline" onPress={save} loading={busy} disabled={!text.trim()} />
           </>
         )}
       </Card>

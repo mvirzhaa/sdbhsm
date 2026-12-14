@@ -1,35 +1,35 @@
 <%# params: old, errors, requirePassword, showRole %>
 <div class="row g-3">
-  <div class="col-md-6"><label class="form-label" for="firstname">Nama depan <span class="text-danger">*</span></label>
-    <input class="form-control <%= errors.firstname ? 'is-invalid' : '' %>" id="firstname" name="firstname" value="<%= old.firstname || '' %>" required><div class="invalid-feedback"><%= errors.firstname %></div></div>
-  <div class="col-md-6"><label class="form-label" for="lastname">Nama belakang</label>
-    <input class="form-control <%= errors.lastname ? 'is-invalid' : '' %>" id="lastname" name="lastname" value="<%= old.lastname || '' %>"><div class="invalid-feedback"><%= errors.lastname %></div></div>
-  <div class="col-md-6"><label class="form-label" for="username">Username <span class="text-danger">*</span></label>
-    <input class="form-control <%= errors.username ? 'is-invalid' : '' %>" id="username" name="username" value="<%= old.username || '' %>" required><div class="invalid-feedback"><%= errors.username %></div></div>
-  <div class="col-md-6"><label class="form-label" for="email">Email <span class="text-danger">*</span></label>
-    <input class="form-control <%= errors.email ? 'is-invalid' : '' %>" type="email" id="email" name="email" value="<%= old.email || '' %>" required><div class="invalid-feedback"><%= errors.email %></div></div>
-  <div class="col-md-6"><label class="form-label" for="contact">Kontak</label>
+  <div class="col-md-6"><label class="form-label" for="firstname"><%= t('Nama depan') %> <span class="text-danger">*</span></label>
+    <input class="form-control <%= errors.firstname ? 'is-invalid' : '' %>" id="firstname" name="firstname" value="<%= old.firstname || '' %>" required><div class="invalid-feedback"><%= t(errors.firstname) %></div></div>
+  <div class="col-md-6"><label class="form-label" for="lastname"><%= t('Nama belakang') %></label>
+    <input class="form-control <%= errors.lastname ? 'is-invalid' : '' %>" id="lastname" name="lastname" value="<%= old.lastname || '' %>"><div class="invalid-feedback"><%= t(errors.lastname) %></div></div>
+  <div class="col-md-6"><label class="form-label" for="username"><%= t('Username') %> <span class="text-danger">*</span></label>
+    <input class="form-control <%= errors.username ? 'is-invalid' : '' %>" id="username" name="username" value="<%= old.username || '' %>" required><div class="invalid-feedback"><%= t(errors.username) %></div></div>
+  <div class="col-md-6"><label class="form-label" for="email"><%= t('Email') %> <span class="text-danger">*</span></label>
+    <input class="form-control <%= errors.email ? 'is-invalid' : '' %>" type="email" id="email" name="email" value="<%= old.email || '' %>" required><div class="invalid-feedback"><%= t(errors.email) %></div></div>
+  <div class="col-md-6"><label class="form-label" for="contact"><%= t('Kontak') %></label>
     <input class="form-control" id="contact" name="contact" value="<%= old.contact || '' %>"></div>
-  <div class="col-md-6"><label class="form-label d-block">Jenis kelamin</label>
-    <div class="form-check form-check-inline mt-1"><input class="form-check-input" type="radio" name="gender" id="gL" value="L" <%= old.gender === 'L' ? 'checked' : '' %>><label class="form-check-label" for="gL">Laki-laki</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gP" value="P" <%= old.gender === 'P' ? 'checked' : '' %>><label class="form-check-label" for="gP">Perempuan</label></div></div>
-  <div class="col-md-6"><label class="form-label" for="father">Nama ayah</label>
+  <div class="col-md-6"><label class="form-label d-block"><%= t('Jenis kelamin') %></label>
+    <div class="form-check form-check-inline mt-1"><input class="form-check-input" type="radio" name="gender" id="gL" value="L" <%= old.gender === 'L' ? 'checked' : '' %>><label class="form-check-label" for="gL"><%= t('Laki-laki') %></label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gP" value="P" <%= old.gender === 'P' ? 'checked' : '' %>><label class="form-check-label" for="gP"><%= t('Perempuan') %></label></div></div>
+  <div class="col-md-6"><label class="form-label" for="father"><%= t('Nama ayah') %></label>
     <input class="form-control" id="father" name="father" value="<%= old.father || '' %>"></div>
-  <div class="col-md-6"><label class="form-label" for="mother">Nama ibu</label>
+  <div class="col-md-6"><label class="form-label" for="mother"><%= t('Nama ibu') %></label>
     <input class="form-control" id="mother" name="mother" value="<%= old.mother || '' %>"></div>
-  <div class="col-12"><label class="form-label" for="address">Alamat</label>
+  <div class="col-12"><label class="form-label" for="address"><%= t('Alamat') %></label>
     <textarea class="form-control" id="address" name="address" rows="2"><%= old.address || '' %></textarea></div>
-  <div class="col-md-6"><label class="form-label" for="password">Password <%- requirePassword ? '<span class="text-danger">*</span>' : '' %></label>
+  <div class="col-md-6"><label class="form-label" for="password"><%= t('Password') %> <%- requirePassword ? '<span class="text-danger">*</span>' : '' %></label>
     <div class="input-group has-validation"><input class="form-control <%= errors.password ? 'is-invalid' : '' %>" type="password" id="password" name="password" autocomplete="new-password" <%= requirePassword ? 'required' : '' %>>
-      <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
-      <div class="invalid-feedback"><%= errors.password %></div></div>
-    <div class="form-text"><%= requirePassword ? 'Minimal 6 karakter.' : 'Kosongkan jika tidak ingin mengganti password.' %></div></div>
+      <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="<%= t('Tampilkan password') %>"><i class="bi bi-eye"></i></button>
+      <div class="invalid-feedback"><%= t(errors.password) %></div></div>
+    <div class="form-text"><%= t(requirePassword ? 'Minimal 6 karakter.' : 'Kosongkan jika tidak ingin mengganti password.') %></div></div>
   <% if (showRole) { %>
-  <div class="col-md-6"><label class="form-label d-block">Sebagai</label>
-    <div class="form-check form-check-inline mt-1"><input class="form-check-input" type="radio" name="role" id="rK" value="konseli" <%= old.role !== 'admin' ? 'checked' : '' %>><label class="form-check-label" for="rK">Konseli</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="role" id="rA" value="admin" <%= old.role === 'admin' ? 'checked' : '' %>><label class="form-check-label" for="rA">Admin</label></div>
+  <div class="col-md-6"><label class="form-label d-block"><%= t('Sebagai') %></label>
+    <div class="form-check form-check-inline mt-1"><input class="form-check-input" type="radio" name="role" id="rK" value="konseli" <%= old.role !== 'admin' ? 'checked' : '' %>><label class="form-check-label" for="rK"><%= t('Konseli') %></label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="role" id="rA" value="admin" <%= old.role === 'admin' ? 'checked' : '' %>><label class="form-check-label" for="rA"><%= t('Admin') %></label></div>
     <% if (typeof showActive !== 'undefined' && showActive) { %>
-    <div class="form-check form-switch mt-2"><input type="hidden" name="is_active" value="false"><input class="form-check-input" type="checkbox" role="switch" id="isActive" name="is_active" value="true" <%= old.is_active === false || old.is_active === 'false' ? '' : 'checked' %>><label class="form-check-label" for="isActive">Akun aktif (boleh login)</label></div>
+    <div class="form-check form-switch mt-2"><input type="hidden" name="is_active" value="false"><input class="form-check-input" type="checkbox" role="switch" id="isActive" name="is_active" value="true" <%= old.is_active === false || old.is_active === 'false' ? '' : 'checked' %>><label class="form-check-label" for="isActive"><%= t('Akun aktif (boleh login)') %></label></div>
     <% } %>
   </div>
   <% } %>

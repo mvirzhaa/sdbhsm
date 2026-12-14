@@ -45,7 +45,7 @@ const testimonials = {
 
 // ======================= Jawaban alternatif =======================
 const alternatives = {
-  async list({ q = '', page = 1, pageSize = 10, questionId } = {}) {
+  async list({ q = '', page = 1, pageSize = 10, questionId, lang } = {}) {
     const kw = `%${str(q, 100)}%`;
     const params = [kw];
     let where = `(question_id ILIKE $1 OR question_text ILIKE $1 OR answer_text ILIKE $1)`;
@@ -57,7 +57,7 @@ const alternatives = {
       `SELECT * FROM v_alternative_answers WHERE ${where} ORDER BY seq, answer_text LIMIT ${Number(pageSize)} OFFSET ${(p - 1) * pageSize}`,
       params
     );
-    return { rows, total, page: p, pages, pageSize };
+    return { rows: await require('./counseling').localizeRows(rows, lang), total, page: p, pages, pageSize };
   },
   async get(id) {
     const row = await db.one(`SELECT * FROM v_alternative_answers WHERE id = $1`, [id]);
@@ -103,6 +103,9 @@ const alternatives = {
 const questionsAdmin = {
   async update(qid, input) {
     const question_text = str(input.question_text, 200);
+    const question_text_en = str(input.question_text_en, 200) || null;
+    const feedback_match_en = str(input.feedback_match_en, 5000) || null;
+    const feedback_reflect_en = str(input.feedback_reflect_en, 5000) || null;
     const feedback_match = str(input.feedback_match, 5000);
     const feedback_reflect = str(input.feedback_reflect, 5000);
     const mt = ['image', 'youtube', 'video', 'audio'].includes(input.reflect_media_type) ? input.reflect_media_type : null;
@@ -113,9 +116,10 @@ const questionsAdmin = {
     if (!feedback_reflect) errors.feedback_reflect = 'Wajib diisi';
     if (Object.keys(errors).length) throw new AppError('Data belum valid', 422, errors);
     const row = await db.one(
-      `UPDATE questions SET question_text=$1, feedback_match=$2, feedback_reflect=$3, reflect_media_type=$4, reflect_media_url=$5
+      `UPDATE questions SET question_text=$1, feedback_match=$2, feedback_reflect=$3, reflect_media_type=$4, reflect_media_url=$5,
+         question_text_en=$7, feedback_match_en=$8, feedback_reflect_en=$9
        WHERE question_id=$6 RETURNING *`,
-      [question_text, feedback_match, feedback_reflect, mt, mu, qid]
+      [question_text, feedback_match, feedback_reflect, mt, mu, qid, question_text_en, feedback_match_en, feedback_reflect_en]
     );
     if (!row) throw new AppError('Pertanyaan tidak ditemukan', 404);
     return row;
@@ -123,7 +127,7 @@ const questionsAdmin = {
 };
 
 // ======================= Statistik dashboard admin =======================
-async function stats() {
+async function stats(lang) {
   const s = await db.one(`
     SELECT
       (SELECT count(*) FROM users WHERE role='konseli')                         AS konseli,
@@ -134,11 +138,11 @@ async function stats() {
       (SELECT count(*) FROM testimonials)                                       AS testimoni,
       (SELECT count(*) FROM alternative_answers)                                AS alternatif`);
   const perQuestion = await db.many(`
-    SELECT q.seq, q.letter, q.question_text,
+    SELECT q.seq, q.letter, CASE WHEN $1 = 'en' THEN COALESCE(q.question_text_en, q.question_text) ELSE q.question_text END AS question_text,
            count(a.id) AS side_a, count(a.answer_side_b) AS side_b,
            count(*) FILTER (WHERE a.side_b_matched) AS sadar
     FROM questions q LEFT JOIN answers a ON a.question_id = q.question_id
-    GROUP BY q.question_id ORDER BY q.seq`);
+    GROUP BY q.question_id ORDER BY q.seq`, [lang || 'id']);
   const perMonth = await db.many(`
     SELECT to_char(date_trunc('month', started_at), 'YYYY-MM') AS bulan, count(*) AS peserta
     FROM v_counseling_progress WHERE started_at IS NOT NULL

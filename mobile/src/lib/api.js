@@ -2,6 +2,7 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
+import { getLang } from './i18n';
 
 /**
  * Alamat server. Urutan prioritas:
@@ -46,7 +47,7 @@ let onUnauthorized = null;
 export function setUnauthorizedHandler(fn) { onUnauthorized = fn; }
 
 export async function request(path, { method = 'GET', body, auth = true } = {}) {
-  const headers = { Accept: 'application/json' };
+  const headers = { Accept: 'application/json', 'X-Lang': getLang() };
   if (body) headers['Content-Type'] = 'application/json';
   if (auth) {
     const t = await tokenStore.get();
@@ -84,6 +85,9 @@ export const api = {
   updateProfile: (data) => request('/profile', { method: 'PUT', body: data }),
   testimonial: () => request('/testimonial'),
   saveTestimonial: (testimoni) => request('/testimonial', { method: 'PUT', body: { testimoni } }),
+  locationConsent: () => request('/location/consent'),
+  setLocationConsent: (consent) => request('/location/consent', { method: 'PUT', body: { consent } }),
+  sendLocation: (data) => request('/location', { method: 'POST', body: data }),
   admin: {
     stats: () => request('/admin/stats'),
     users: (q = '', page = 1) => request(`/admin/users?q=${encodeURIComponent(q)}&page=${page}&pageSize=20`),
@@ -95,6 +99,7 @@ export const api = {
     alternatives: (q = '', page = 1) => request(`/admin/alternatives?q=${encodeURIComponent(q)}&page=${page}&pageSize=100`),
     addAlternative: (question_id, answer_text) => request('/admin/alternatives', { method: 'POST', body: { question_id, answer_text } }),
     deleteAlternative: (id) => request(`/admin/alternatives/${id}`, { method: 'DELETE' }),
+    locations: () => request('/admin/locations'),
   },
 };
 

@@ -1,20 +1,20 @@
 <%- include('../partials/admin-start') %>
-<div class="alert alert-light border small"><i class="bi bi-info-circle me-1"></i>Jawaban alternatif adalah kunci jawaban "kesadaran" untuk <b>Side B</b>. Bila jawaban konseli sama (tidak membedakan huruf besar/kecil) dengan salah satu jawaban di sini, konseli mendapat umpan balik <i>"Anda sadar bahwa…"</i>; bila tidak, konseli diajak merenung.</div>
-<% var opts = '<select name="qid" class="form-select" style="width:auto"><option value="">Semua pertanyaan</option>' + qs.map(function(x){ return '<option value="' + x.question_id + '"' + (qid===x.question_id?' selected':'') + '>' + x.letter + ' - ' + x.question_text + '</option>' }).join('') + '</select>'; %>
+<div class="alert alert-light border small"><i class="bi bi-info-circle me-1"></i><%- t('Jawaban alternatif adalah kunci jawaban "kesadaran" untuk <b>Side B</b>. Bila jawaban konseli sama (tidak membedakan huruf besar/kecil) dengan salah satu jawaban di sini, konseli mendapat umpan balik <i>"Anda sadar bahwa…"</i>; bila tidak, konseli diajak merenung.') %></div>
+<% var opts = '<select name="qid" class="form-select" style="width:auto"><option value="">' + t('Semua pertanyaan') + '</option>' + qs.map(function(x){ return '<option value="' + x.question_id + '"' + (qid===x.question_id?' selected':'') + '>' + x.letter + ' - ' + x.question_text + '</option>' }).join('') + '</select>'; %>
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
-  <%- include('../partials/search', { action: '/admin/alternatif', q: q, placeholder: 'Cari jawaban…', extraHtml: opts }) %>
-  <a href="<%= basePath %>/admin/alternatif/tambah<%= qid ? '?qid=' + qid : '' %>" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah</a>
+  <%- include('../partials/search', { action: '/admin/alternatif', q: q, placeholder: t('Cari jawaban…'), extraHtml: opts }) %>
+  <a href="<%= basePath %>/admin/alternatif/tambah<%= qid ? '?qid=' + qid : '' %>" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i><%= t('Tambah') %></a>
 </div>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
-  <thead><tr><th>Kode</th><th>Pertanyaan SDBHSM</th><th>Jawaban Alternatif</th><th class="text-end">Aksi</th></tr></thead>
+  <thead><tr><th><%= t('Kode') %></th><th><%= t('Pertanyaan SDBHSM') %></th><th><%= t('Jawaban Alternatif') %></th><th class="text-end"><%= t('Aksi') %></th></tr></thead>
   <tbody>
   <% data.rows.forEach(function(r){ %>
     <tr><td><span class="letter sm l<%= r.seq %>"><%= ['S','D','B','H','S','M'][r.seq-1] %></span> <span class="small text-muted"><%= r.question_id %></span></td><td><%= r.question_text %></td><td class="fw-semibold"><%= r.answer_text %></td>
       <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="<%= basePath %>/admin/alternatif/<%= r.id %>/edit"><i class="bi bi-pencil"></i></a>
       <form class="d-inline" method="post" action="<%= basePath %>/admin/alternatif/<%= r.id %>/hapus" data-confirm="Hapus jawaban alternatif '<%= r.answer_text %>'?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
   <% }) %>
-  <% if (!data.rows.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Tidak ada data</td></tr><% } %>
+  <% if (!data.rows.length) { %><tr><td colspan="4" class="text-center text-muted py-4"><%= t('Tidak ada data') %></td></tr><% } %>
   </tbody>
 </table></div></div>
 <%- include('../partials/pager', { data: data, base: '/admin/alternatif', extra: '&q=' + encodeURIComponent(q) + '&qid=' + qid }) %>

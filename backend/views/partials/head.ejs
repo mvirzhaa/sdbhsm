@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="<%= lang %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>SDBHSM - Bimbingan dan Konseling Islami</title>
+  <meta name="csrf-token" content="<%= csrf %>">
+  <meta name="base-path" content="<%= basePath %>">
+  <title><%= typeof title !== 'undefined' ? t(title) + ' · ' : '' %><%= t('SDBHSM - Bimbingan dan Konseling Islami') %></title>
   <meta name="description" content="SDBHSM: permainan kartu bimbingan dan konseling Islami.">
   <link rel="icon" href="<%= basePath %>/favicon.png">
   <link rel="stylesheet" href="<%= basePath %>/public/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= basePath %>/public/vendor/icons/bootstrap-icons.min.css">
+  <% if (typeof withMap !== 'undefined' && withMap) { %><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/MarkerCluster.css"><link rel="stylesheet" href="<%= basePath %>/public/vendor/leaflet/MarkerCluster.Default.css"><% } %>
   <link rel="stylesheet" href="<%= basePath %>/public/css/app.css">
 </head>
-<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>" data-loc="<%= user && user.location_consent === true && user.role === 'konseli' ? 1 : 0 %>">

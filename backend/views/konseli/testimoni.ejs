@@ -4,21 +4,21 @@
   <div class="mx-auto" style="max-width:760px">
     <%- include('../partials/flash') %>
     <div class="panel panel-pad">
-      <div class="eyebrow">Testimoni</div>
-      <h1 class="h3 page-title mb-2">Kesan Anda tentang SDBHSM</h1>
-      <p class="text-muted">Bagikan pengalaman Anda setelah mengikuti permainan kartu SDBHSM. Setiap konseli dapat menulis satu testimoni dan memperbaruinya kapan saja.</p>
+      <div class="eyebrow"><%= t('Testimoni') %></div>
+      <h1 class="h3 page-title mb-2"><%= t('Kesan Anda tentang SDBHSM') %></h1>
+      <p class="text-muted"><%= t('Bagikan pengalaman Anda setelah mengikuti permainan kartu SDBHSM. Setiap konseli dapat menulis satu testimoni dan memperbaruinya kapan saja.') %></p>
       <% if (!edit && testi) { %>
         <blockquote class="feedback ok fs-5 mb-2"><i class="bi bi-quote"></i> <%= testi.testimoni %></blockquote>
-        <div class="small text-muted mb-4">Terakhir diperbarui <%= fmtDate(testi.updated_at) %></div>
-        <a href="<%= basePath %>/testimoni?edit=1" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i>Ubah Testimoni</a>
+        <div class="small text-muted mb-4"><%= t('Terakhir diperbarui') %> <%= fmtDate(testi.updated_at) %></div>
+        <a href="<%= basePath %>/testimoni?edit=1" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i><%= t('Ubah Testimoni') %></a>
       <% } else { %>
         <form method="post" action="<%= basePath %>/testimoni" novalidate>
           <input type="hidden" name="_csrf" value="<%= csrf %>">
-          <label class="form-label" for="testimoni">Testimoni</label>
-          <textarea class="form-control <%= errors.testimoni ? 'is-invalid' : '' %>" id="testimoni" name="testimoni" rows="5" maxlength="2000" placeholder="Silakan isi testimoni Anda di sini" required><%= old.testimoni || '' %></textarea>
-          <div class="invalid-feedback"><%= errors.testimoni %></div>
-          <div class="d-flex gap-2 mt-3"><button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= testi ? 'Perbarui' : 'Simpan' %></button>
-          <% if (testi) { %><a href="<%= basePath %>/testimoni" class="btn btn-outline-secondary">Batal</a><% } %></div>
+          <label class="form-label" for="testimoni"><%= t('Testimoni') %></label>
+          <textarea class="form-control <%= errors.testimoni ? 'is-invalid' : '' %>" id="testimoni" name="testimoni" rows="5" maxlength="2000" placeholder="<%= t('Silakan isi testimoni Anda di sini') %>" required><%= old.testimoni || '' %></textarea>
+          <div class="invalid-feedback"><%= t(errors.testimoni) %></div>
+          <div class="d-flex gap-2 mt-3"><button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= t(testi ? 'Perbarui' : 'Simpan') %></button>
+          <% if (testi) { %><a href="<%= basePath %>/testimoni" class="btn btn-outline-secondary"><%= t('Batal') %></a><% } %></div>
         </form>
       <% } %>
     </div>

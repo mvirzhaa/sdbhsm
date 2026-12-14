@@ -19,3 +19,10 @@
 
 ## Produksi
 Isi `NODE_ENV=production`, rahasia acak di `.env`, jalankan dengan PM2 di belakang Nginx + HTTPS (`TRUST_PROXY=true`).
+
+## Fitur v2.1
+
+- **Jawab dengan suara** — tombol mikrofon di Side A/Side B memakai Web Speech API browser (Chrome, Edge, Safari; wajib HTTPS kecuali localhost). Bahasa pengenalan mengikuti bahasa halaman (`id-ID`/`en-US`).
+- **Lokasi peserta (opt-in)** — konseli memilih Izinkan/Tidak di beranda; dapat dicabut di Profil (riwayat ikut terhapus). Koordinat dibulatkan (`LOCATION_PRECISION`), dicatat paling sering tiap `LOCATION_INTERVAL_HOURS`. Admin: menu **Peta Sebaran** (`/admin/sebaran`, unduh `/admin/sebaran.csv`). API: `GET/PUT /api/v1/location/consent`, `POST /api/v1/location`, `GET /api/v1/admin/locations`.
+- **Dwibahasa ID/EN** — tombol ID/EN di setiap halaman, atau `?lang=en`; pilihan disimpan di cookie `lang`. API memakai header `X-Lang: en`. Kamus ada di `src/i18n/locales/en.json`; teks pertanyaan/umpan balik Inggris disunting admin di menu Pertanyaan.
+- Basis data lama: cukup jalankan ulang `npm run db:init` (skema idempoten menambah tabel `user_locations` dan kolom baru).

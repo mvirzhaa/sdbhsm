@@ -4,7 +4,9 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Ionicons } from '@expo/vector-icons';
 import { api, mediaUrl } from '../../lib/api';
-import { Alert, Button, C, Card, Field, Letter, Loading, P, Row, Screen, SideTag, Steps } from '../../components/ui';
+import { Alert, Button, C, Card, Letter, Loading, P, Row, Screen, SideTag, Steps } from '../../components/ui';
+import AnswerInput from '../../components/AnswerInput';
+import { t } from '../../lib/i18n';
 
 export default function SideB() {
   const seq = Number(useLocalSearchParams().seq);
@@ -38,10 +40,10 @@ export default function SideB() {
   const imgW = Math.min(width - 68, 640);
   return (
     <Screen>
-      <Stack.Screen options={{ title: `Side B · ${seq}/6` }} />
+      <Stack.Screen options={{ title: t(`Side B · ${seq}/6`) }} />
       <Steps current={seq} done={done} />
       <Card>
-        <SideTag side="B" text={`SIDE B · PERTANYAAN ${seq} DARI 6`} />
+        <SideTag side="B" text={t(`SIDE B · PERTANYAAN ${seq} DARI 6`)} />
         <Row style={{ marginVertical: 18 }}>
           <Letter seq={seq} letter={q.letter} size={60} />
           <Text style={{ fontSize: 22, fontWeight: '800', color: C.navy, marginLeft: 14, flex: 1 }}>{q.title}</Text>
@@ -49,35 +51,35 @@ export default function SideB() {
         {err ? <Alert>{err}</Alert> : null}
         {fb ? (
           <>
-            <Text style={{ color: C.muted }}>Jawaban Anda</Text>
+            <Text style={{ color: C.muted }}>{t('Jawaban Anda')}</Text>
             <Row style={{ marginVertical: 6, flexWrap: 'wrap' }}>
               <Text style={{ fontSize: 18, fontWeight: '800', marginRight: 8 }}>{fb.answer}</Text>
               <View style={{ backgroundColor: fb.matched ? '#e5f6ec' : '#fff3dc', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 3, flexDirection: 'row', alignItems: 'center' }}>
                 <Ionicons name={fb.matched ? 'checkmark-circle-outline' : 'bulb-outline'} size={14} color={fb.matched ? C.success : '#8a5a00'} />
-                <Text style={{ marginLeft: 4, color: fb.matched ? C.success : '#8a5a00', fontWeight: '700', fontSize: 12 }}>{fb.matched ? 'Sadar' : 'Mari renungkan'}</Text>
+                <Text style={{ marginLeft: 4, color: fb.matched ? C.success : '#8a5a00', fontWeight: '700', fontSize: 12 }}>{t(fb.matched ? 'Sadar' : 'Mari renungkan')}</Text>
               </View>
             </Row>
             <View style={{ borderLeftWidth: 4, borderLeftColor: fb.matched ? '#2e9e5b' : C.aku, backgroundColor: fb.matched ? '#effaf3' : '#f4f7fc', padding: 14, borderRadius: 8, marginVertical: 10 }}>
               <P style={{ marginBottom: 0 }}>{fb.text}</P>
             </View>
             {fb.media?.type === 'image' && <Image source={{ uri: mediaUrl(fb.media.url) }} style={{ width: imgW, height: imgW * 0.5, borderRadius: 8 }} resizeMode="contain" />}
-            {fb.media?.type === 'youtube' && <Pressable onPress={() => WebBrowser.openBrowserAsync(`https://www.youtube.com/watch?v=${fb.media.url}`)}><Text style={{ color: C.navy2 }}>▶ Putar video pendukung</Text></Pressable>}
+            {fb.media?.type === 'youtube' && <Pressable onPress={() => WebBrowser.openBrowserAsync(`https://www.youtube.com/watch?v=${fb.media.url}`)}><Text style={{ color: C.navy2 }}>{t('▶ Putar video pendukung')}</Text></Pressable>}
             <View style={{ marginTop: 16, gap: 10 }}>
               {seq < 6
-                ? <Button title="Selanjutnya" icon="arrow-forward" onPress={() => router.replace(`/side-b/${seq + 1}`)} />
-                : <Button title="Selesai & Lihat Hasil" icon="flag" variant="success" onPress={() => router.replace('/konseling')} />}
-              <Button title="Ubah jawaban" icon="create-outline" variant="outline" onPress={() => { setAnswer(fb.answer); setFb(null); }} />
+                ? <Button title={t('Selanjutnya')} icon="arrow-forward" onPress={() => router.replace(`/side-b/${seq + 1}`)} />
+                : <Button title={t('Selesai & Lihat Hasil')} icon="flag" variant="success" onPress={() => router.replace('/konseling')} />}
+              <Button title={t('Ubah jawaban')} icon="create-outline" variant="outline" onPress={() => { setAnswer(fb.answer); setFb(null); }} />
             </View>
           </>
         ) : (
           <>
-            <Field value={answer} onChangeText={setAnswer} placeholder="Tulis jawaban Anda…" autoFocus maxLength={500} onSubmitEditing={submit} returnKeyType="send" />
-            <Text style={{ color: C.muted, fontSize: 13, marginTop: -6, marginBottom: 16 }}>Setelah merenungkan evaluasi Side A, jawablah kembali pertanyaan ini.</Text>
-            <Button title="Jawab" icon="send" onPress={submit} loading={busy} disabled={!answer.trim()} />
+            <AnswerInput value={answer} onChangeText={setAnswer} onSubmit={submit} />
+            <Text style={{ color: C.muted, fontSize: 13, marginBottom: 16 }}>{t('Setelah merenungkan evaluasi Side A, jawablah kembali pertanyaan ini.')}</Text>
+            <Button title={t('Jawab')} icon="send" onPress={submit} loading={busy} disabled={!answer.trim()} />
           </>
         )}
       </Card>
-      <Button title="Baca lagi Evaluasi Side A" variant="outline" icon="document-text-outline" small onPress={() => router.push('/evaluasi')} />
+      <Button title={t('Baca lagi Evaluasi Side A')} variant="outline" icon="document-text-outline" small onPress={() => router.push('/evaluasi')} />
     </Screen>
   );
 }

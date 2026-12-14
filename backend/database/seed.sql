@@ -48,4 +48,41 @@ SELECT v.q, 'audio', v.f, v.t FROM (VALUES
 ) AS v(q,f,t)
 WHERE NOT EXISTS (SELECT 1 FROM question_media);
 
+-- Versi bahasa Inggris (hanya diisi bila masih kosong)
+UPDATE questions q SET
+  question_text_en    = COALESCE(q.question_text_en, v.qt),
+  feedback_match_en   = COALESCE(q.feedback_match_en, v.fm),
+  feedback_reflect_en = COALESCE(q.feedback_reflect_en, v.fr)
+FROM (VALUES
+ ('qu1', 'Who are you?',
+  'You are aware that you are <b>{jawaban}</b> named <b>{nama}</b>, created by Allah by His will.',
+  'If you are <b>{jawaban}</b>, let us observe...<p>Which kind of Allah''s creation are you?</p><p>Realise that you are a creation of Allah of the human kind named <b>{nama}</b>, born of a mother and provided for by a father.</p>'),
+ ('qu2', 'Where do you come from?',
+  'You are aware that your origin is <b>{jawaban}</b>, named <b>{nama}</b>.',
+  'If you come from <b>{jawaban}</b>, then you should have at least 100 or 1,000 siblings. Every month a mother''s womb releases an ovum and a father releases hundreds or even thousands of sperm at once, so why were you and your siblings the ones given the chance to live in this universe?'),
+ ('qu3', 'Where are you right now?',
+  'You are aware that you are now in <b>{jawaban}</b>. Wherever you are now, you are surely in the universe, a temporary world that will be destroyed without a trace when its time comes.',
+  'Where are you right now? In <b>{jawaban}</b>, or on Earth (the blue planet), in the solar system, in the universe, a temporary world that will be destroyed on the Day of Judgement?'),
+ ('qu4', 'Where are you heading?',
+  'You are aware that your goal is <b>{jawaban}</b>. Beyond that, our goal is to attain the Mercy and Pleasure of Allah.',
+  'If your answer is <b>{jawaban}</b>, then that is your goal...<p>Where are you heading? Surely... to attain the Mercy and Pleasure of Allah and the bliss of Paradise.</p>'),
+ ('qu5', 'What are you doing now?',
+  'You are aware that you are now <b>{jawaban}</b> to seek the Mercy and Pleasure of Allah.',
+  'If you are now <b>{jawaban}</b>...<p>Let us observe: is what you are doing now a ticket to the Mercy and Pleasure of Allah, or the opposite?</p><p>Let us count and weigh, from waking up today until this very breath, how many of your activities (words, deeds, attitudes) were worth seeking the Mercy and Pleasure of Allah? Which have you collected more of, tickets to Paradise or to Hell?</p>'),
+ ('qu6', 'What benefit do you gain?',
+  'You are aware that you gain the benefit of <b>{jawaban}</b> for yourself, your family and your surroundings.',
+  '<b>{jawaban}</b>, is there any benefit in this?<p>Is not a complete human being (insan kamil) one who is able to carry out the role of a servant of Allah (abdi Allah) and a vicegerent of Allah (khalifah), taking part in preserving and bringing prosperity to people and all creatures in this universe?</p>')
+) AS v(id, qt, fm, fr)
+WHERE q.question_id = v.id;
+
+-- Jawaban alternatif berbahasa Inggris
+INSERT INTO alternative_answers (question_id, answer_text) VALUES
+('qu1','Human'), ('qu1','Servant Of Allah'), ('qu1','Creation Of Allah'), ('qu1','Creature Of Allah'),
+('qu2','From Allah'), ('qu2','By The Will Of Allah'), ('qu2','From The Essence Of Clay'),
+('qu3','Earth Of Allah'), ('qu3','The Universe'), ('qu3','A Temporary World'),
+('qu4','Paradise Of Allah'), ('qu4','Returning To Allah'),
+('qu5','Worshipping Allah'), ('qu5','Seeking The Pleasure Of Allah'),
+('qu6','Helping Others Prosper')
+ON CONFLICT DO NOTHING;
+
 COMMIT;

@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../lib/api';
 import { Alert, Button, C, Card, Field, H2, LETTERS, Letter, Row, Screen } from '../../components/ui';
 import { confirm, notify } from '../../lib/format';
+import { t } from '../../lib/i18n';
 
 export default function AdminAlternatif() {
   const [rows, setRows] = useState([]);
@@ -24,15 +25,15 @@ export default function AdminAlternatif() {
   return (
     <Screen>
       <Card>
-        <H2>Tambah jawaban alternatif</H2>
+        <H2>{t('Tambah jawaban alternatif')}</H2>
         {msg ? <Alert type={msg.type}>{msg.t}</Alert> : null}
         <Row style={{ gap: 8, marginBottom: 12 }}>
           {LETTERS.map((l, i) => (
             <Pressable key={i} onPress={() => setQid(i + 1)} style={{ opacity: qid === i + 1 ? 1 : 0.35 }}><Letter seq={i + 1} size={38} /></Pressable>
           ))}
         </Row>
-        <Field value={text} onChangeText={setText} placeholder="mis. Hamba Allah" />
-        <Button title="Tambah" icon="add" onPress={add} disabled={!text.trim()} />
+        <Field value={text} onChangeText={setText} placeholder={t('mis. Hamba Allah')} />
+        <Button title={t('Tambah')} icon="add" onPress={add} disabled={!text.trim()} />
       </Card>
       {[1, 2, 3, 4, 5, 6].map((n) => {
         const list = rows.filter((r) => r.seq === n);

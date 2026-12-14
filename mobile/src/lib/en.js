@@ -1,0 +1,86 @@
+// Terjemahan bahasa Inggris untuk aplikasi mobile (kunci = teks Indonesia).
+// Teks konseling (pertanyaan, evaluasi, umpan balik, muhasabah) diterjemahkan oleh server (header X-Lang).
+const dict = {
+  'Beranda': 'Home', 'Konseling': 'Counselling', 'Testimoni': 'Testimonial', 'Akun': 'Account', 'Akun Saya': 'My Account',
+  'Hasil Konseling': 'Counselling Results', 'Daftar Akun': 'Create Account', 'Side A': 'Side A', 'Side B': 'Side B',
+  'Evaluasi Side A': 'Side A Evaluation', 'Ubah Profil': 'Edit Profile', 'Panel Admin': 'Admin Panel',
+  'Data Konseli': 'Counselees', 'Detail Konseli': 'Counselee Details', 'Data Konseling': 'Counselling Data',
+  'Jawaban Alternatif': 'Alternative Answers', 'Sebaran Lokasi': 'User Distribution',
+
+  'BIMBINGAN DAN KONSELING ISLAMI': 'ISLAMIC GUIDANCE AND COUNSELLING', 'Silakan Masuk': 'Please Sign In',
+  'Masuk untuk memulai permainan kartu SDBHSM.': 'Sign in to start the SDBHSM card game.',
+  'Username atau Email': 'Username or Email', 'mis. aisyah': 'e.g. aisyah', 'Password': 'Password',
+  'Tampilkan password': 'Show password', 'Sembunyikan password': 'Hide password', 'Masuk': 'Sign in',
+  'Belum memiliki akun?': 'No account yet?', 'Daftar': 'Register', 'SDBHSM © 2018–': 'SDBHSM © 2018–',
+  'Username/email dan password wajib diisi': 'Username/email and password are required',
+  'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.': 'Cannot connect to the server. Check your internet connection.',
+  'Buat Akun Konseli': 'Create a Counselee Account',
+  'Silakan isi lengkap formulir berikut. Tanda * wajib diisi.': 'Please complete the form. Fields marked * are required.',
+  'Nama depan *': 'First name *', 'Nama belakang *': 'Last name *', 'Nama belakang': 'Last name', 'Username *': 'Username *',
+  'Kontak (HP/WA)': 'Contact (phone/WhatsApp)', 'Kontak': 'Contact', 'Email *': 'Email *', 'Email': 'Email', 'Username': 'Username',
+  'Password * (min. 6 karakter)': 'Password * (min. 6 characters)', 'Jenis kelamin': 'Gender', 'Laki-laki': 'Male', 'Perempuan': 'Female',
+  'Nama ayah': "Father's name", 'Nama ibu': "Mother's name", 'Alamat': 'Address', 'Terdaftar': 'Registered',
+  'Password baru (kosongkan jika tidak diganti)': 'New password (leave blank to keep)', 'Simpan': 'Save',
+
+  "ASSALAMU'ALAIKUM, {nama}": "ASSALAMU'ALAIKUM, {nama}", 'Bimbingan dan Konseling Islami': 'Islamic Guidance and Counselling',
+  'Jawab enam pertanyaan kartu SDBHSM pada Side A, renungkan evaluasinya, lalu jawab kembali pada Side B.': 'Answer the six SDBHSM card questions on Side A, reflect on the evaluation, then answer again on Side B.',
+  'Mulai Permainan Kartu': 'Start the Card Game', 'Lanjutkan Permainan': 'Continue the Game', 'Lihat Hasil Konseling': 'View Counselling Results',
+  'Memuat…': 'Loading…', 'Kemajuan Anda': 'Your progress', 'Progres Konseling': 'Counselling Progress', 'Tentang': 'About', 'Apa itu SDBHSM?': 'What is SDBHSM?',
+  'Bantu kami memetakan sebaran pengguna SDBHSM': 'Help us map where SDBHSM is used',
+  'Bolehkah kami mencatat lokasi perkiraan Anda (dibulatkan ± 1 km, tanpa alamat)? Data hanya dilihat admin untuk peta sebaran dan dapat Anda cabut kapan saja di menu Akun.': 'May we record your approximate location (rounded to ± 1 km, no address)? Only admins see it on the distribution map, and you can withdraw consent at any time in the Account menu.',
+  'Izinkan': 'Allow', 'Tidak': 'No', 'Ya': 'Yes', 'Batal': 'Cancel', 'Konfirmasi': 'Confirm', 'Informasi': 'Information',
+
+  'Tulis jawaban Anda…': 'Type your answer…', 'Jawab dengan suara': 'Answer by voice', 'Mendengarkan… silakan bicara': 'Listening… please speak',
+  'Izin mikrofon ditolak. Aktifkan di pengaturan HP.': 'Microphone permission denied. Enable it in your phone settings.',
+  'Suara tidak terdengar. Coba lagi.': 'No speech detected. Please try again.', 'Pengenalan suara gagal. Coba lagi.': 'Speech recognition failed. Please try again.',
+  'Ketik jawaban atau tekan ikon mikrofon untuk menjawab dengan suara.': 'Type your answer or tap the microphone icon to answer by voice.',
+  'Ketik jawaban, atau gunakan tombol mikrofon pada keyboard HP untuk mendikte.': 'Type your answer, or use the microphone key on your phone keyboard to dictate.',
+  'Jawablah dengan spontan, sesuai yang terlintas di pikiran Anda saat ini.': 'Answer spontaneously, with whatever comes to mind right now.',
+  'Jawab & Lanjut': 'Answer & Continue', 'Jawab & Lihat Evaluasi': 'Answer & View Evaluation', 'Pertanyaan sebelumnya': 'Previous question',
+  'Berikut hasil jawaban Anda': 'Here are your answers', 'Ketuk untuk memutar video': 'Tap to play the video',
+  'Lanjut ke Side B': 'Go to Side B', 'Lanjutkan Side B': 'Continue Side B', 'Lanjutkan Side A': 'Continue Side A',
+  'Setelah merenungkan evaluasi Side A, jawablah kembali pertanyaan ini.': 'After reflecting on the Side A evaluation, answer this question again.',
+  'Jawab': 'Answer', 'Jawaban Anda': 'Your answer', 'Sadar': 'Aware', 'Mari renungkan': "Let's reflect",
+  '▶ Putar video pendukung': '▶ Play supporting video', 'Selanjutnya': 'Next', 'Selesai & Lihat Hasil': 'Finish & View Results',
+  'Ubah jawaban': 'Change answer', 'Baca lagi Evaluasi Side A': 'Read the Side A Evaluation again',
+
+  'Anda belum mengikuti permainan kartu SDBHSM.': 'You have not played the SDBHSM card game yet.', 'Mulai sekarang': 'Start now',
+  'Belum dijawab': 'Not answered yet', 'Side B belum selesai.': 'Side B is not finished.',
+  'Baca Evaluasi & Mulai Side B': 'Read the Evaluation & Start Side B', 'Tulis Testimoni': 'Write a Testimonial',
+  'Ulangi Side B': 'Repeat Side B', 'Main dari Awal': 'Start Over', 'Lihat Evaluasi Side A': 'View Side A Evaluation',
+  'Mulai ulang seluruh permainan? Semua jawaban akan dihapus.': 'Restart the whole game? All answers will be deleted.',
+  'Ulangi Side B? Jawaban Side B sebelumnya akan dihapus.': 'Repeat Side B? Your previous Side B answers will be deleted.',
+
+  'Kesan Anda tentang SDBHSM': 'Your impression of SDBHSM',
+  'Bagikan pengalaman Anda setelah mengikuti permainan kartu. Satu testimoni per konseli, dapat diperbarui kapan saja.': 'Share your experience after playing the card game. One testimonial per counselee, which you can update at any time.',
+  'Diperbarui': 'Updated', 'Ubah Testimoni': 'Edit Testimonial', 'Silakan isi testimoni Anda di sini': 'Please write your testimonial here',
+  'Perbarui': 'Update', 'Terima kasih, testimoni Anda tersimpan.': 'Thank you, your testimonial has been saved.',
+
+  'KONSELI': 'COUNSELEE', 'ADMIN / KONSELOR': 'ADMIN / COUNSELLOR', 'Bahasa / Language': 'Language / Bahasa',
+  'Lokasi untuk peta sebaran': 'Location for the distribution map',
+  'Lokasi perkiraan Anda (dibulatkan ± 1 km) dicatat paling sering setiap 6 jam saat Anda membuka SDBHSM.': 'Your approximate location (rounded to ± 1 km) is recorded at most every 6 hours when you open SDBHSM.',
+  'Terakhir tercatat:': 'Last recorded:', 'Cabut izin & hapus riwayat lokasi': 'Withdraw consent & delete location history',
+  'Cabut izin lokasi? Seluruh riwayat lokasi Anda akan dihapus.': 'Withdraw location consent? Your entire location history will be deleted.',
+  'Lokasi Anda tidak dicatat.': 'Your location is not recorded.', 'Izinkan lokasi': 'Allow location', 'Keluar': 'Sign out', 'Keluar dari aplikasi?': 'Sign out of the app?',
+
+  'Konseli terdaftar': 'Registered counselees', 'Ikut konseling': 'In counselling', 'Selesai A & B': 'Finished A & B',
+  'Jawaban per pertanyaan': 'Answers per question', '■ Side A  ■ Side B  ■ Jawaban "sadar"': '■ Side A  ■ Side B  ■ "Aware" answers',
+  'Cari nama, email, kontak…': 'Search name, email, contact…', 'Cari nama atau jawaban…': 'Search name or answer…',
+  'Jawaban Konseling': 'Counselling Answers', 'Belum mengikuti konseling.': 'Has not joined counselling.', 'Belum menulis testimoni.': 'Has not written a testimonial.',
+  'Hapus Konseli': 'Delete Counselee', 'Tambah jawaban alternatif': 'Add alternative answer', 'mis. Hamba Allah': 'e.g. Servant Of Allah', 'Tambah': 'Add',
+  'Jawaban alternatif ditambahkan.': 'Alternative answer added.',
+  'Pengguna di peta': 'Users on the map', 'Konseli mengizinkan lokasi': 'Counselees allowing location', 'Konseli menolak': 'Counselees declining',
+  'Belum memilih': 'Not chosen yet', 'Sebaran per wilayah': 'Distribution by region', 'Belum ada data lokasi': 'No location data yet',
+  'Per platform': 'By platform', 'Buka peta sebaran di web': 'Open the distribution map on the web', '(belum diketahui)': '(unknown)',
+  '{n} data': '{n} records', '{n} jawaban': '{n} answers', '{n} testimoni': '{n} testimonials',
+};
+
+const patterns = [
+  [/^Hapus (.+)\? Semua jawaban & testimoninya ikut terhapus\.$/, 'Delete $1? All their answers & testimonial will be deleted too.'],
+  [/^Hapus testimoni dari (.+)\?$/, 'Delete the testimonial from $1?'],
+  [/^Hapus "(.+)"\?$/, 'Delete "$1"?'],
+  [/^Side (A|B) · (\d)\/6$/, 'Side $1 · $2/6'],
+  [/^SIDE (A|B) · PERTANYAAN (\d) DARI 6$/, 'SIDE $1 · QUESTION $2 OF 6'],
+];
+
+export default { dict, patterns };

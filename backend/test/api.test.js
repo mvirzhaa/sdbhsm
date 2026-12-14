@@ -16,7 +16,7 @@ test('alur konseli lewat API', { skip: !url && 'TEST_DATABASE_URL tidak diisi' }
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}/api/v1`;
   const call = async (path, opt = {}) => {
-    const r = await fetch(base + path, { method: opt.method || 'GET', headers: { 'content-type': 'application/json', ...(opt.token ? { authorization: `Bearer ${opt.token}` } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    const r = await fetch(base + path, { method: opt.method || 'GET', headers: { 'content-type': 'application/json', ...(opt.lang ? { 'x-lang': opt.lang } : {}), ...(opt.token ? { authorization: `Bearer ${opt.token}` } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
     return { status: r.status, json: await r.json() };
   };
   try {
@@ -39,6 +39,24 @@ test('alur konseli lewat API', { skip: !url && 'TEST_DATABASE_URL tidak diisi' }
 
     const forbidden = await call('/admin/stats', { token });
     assert.strictEqual(forbidden.status, 403);
+
+    // Dwibahasa: pertanyaan & pesan galat dalam bahasa Inggris
+    const qsEn = await call('/questions', { token, lang: 'en' });
+    assert.strictEqual(qsEn.json.data[0].question_text, 'Who are you?');
+    const errEn = await call('/counseling/side-a/1', { method: 'POST', token, lang: 'en', body: { answer: '' } });
+    assert.strictEqual(errEn.json.error.message, 'The answer cannot be empty');
+
+    // Lokasi: ditolak sebelum izin, tersimpan (dibulatkan) setelah izin, terhapus saat izin dicabut
+    const noConsent = await call('/location', { method: 'POST', token, body: { latitude: -6.5971, longitude: 106.806, source: 'android' } });
+    assert.strictEqual(noConsent.status, 403);
+    await call('/location/consent', { method: 'PUT', token, body: { consent: true } });
+    const saved = await call('/location', { method: 'POST', token, body: { latitude: -6.5971, longitude: 106.806, source: 'android', city: 'Kota Bogor', region: 'Jawa Barat' } });
+    assert.strictEqual(saved.json.data.saved, true);
+    const row = await db.one(`SELECT latitude::float AS lat, longitude::float AS lng FROM user_locations WHERE id = $1`, [saved.json.data.id]);
+    assert.deepStrictEqual([row.lat, row.lng], [-6.6, 106.81]);
+    await call('/location/consent', { method: 'PUT', token, body: { consent: false } });
+    const left = await db.one(`SELECT count(*) AS n FROM user_locations l JOIN users u USING (member_id) WHERE u.username = $1`, [uname]);
+    assert.strictEqual(left.n, 0);
 
     await db.query('DELETE FROM users WHERE username = $1', [uname]);
   } finally {

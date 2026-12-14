@@ -1,0 +1,45 @@
+<%- include('../partials/admin-start') %>
+<form class="d-flex flex-wrap gap-2 align-items-end mb-3" method="get" action="<%= basePath %>/admin/sebaran">
+  <div><label class="form-label small mb-1" for="from"><%= t('Dari tanggal') %></label><input class="form-control" type="date" id="from" name="from" value="<%= f.from %>"></div>
+  <div><label class="form-label small mb-1" for="to"><%= t('Sampai tanggal') %></label><input class="form-control" type="date" id="to" name="to" value="<%= f.to %>"></div>
+  <div><label class="form-label small mb-1" for="src"><%= t('Sumber') %></label>
+    <select class="form-select" id="src" name="source"><option value=""><%= t('Semua') %></option>
+      <% ['web','android','ios'].forEach(function(s){ %><option value="<%= s %>" <%= f.source === s ? 'selected' : '' %>><%= s === 'ios' ? 'iOS' : s.charAt(0).toUpperCase() + s.slice(1) %></option><% }) %></select></div>
+  <button class="btn btn-outline-primary"><%= t('Terapkan') %></button>
+  <a class="btn btn-outline-secondary ms-auto" href="<%= basePath %>/admin/sebaran.csv?from=<%= f.from %>&to=<%= f.to %>&source=<%= f.source %>"><i class="bi bi-download me-1"></i><%= t('Unduh CSV') %></a>
+</form>
+
+<div class="row g-3 mb-3">
+  <% [['bi-geo-alt','#e3ecf8','#1f4f8f', d.points.length, t('Pengguna di peta')],['bi-check2-circle','#e5f6ec','#1f7a44', d.consent.setuju, t('Konseli mengizinkan lokasi')],['bi-x-circle','#fdecea','#a3241b', d.consent.menolak, t('Konseli menolak')],['bi-hourglass','#fbf3dc','#8a5a00', d.consent.belum, t('Belum memilih')]].forEach(function(c){ %>
+  <div class="col-6 col-xl-3"><div class="stat d-flex gap-3 align-items-center">
+    <span class="ico" style="background:<%= c[1] %>;color:<%= c[2] %>"><i class="bi <%= c[0] %>"></i></span>
+    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= c[4] %></div></div></div></div>
+  <% }) %>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8"><div class="panel p-2">
+    <div id="sebaranMap" class="sebaran-map" data-points='<%= JSON.stringify(d.points.map(function(p){ return { lat: p.lat, lng: p.lng, n: p.firstname + " " + p.lastname, c: [p.city, p.region].filter(Boolean).join(", "), s: p.source, id: p.member_id, w: fmtDate(p.created_at) }; })) %>' data-label-detail="<%= t('Lihat detail') %>"></div>
+    <div class="small text-muted px-2 pt-2"><i class="bi bi-info-circle me-1"></i><%= t('Satu titik = lokasi terakhir satu pengguna. Koordinat dibulatkan ke %s desimal (± %s km) untuk menjaga privasi.').replace('%s', d.precision).replace('%s', d.precision >= 3 ? '0,1' : '1,1') %></div>
+  </div></div>
+  <div class="col-xl-4">
+    <div class="table-wrap mb-3">
+      <div class="p-3"><h2 class="h6 fw-bold m-0"><%= t('Sebaran per wilayah') %></h2></div>
+      <div class="table-responsive" style="max-height:360px"><table class="table table-sm">
+        <thead><tr><th><%= t('Provinsi') %></th><th><%= t('Kota/Kabupaten') %></th><th class="text-end"><%= t('Jumlah') %></th></tr></thead>
+        <tbody>
+        <% d.byRegion.forEach(function(r){ %><tr><td><%= r.region === '(belum diketahui)' ? t('(belum diketahui)') : r.region %></td><td><%= r.city === '(belum diketahui)' ? t('(belum diketahui)') : r.city %></td><td class="text-end fw-semibold"><%= r.total %></td></tr><% }) %>
+        <% if (!d.byRegion.length) { %><tr><td colspan="3" class="text-center text-muted py-4"><%= t('Belum ada data lokasi') %></td></tr><% } %>
+        </tbody></table></div>
+    </div>
+    <div class="panel panel-pad">
+      <h2 class="h6 fw-bold"><%= t('Per platform') %></h2>
+      <% d.bySource.forEach(function(r){ var tot = d.points.length || 1; %>
+        <div class="d-flex justify-content-between small mb-1"><span><%= r.source === 'ios' ? 'iOS' : r.source.charAt(0).toUpperCase() + r.source.slice(1) %></span><span><%= r.total %></span></div>
+        <div class="progress progress-sdb mb-2"><div class="progress-bar" style="width:<%= Math.round(r.total / tot * 100) %>%"></div></div>
+      <% }) %>
+      <% if (!d.bySource.length) { %><p class="text-muted small m-0"><%= t('Belum ada data lokasi') %></p><% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/admin-end') %>

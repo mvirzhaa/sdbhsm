@@ -1,6 +1,6 @@
 <%# params: data, base (url tanpa page), extra (query string tambahan) %>
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-  <div class="text-muted small">Menampilkan <%= data.rows.length %> dari <%= data.total %> data · Halaman <%= data.page %>/<%= data.pages %></div>
+  <div class="text-muted small"><%= t('Menampilkan {a} dari {b} data · Halaman {c}/{d}', { a: data.rows.length, b: data.total, c: data.page, d: data.pages }) %></div>
   <% if (data.pages > 1) { %>
   <nav><ul class="pagination pagination-sm m-0">
     <li class="page-item <%= data.page <= 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= url(base) %>?page=<%= data.page - 1 %><%= extra %>">&laquo;</a></li>

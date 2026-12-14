@@ -190,4 +190,43 @@ LEFT JOIN answers a ON a.member_id = u.member_id
 WHERE u.role = 'konseli'
 GROUP BY u.member_id;
 
+-- ---------------------------------------------------------------------
+-- 9. Lokasi peserta (fitur peta sebaran) - hanya dengan persetujuan
+-- ---------------------------------------------------------------------
+ALTER TABLE users ADD COLUMN IF NOT EXISTS location_consent    BOOLEAN;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS location_consent_at TIMESTAMPTZ;
+
+CREATE TABLE IF NOT EXISTS user_locations (
+  id           BIGSERIAL PRIMARY KEY,
+  member_id    INTEGER       NOT NULL REFERENCES users(member_id) ON DELETE CASCADE,
+  latitude     NUMERIC(8,5)  NOT NULL CHECK (latitude  BETWEEN -90  AND 90),
+  longitude    NUMERIC(9,5)  NOT NULL CHECK (longitude BETWEEN -180 AND 180),
+  accuracy_m   INTEGER       CHECK (accuracy_m >= 0),
+  source       VARCHAR(10)   NOT NULL CHECK (source IN ('web', 'android', 'ios')),
+  city         VARCHAR(100),
+  region       VARCHAR(100),
+  country      VARCHAR(100),
+  created_at   TIMESTAMPTZ   NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_user_locations_member ON user_locations(member_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_user_locations_created ON user_locations(created_at);
+
+-- Lokasi terakhir tiap pengguna yang menyetujui
+CREATE OR REPLACE VIEW v_location_latest AS
+SELECT DISTINCT ON (l.member_id)
+       l.id, l.member_id, u.firstname, u.lastname, u.role,
+       l.latitude, l.longitude, l.accuracy_m, l.source, l.city, l.region, l.country, l.created_at
+FROM user_locations l
+JOIN users u ON u.member_id = l.member_id
+WHERE u.location_consent IS TRUE
+ORDER BY l.member_id, l.created_at DESC;
+
+-- ---------------------------------------------------------------------
+-- 10. Dwibahasa: teks pertanyaan & umpan balik versi Inggris
+-- ---------------------------------------------------------------------
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS question_text_en    VARCHAR(200);
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS feedback_match_en   TEXT;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS feedback_reflect_en TEXT;
+ALTER TABLE users     ADD COLUMN IF NOT EXISTS preferred_lang      VARCHAR(2) NOT NULL DEFAULT 'id' CHECK (preferred_lang IN ('id', 'en'));
+
 COMMIT;

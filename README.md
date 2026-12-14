@@ -35,3 +35,11 @@ npx expo start                # pindai QR dengan Expo Go
 ```
 
 Dokumentasi sistem (use case, kebutuhan fungsional & non-fungsional, aktor, activity diagram, kamus data, API) dan manual guide bergambar tersedia sebagai dokumen terpisah.
+
+## Baru di versi 2.1
+
+- Jawab 6 pertanyaan dengan **suara** (web dan mobile).
+- **Lokasi peserta** (dengan persetujuan, dibulatkan ±1 km) dan **Peta Sebaran** untuk admin.
+- Tampilan **bahasa Indonesia / Inggris** di web dan mobile.
+
+Rincian ada di `backend/README.md` dan `mobile/README.md`; diagram terbaru di `docs/diagram`.

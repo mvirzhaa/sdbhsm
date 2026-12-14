@@ -2,8 +2,28 @@
 const db = require('../db');
 const { AppError, titleCase, fillTemplate, str, fullName } = require('../lib/util');
 
-async function questions() {
-  return db.many(`SELECT * FROM questions ORDER BY seq`);
+/** Ganti teks pertanyaan/umpan balik ke versi Inggris bila lang = 'en' dan tersedia. */
+function localize(q, lang) {
+  if (!q || lang !== 'en') return q;
+  return {
+    ...q,
+    question_text_id: q.question_text,
+    question_text: q.question_text_en || q.question_text,
+    feedback_match: q.feedback_match_en || q.feedback_match,
+    feedback_reflect: q.feedback_reflect_en || q.feedback_reflect,
+  };
+}
+
+/** Terjemahkan kolom question_text pada baris v_answers / v_alternative_answers. */
+async function localizeRows(rows, lang) {
+  if (lang !== 'en' || !rows.length) return rows;
+  const qs = await db.many(`SELECT question_id, question_text_en FROM questions`);
+  const m = Object.fromEntries(qs.map((q) => [q.question_id, q.question_text_en]));
+  return rows.map((r) => (m[r.question_id] ? { ...r, question_text: m[r.question_id] } : r));
+}
+
+async function questions(lang) {
+  return (await db.many(`SELECT * FROM questions ORDER BY seq`)).map((q) => localize(q, lang));
 }
 
 async function question(qid) {
@@ -12,18 +32,18 @@ async function question(qid) {
   return q;
 }
 
-async function questionBySeq(seq) {
+async function questionBySeq(seq, lang) {
   const q = await db.one(`SELECT * FROM questions WHERE seq = $1`, [Number(seq)]);
   if (!q) throw new AppError('Pertanyaan tidak ditemukan', 404);
-  return q;
+  return localize(q, lang);
 }
 
 async function media(qid) {
   return db.many(`SELECT media_type, file_name, title FROM question_media WHERE question_id = $1 ORDER BY media_id`, [qid]);
 }
 
-async function answersOf(memberId) {
-  return db.many(`SELECT * FROM v_answers WHERE member_id = $1 ORDER BY seq`, [memberId]);
+async function answersOf(memberId, lang) {
+  return localizeRows(await db.many(`SELECT * FROM v_answers WHERE member_id = $1 ORDER BY seq`, [memberId]), lang);
 }
 
 /** Status progres konseling: berapa pertanyaan Side A/B sudah dijawab & langkah berikutnya. */
@@ -47,13 +67,14 @@ async function progress(memberId) {
 }
 
 /** Judul pertanyaan Side A; pertanyaan ke-6 menyebut jawaban ke-5 (seperti sistem lama). */
-async function sideATitle(memberId, q) {
+async function sideATitle(memberId, q, lang) {
   if (q.seq !== 6) return q.question_text;
   const prev = await db.one(
     `SELECT a.answer_side_a FROM answers a JOIN questions q ON q.question_id=a.question_id WHERE a.member_id=$1 AND q.seq=5`,
     [memberId]
   );
-  return prev ? `Manfaat apa yang Anda peroleh dari ${prev.answer_side_a} ?` : q.question_text;
+  if (!prev) return q.question_text;
+  return lang === 'en' ? `What benefit do you gain from ${prev.answer_side_a}?` : `Manfaat apa yang Anda peroleh dari ${prev.answer_side_a} ?`;
 }
 
 function cleanAnswer(raw) {
@@ -81,8 +102,8 @@ async function saveSideA(memberId, seq, rawAnswer) {
 }
 
 /** Jawab Side B: dibandingkan dengan jawaban alternatif, lalu beri umpan balik reflektif. */
-async function answerSideB(user, seq, rawAnswer) {
-  const q = await questionBySeq(seq);
+async function answerSideB(user, seq, rawAnswer, lang) {
+  const q = await questionBySeq(seq, lang);
   const p = await progress(user.member_id);
   if (!p.sideAComplete) throw new AppError('Selesaikan Side A terlebih dahulu', 409);
   const allowedMax = p.nextBSeq || p.total;
@@ -109,8 +130,8 @@ function buildFeedback(q, answer, matched, user) {
 }
 
 /** Umpan balik Side B yang tersimpan (untuk ditampilkan ulang). */
-async function sideBFeedback(user, seq) {
-  const q = await questionBySeq(seq);
+async function sideBFeedback(user, seq, lang) {
+  const q = await questionBySeq(seq, lang);
   const a = await db.one(`SELECT * FROM answers WHERE member_id=$1 AND question_id=$2`, [user.member_id, q.question_id]);
   if (!a || !a.answer_side_b) return null;
   return { question: q, answer: a.answer_side_b, ...buildFeedback(q, a.answer_side_b, a.side_b_matched, user) };
@@ -127,7 +148,7 @@ async function resetAll(memberId) {
 }
 
 // ---------------- Admin ----------------
-async function adminList({ q = '', page = 1, pageSize = 10 } = {}) {
+async function adminList({ q = '', page = 1, pageSize = 10, lang } = {}) {
   const kw = `%${str(q, 100)}%`;
   const where = `(firstname ILIKE $1 OR lastname ILIKE $1 OR email::text ILIKE $1 OR answer_side_a ILIKE $1 OR answer_side_b ILIKE $1 OR question_text ILIKE $1)`;
   const total = (await db.one(`SELECT count(*) AS n FROM v_answers WHERE ${where}`, [kw])).n;
@@ -137,17 +158,17 @@ async function adminList({ q = '', page = 1, pageSize = 10 } = {}) {
     `SELECT * FROM v_answers WHERE ${where} ORDER BY member_id DESC, seq ASC LIMIT ${Number(pageSize)} OFFSET ${(p - 1) * pageSize}`,
     [kw]
   );
-  return { rows, total, page: p, pages, pageSize };
+  return { rows: await localizeRows(rows, lang), total, page: p, pages, pageSize };
 }
 
-async function adminAll() {
-  return db.many(`SELECT * FROM v_answers WHERE role='konseli' ORDER BY member_id, seq`);
+async function adminAll(lang) {
+  return localizeRows(await db.many(`SELECT * FROM v_answers WHERE role='konseli' ORDER BY member_id, seq`), lang);
 }
 
-async function adminGet(id) {
+async function adminGet(id, lang) {
   const row = await db.one(`SELECT * FROM v_answers WHERE id = $1`, [id]);
   if (!row) throw new AppError('Data konseling tidak ditemukan', 404);
-  return row;
+  return (await localizeRows([row], lang))[0];
 }
 
 async function adminUpdate(id, input) {
@@ -176,7 +197,7 @@ async function adminDelete(id) {
 }
 
 module.exports = {
-  questions, question, questionBySeq, media, answersOf, progress, sideATitle,
+  localize, localizeRows, questions, question, questionBySeq, media, answersOf, progress, sideATitle,
   saveSideA, answerSideB, sideBFeedback, resetSideB, resetAll,
   adminList, adminAll, adminGet, adminUpdate, adminDelete,
 };

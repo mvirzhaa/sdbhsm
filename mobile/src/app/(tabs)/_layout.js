@@ -3,6 +3,7 @@ import { Redirect, Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../lib/auth';
 import { C, Loading } from '../../components/ui';
+import { t } from '../../lib/i18n';
 
 export default function TabsLayout() {
   const { user, ready } = useAuth();
@@ -20,10 +21,10 @@ export default function TabsLayout() {
         tabBarStyle: { borderTopColor: C.line },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Beranda', headerTitle: 'SDBHSM', tabBarIcon: icon('home-outline') }} />
-      <Tabs.Screen name="konseling" options={{ title: 'Konseling', headerTitle: 'Hasil Konseling', tabBarIcon: icon('journal-outline') }} />
-      <Tabs.Screen name="testimoni" options={{ title: 'Testimoni', tabBarIcon: icon('chatbubble-ellipses-outline') }} />
-      <Tabs.Screen name="akun" options={{ title: 'Akun', headerTitle: 'Akun Saya', tabBarIcon: icon('person-circle-outline') }} />
+      <Tabs.Screen name="index" options={{ title: t('Beranda'), headerTitle: 'SDBHSM', tabBarIcon: icon('home-outline') }} />
+      <Tabs.Screen name="konseling" options={{ title: t('Konseling'), headerTitle: t('Hasil Konseling'), tabBarIcon: icon('journal-outline') }} />
+      <Tabs.Screen name="testimoni" options={{ title: t('Testimoni'), tabBarIcon: icon('chatbubble-ellipses-outline') }} />
+      <Tabs.Screen name="akun" options={{ title: t('Akun'), headerTitle: t('Akun Saya'), tabBarIcon: icon('person-circle-outline') }} />
     </Tabs>
   );
 }

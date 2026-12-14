@@ -4,7 +4,7 @@ const db = require('../db');
 const { AppError, str } = require('../lib/util');
 
 const PUBLIC_COLS = `member_id, firstname, lastname, username, email, gender, father, mother,
-  address, contact, photo, role, is_active, created_at, updated_at`;
+  address, contact, photo, role, is_active, location_consent, location_consent_at, created_at, updated_at`;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

@@ -5,6 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Ionicons } from '@expo/vector-icons';
 import { api, mediaUrl } from '../lib/api';
 import { Button, C, Card, H1, Letter, Loading, P, Row, Screen, SideTag } from '../components/ui';
+import { t } from '../lib/i18n';
 
 function Rich({ text }) {
   // tebalkan jawaban konseli: blok teks dari API sudah polos; tampilkan apa adanya
@@ -22,7 +23,7 @@ export default function Evaluasi() {
     <Screen>
       <Card>
         <SideTag side="A" text="EVALUASI SIDE A" />
-        <H1 style={{ marginTop: 10, fontSize: 20 }}>Berikut hasil jawaban Anda</H1>
+        <H1 style={{ marginTop: 10, fontSize: 20 }}>{t('Berikut hasil jawaban Anda')}</H1>
         {d.answers.map((a) => (
           <Row key={a.seq} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f0ede5' }}>
             <Letter seq={a.seq} letter={a.letter} size={26} />
@@ -40,7 +41,7 @@ export default function Evaluasi() {
             <Pressable key={i} onPress={() => WebBrowser.openBrowserAsync(`https://www.youtube.com/watch?v=${b.id}`)} style={{ backgroundColor: '#111', borderRadius: 12, height: imgW * 0.5, alignItems: 'center', justifyContent: 'center', marginVertical: 8 }}>
               <Ionicons name="logo-youtube" size={44} color="#ff3b30" />
               <Text style={{ color: '#fff', marginTop: 6 }}>{b.caption}</Text>
-              <Text style={{ color: '#bbb', fontSize: 12 }}>Ketuk untuk memutar video</Text>
+              <Text style={{ color: '#bbb', fontSize: 12 }}>{t('Ketuk untuk memutar video')}</Text>
             </Pressable>
           );
           return null;

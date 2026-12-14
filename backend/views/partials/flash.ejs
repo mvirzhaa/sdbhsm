@@ -1,10 +1,10 @@
 <% if (flash) { %>
 <div class="alert alert-<%= flash.type %> alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
   <i class="bi <%= flash.type === 'success' ? 'bi-check-circle-fill' : flash.type === 'danger' ? 'bi-x-octagon-fill' : 'bi-info-circle-fill' %>"></i>
-  <div><%= flash.message %></div>
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+  <div><%= t(flash.message) %></div>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t('Tutup') %>"></button>
 </div>
 <% } %>
 <% if (typeof error !== 'undefined' && error) { %>
-<div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-triangle-fill"></i><div><%= error %></div></div>
+<div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-triangle-fill"></i><div><%= t(error) %></div></div>
 <% } %>

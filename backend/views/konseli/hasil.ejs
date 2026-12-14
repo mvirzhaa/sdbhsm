@@ -4,39 +4,39 @@
   <div class="mx-auto" style="max-width:960px">
     <%- include('../partials/flash') %>
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-      <div><div class="eyebrow">Konseling</div><h1 class="h3 page-title m-0">Hasil Konseling Saya</h1></div>
+      <div><div class="eyebrow"><%= t('Konseling') %></div><h1 class="h3 page-title m-0"><%= t('Hasil Konseling Saya') %></h1></div>
       <div class="d-flex gap-2 no-print">
-        <% if (progress.sideAComplete) { %><a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/konseling/evaluasi"><i class="bi bi-journal-text me-1"></i>Evaluasi Side A</a><% } %>
-        <% if (answers.length) { %><button class="btn btn-sm btn-outline-secondary" data-print><i class="bi bi-printer me-1"></i>Cetak</button><% } %>
+        <% if (progress.sideAComplete) { %><a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/konseling/evaluasi"><i class="bi bi-journal-text me-1"></i><%= t('Evaluasi Side A') %></a><% } %>
+        <% if (answers.length) { %><button class="btn btn-sm btn-outline-secondary" data-print><i class="bi bi-printer me-1"></i><%= t('Cetak') %></button><% } %>
       </div>
     </div>
 
     <% if (!answers.length) { %>
       <div class="panel panel-pad text-center">
         <i class="bi bi-inbox display-5 text-muted"></i>
-        <p class="mt-2">Anda belum mengikuti permainan kartu SDBHSM.</p>
-        <a href="<%= basePath %>/konseling/side-a/1" class="btn btn-primary"><i class="bi bi-play-circle me-1"></i>Mulai sekarang</a>
+        <p class="mt-2"><%= t('Anda belum mengikuti permainan kartu SDBHSM.') %></p>
+        <a href="<%= basePath %>/konseling/side-a/1" class="btn btn-primary"><i class="bi bi-play-circle me-1"></i><%= t('Mulai sekarang') %></a>
       </div>
     <% } else { %>
       <div class="panel panel-pad mb-4">
         <div class="table-responsive">
         <table class="table align-middle compare-table mb-0">
-          <thead><tr><th>Pertanyaan</th><th><span class="side-tag side-a">SIDE A</span></th><th><span class="side-tag side-b">SIDE B</span></th></tr></thead>
+          <thead><tr><th><%= t('Pertanyaan') %></th><th><span class="side-tag side-a">SIDE A</span></th><th><span class="side-tag side-b">SIDE B</span></th></tr></thead>
           <tbody>
           <% answers.forEach(function(a){ %>
             <tr>
               <td><span class="letter sm l<%= a.seq %> me-2"><%= a.letter %></span><%= a.question_text %></td>
               <td><div class="fw-semibold"><%= a.answer_side_a %></div><div class="small text-muted"><%= fmtDate(a.date_side_a) %></div></td>
-              <td><% if (a.answer_side_b) { %><div class="fw-semibold"><%= a.answer_side_b %> <% if (a.side_b_matched) { %><i class="bi bi-check2-circle text-success" title="Sesuai jawaban kesadaran"></i><% } %></div><div class="small text-muted"><%= fmtDate(a.date_side_b) %></div><% } else { %><span class="text-muted small">Belum dijawab</span><% } %></td>
+              <td><% if (a.answer_side_b) { %><div class="fw-semibold"><%= a.answer_side_b %> <% if (a.side_b_matched) { %><i class="bi bi-check2-circle text-success" title="<%= t('Sesuai jawaban kesadaran') %>"></i><% } %></div><div class="small text-muted"><%= fmtDate(a.date_side_b) %></div><% } else { %><span class="text-muted small"><%= t('Belum dijawab') %></span><% } %></td>
             </tr>
           <% }) %>
           </tbody>
         </table>
         </div>
         <% if (!progress.sideAComplete) { %>
-          <div class="alert alert-info mt-3 mb-0">Side A belum selesai. <a href="<%= basePath %>/konseling/side-a/<%= progress.nextASeq %>">Lanjutkan Side A</a></div>
+          <div class="alert alert-info mt-3 mb-0"><%= t('Side A belum selesai.') %> <a href="<%= basePath %>/konseling/side-a/<%= progress.nextASeq %>"><%= t('Lanjutkan Side A') %></a></div>
         <% } else if (!progress.sideBComplete) { %>
-          <div class="alert alert-info mt-3 mb-0">Side B belum selesai. <a href="<%= basePath %>/konseling/side-b/<%= progress.nextBSeq %>">Lanjutkan Side B</a></div>
+          <div class="alert alert-info mt-3 mb-0"><%= t('Side B belum selesai.') %> <a href="<%= basePath %>/konseling/side-b/<%= progress.nextBSeq %>"><%= t('Lanjutkan Side B') %></a></div>
         <% } %>
       </div>
 
@@ -45,19 +45,19 @@
           <% compare.forEach(function(c){ %><p class="mb-2"><%- c %></p><% }) %>
         </div>
         <div class="muhasabah mb-4">
-          <h2 class="h3 mb-3">MUHASABAH</h2>
+          <h2 class="h3 mb-3"><%= t('MUHASABAH') %></h2>
           <% muhasabah.forEach(function(m){ %><p><%= m %></p><% }) %>
           <p class="text-center mt-4 mb-0">_____***_____<br><b><%= author %></b></p>
         </div>
         <div class="d-flex flex-wrap gap-2 justify-content-center no-print">
-          <a href="<%= basePath %>/testimoni" class="btn btn-primary"><i class="bi bi-chat-quote me-1"></i>Tulis Testimoni</a>
-          <form method="post" action="<%= basePath %>/konseling/ulang" data-confirm="Ulangi Side B? Jawaban Side B sebelumnya akan dihapus.">
+          <a href="<%= basePath %>/testimoni" class="btn btn-primary"><i class="bi bi-chat-quote me-1"></i><%= t('Tulis Testimoni') %></a>
+          <form method="post" action="<%= basePath %>/konseling/ulang" data-confirm="<%= t('Ulangi Side B? Jawaban Side B sebelumnya akan dihapus.') %>">
             <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="mode" value="b">
-            <button class="btn btn-outline-primary"><i class="bi bi-arrow-repeat me-1"></i>Ulangi Side B</button>
+            <button class="btn btn-outline-primary"><i class="bi bi-arrow-repeat me-1"></i><%= t('Ulangi Side B') %></button>
           </form>
-          <form method="post" action="<%= basePath %>/konseling/ulang" data-confirm="Mulai ulang seluruh permainan? Semua jawaban Anda akan dihapus.">
+          <form method="post" action="<%= basePath %>/konseling/ulang" data-confirm="<%= t('Mulai ulang seluruh permainan? Semua jawaban Anda akan dihapus.') %>">
             <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="mode" value="semua">
-            <button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Main dari Awal</button>
+            <button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i><%= t('Main dari Awal') %></button>
           </form>
         </div>
       <% } %>

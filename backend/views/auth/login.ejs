@@ -1,34 +1,35 @@
 <%- include('../partials/head') %>
 <div class="auth-wrap">
   <%- include('../partials/auth-side') %>
-  <section class="auth-form">
+  <section class="auth-form position-relative">
+    <div class="d-flex justify-content-end mb-3 position-absolute top-0 end-0 p-3"><%- include('../partials/lang-switch-dark') %></div>
     <div class="auth-card">
-      <div class="eyebrow"><%= adminMode ? 'Panel Admin' : 'Selamat datang' %></div>
-      <h2 class="page-title mb-1"><%= adminMode ? 'Masuk sebagai Admin' : 'Silakan Masuk' %></h2>
-      <p class="text-muted mb-4"><%= adminMode ? 'Gunakan akun konselor/admin untuk mengelola data.' : 'Untuk memulai permainan kartu SDBHSM, masuk dengan akun Anda.' %></p>
+      <div class="eyebrow"><%= t(adminMode ? 'Panel Admin' : 'Selamat datang') %></div>
+      <h2 class="page-title mb-1"><%= t(adminMode ? 'Masuk sebagai Admin' : 'Silakan Masuk') %></h2>
+      <p class="text-muted mb-4"><%= t(adminMode ? 'Gunakan akun konselor/admin untuk mengelola data.' : 'Untuk memulai permainan kartu SDBHSM, masuk dengan akun Anda.') %></p>
       <%- include('../partials/flash') %>
       <form method="post" action="<%= basePath %><%= adminMode ? '/admin/login' : '/login' %>" novalidate>
         <input type="hidden" name="_csrf" value="<%= csrf %>">
         <div class="mb-3">
-          <label class="form-label" for="login">Username atau Email</label>
+          <label class="form-label" for="login"><%= t('Username atau Email') %></label>
           <div class="input-group"><span class="input-group-text"><i class="bi bi-person"></i></span>
             <input class="form-control" id="login" name="login" value="<%= old.login || '' %>" autocomplete="username" required autofocus></div>
         </div>
         <div class="mb-4">
-          <label class="form-label" for="password">Password</label>
+          <label class="form-label" for="password"><%= t('Password') %></label>
           <div class="input-group"><span class="input-group-text"><i class="bi bi-lock"></i></span>
             <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
-            <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button></div>
+            <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="<%= t('Tampilkan password') %>"><i class="bi bi-eye"></i></button></div>
         </div>
-        <button class="btn btn-primary w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</button>
+        <button class="btn btn-primary w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i><%= t('Masuk') %></button>
       </form>
       <% if (!adminMode) { %>
       <div class="panel p-3 mt-4 d-flex align-items-center justify-content-between gap-3">
-        <div class="small text-muted">Belum memiliki akun? Daftar gratis untuk mengikuti konseling.</div>
-        <a href="<%= basePath %>/register" class="btn btn-outline-primary btn-sm text-nowrap">Daftar</a>
+        <div class="small text-muted"><%= t('Belum memiliki akun? Daftar gratis untuk mengikuti konseling.') %></div>
+        <a href="<%= basePath %>/register" class="btn btn-outline-primary btn-sm text-nowrap"><%= t('Daftar') %></a>
       </div>
       <% } else { %>
-      <p class="small text-muted mt-4 mb-0"><a href="<%= basePath %>/login"><i class="bi bi-arrow-left"></i> Kembali ke halaman konseli</a></p>
+      <p class="small text-muted mt-4 mb-0"><a href="<%= basePath %>/login"><i class="bi bi-arrow-left"></i> <%= t('Kembali ke halaman konseli') %></a></p>
       <% } %>
     </div>
   </section>

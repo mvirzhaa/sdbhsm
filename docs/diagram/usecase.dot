@@ -1,8 +1,8 @@
 digraph U { graph [fontname="Helvetica", rankdir=LR, nodesep=0.22, ranksep=1.3, bgcolor=white, pad=0.3, label=<<B>Use Case Diagram – Sistem SDBHSM v2</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
 node [fontname="Helvetica", fontsize=12]; edge [color="#555555", arrowhead=none];
-Pengunjung [shape=none, image="actor.png", labelloc=b, label="Pengunjung", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
-Konseli [shape=none, image="actor.png", labelloc=b, label="Konseli", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
-Admin [shape=none, image="actor.png", labelloc=b, label="Admin / Konselor", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
+Pengunjung [shape=none, image="/home/claude/diagrams/actor.png", labelloc=b, label="Pengunjung", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
+Konseli [shape=none, image="/home/claude/diagrams/actor.png", labelloc=b, label="Konseli", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
+Admin [shape=none, image="/home/claude/diagrams/actor.png", labelloc=b, label="Admin / Konselor", fontsize=14, height=1.6, width=0.8, imagescale=true, fixedsize=false];
 subgraph cluster_sys { label=<<B>Sistem SDBHSM (Web &amp; Mobile)</B>>; fontsize=15; style="rounded"; color="#1f3a68"; penwidth=1.5;
   UC01 [shape=ellipse, style=filled, fillcolor="white", color="#1f3a68", label="UC01\nRegistrasi akun", margin="0.05"];
   UC02 [shape=ellipse, style=filled, fillcolor="white", color="#1f3a68", label="UC02\nLogin", margin="0.05"];
@@ -33,6 +33,14 @@ alternatif", margin="0.05"];
   UC17 [shape=ellipse, style=filled, fillcolor="#e3ecf8", color="#1f3a68", label="UC17\nMengelola pertanyaan
 & umpan balik", margin="0.05"];
   UC18 [shape=ellipse, style=filled, fillcolor="#e3ecf8", color="#1f3a68", label="UC18\nMencetak laporan", margin="0.05"];
+  UC19 [shape=ellipse, style=filled, fillcolor="#e5f6ec", color="#1f3a68", label="UC19\nMenjawab
+dengan suara", margin="0.05"];
+  UC20 [shape=ellipse, style=filled, fillcolor="#e5f6ec", color="#1f3a68", label="UC20\nMengatur izin
+lokasi", margin="0.05"];
+  UC21 [shape=ellipse, style=filled, fillcolor="#e5f6ec", color="#1f3a68", label="UC21\nMelihat peta
+sebaran pengguna", margin="0.05"];
+  UC22 [shape=ellipse, style=filled, fillcolor="#e5f6ec", color="#1f3a68", label="UC22\nMemilih bahasa
+(ID / EN)", margin="0.05"];
 }
 Pengunjung -> UC01;
 Konseli -> UC02;
@@ -45,6 +53,7 @@ Konseli -> UC08;
 Konseli -> UC09;
 Konseli -> UC10;
 Konseli -> UC11;
+Konseli -> UC20;
 UC02 -> Admin [constraint=false];
 UC03 -> Admin [constraint=false];
 UC12 -> Admin;
@@ -54,6 +63,8 @@ UC15 -> Admin;
 UC16 -> Admin;
 UC17 -> Admin;
 UC18 -> Admin;
+UC21 -> Admin;
+UC20 -> UC21 [style=invis];
 UC01 -> UC12 [style=invis];
 UC04 -> UC13 [style=invis];
 UC05 -> UC14 [style=invis];
@@ -61,6 +72,9 @@ UC07 -> UC15 [style=invis];
 UC08 -> UC16 [style=invis];
 UC10 -> UC17 [style=invis];
 UC11 -> UC18 [style=invis];
+UC19 -> UC05 [style=dashed, arrowhead=open, label="«extend»", fontsize=10, constraint=false];
+UC19 -> UC07 [style=dashed, arrowhead=open, label="«extend»", fontsize=10, constraint=false];
+Pengunjung -> UC22; Konseli -> UC22 [constraint=false]; UC22 -> Admin [constraint=false];
 UC07 -> UC05 [style=dashed, arrowhead=open, label="«include»", fontsize=10, constraint=false];
 UC08 -> UC07 [style=dashed, arrowhead=open, label="«include»", fontsize=10, constraint=false];
 Admin -> Konseli [arrowhead=onormal, style=dashed, constraint=false, xlabel="dapat juga bermain", fontsize=10];

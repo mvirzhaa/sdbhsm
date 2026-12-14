@@ -1,11 +1,11 @@
 <aside class="auth-side">
-  <img src="<%= basePath %>/public/img/logo.png" alt="Logo SDBHSM" class="auth-logo">
-  <div class="eyebrow mb-2">Bimbingan dan Konseling Islami</div>
+  <img src="<%= basePath %>/public/img/logo.png" alt="<%= t('Logo SDBHSM') %>" class="auth-logo">
+  <div class="eyebrow mb-2"><%= t('Bimbingan dan Konseling Islami') %></div>
   <h1>SDBHSM</h1>
-  <p class="lead-hide mt-2">Permainan kartu interaktif antara konselor dan konseli untuk menumbuhkan kesadaran penuh dengan prinsip <i>di sini dan sekarang</i>.</p>
+  <p class="lead-hide mt-2"><%- t('Permainan kartu interaktif antara konselor dan konseli untuk menumbuhkan kesadaran penuh dengan prinsip <i>di sini dan sekarang</i>.') %></p>
   <ul class="slogans">
     <% [['S','Siapakah Anda?'],['D','Dari mana Anda berasal?'],['B','Berada di mana Anda saat ini?'],['H','Hendak ke mana tujuan Anda?'],['S','Sedang apa Anda saat ini?'],['M','Manfaat apa yang Anda peroleh?']].forEach(function(s,i){ %>
-      <li><span class="letter sm l<%= i+1 %>"><%= s[0] %></span><%= s[1] %></li>
+      <li><span class="letter sm l<%= i+1 %>"><%= s[0] %></span><%= t(s[1]) %></li>
     <% }) %>
   </ul>
 </aside>

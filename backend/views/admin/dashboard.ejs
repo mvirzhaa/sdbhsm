@@ -3,40 +3,40 @@
   <% [['bi-people','#e3ecf8','#1f4f8f',s.konseli,'Konseli terdaftar'],['bi-journal-check','#fdecdf','#a24a12',s.peserta,'Konseli ikut konseling'],['bi-flag','#e5f6ec','#1f7a44',s.selesai_b,'Selesai Side A & B'],['bi-chat-quote','#fbf3dc','#8a5a00',s.testimoni,'Testimoni']].forEach(function(c){ %>
   <div class="col-6 col-xl-3"><div class="stat d-flex gap-3 align-items-center">
     <span class="ico" style="background:<%= c[1] %>;color:<%= c[2] %>"><i class="bi <%= c[0] %>"></i></span>
-    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= c[4] %></div></div></div></div>
+    <div><div class="num"><%= c[3] %></div><div class="lbl"><%= t(c[4]) %></div></div></div></div>
   <% }) %>
 </div>
 <div class="row g-3 mb-4">
   <div class="col-xl-7"><div class="panel panel-pad h-100">
-    <h2 class="h6 fw-bold mb-3">Jawaban per pertanyaan</h2>
-    <div style="height:280px"><canvas id="chartPerQuestion" data-chart='<%= JSON.stringify({ labels: s.perQuestion.map(function(q){ return q.letter + ' · ' + q.question_text.replace(" ?", "?") }), a: s.perQuestion.map(function(q){return q.side_a}), b: s.perQuestion.map(function(q){return q.side_b}), s: s.perQuestion.map(function(q){return q.sadar}) }) %>'></canvas></div>
+    <h2 class="h6 fw-bold mb-3"><%= t('Jawaban per pertanyaan') %></h2>
+    <div style="height:280px"><canvas id="chartPerQuestion" data-chart='<%= JSON.stringify({ labels: s.perQuestion.map(function(q){ return q.letter + ' · ' + q.question_text.replace(" ?", "?") }), a: s.perQuestion.map(function(q){return q.side_a}), b: s.perQuestion.map(function(q){return q.side_b}), s: s.perQuestion.map(function(q){return q.sadar}), names: [t('Side A'), t('Side B'), t('Jawaban "sadar"')] }) %>'></canvas></div>
   </div></div>
   <div class="col-xl-5"><div class="panel panel-pad h-100">
-    <h2 class="h6 fw-bold mb-3">Konseli baru per bulan</h2>
-    <div style="height:280px"><canvas id="chartPerMonth" data-chart='<%= JSON.stringify({ labels: s.perMonth.map(function(m){return m.bulan}), values: s.perMonth.map(function(m){return m.peserta}) }) %>'></canvas></div>
+    <h2 class="h6 fw-bold mb-3"><%= t('Konseli baru per bulan') %></h2>
+    <div style="height:280px"><canvas id="chartPerMonth" data-chart='<%= JSON.stringify({ labels: s.perMonth.map(function(m){return m.bulan}), values: s.perMonth.map(function(m){return m.peserta}), name: t('Konseli mulai konseling') }) %>'></canvas></div>
   </div></div>
 </div>
 <div class="row g-3">
   <div class="col-xl-7"><div class="table-wrap">
-    <div class="p-3 d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold m-0">Aktivitas konseling terbaru</h2><a class="small" href="<%= basePath %>/admin/konseling">Lihat semua</a></div>
+    <div class="p-3 d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold m-0"><%= t('Aktivitas konseling terbaru') %></h2><a class="small" href="<%= basePath %>/admin/konseling"><%= t('Lihat semua') %></a></div>
     <table class="table table-hover">
-      <thead><tr><th>Konseli</th><th>Side A</th><th>Side B</th><th>Terakhir</th></tr></thead>
+      <thead><tr><th><%= t('Konseli') %></th><th><%= t('Side A') %></th><th><%= t('Side B') %></th><th><%= t('Terakhir') %></th></tr></thead>
       <tbody>
       <% s.recent.forEach(function(r){ %><tr><td><a href="<%= basePath %>/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a></td><td><%= r.side_a_done %>/6</td><td><%= r.side_b_done %>/6</td><td class="small text-muted"><%= fmtDate(r.last_activity) %></td></tr><% }) %>
-      <% if (!s.recent.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Belum ada aktivitas</td></tr><% } %>
+      <% if (!s.recent.length) { %><tr><td colspan="4" class="text-center text-muted py-4"><%= t('Belum ada aktivitas') %></td></tr><% } %>
       </tbody>
     </table>
   </div></div>
   <div class="col-xl-5"><div class="panel panel-pad h-100">
-    <h2 class="h6 fw-bold mb-3">Ringkasan</h2>
+    <h2 class="h6 fw-bold mb-3"><%= t('Ringkasan') %></h2>
     <dl class="dl-grid mb-3">
-      <dt>Akun admin</dt><dd><%= s.admin %></dd>
-      <dt>Selesai Side A</dt><dd><%= s.selesai_a %> konseli</dd>
-      <dt>Jawaban alternatif</dt><dd><%= s.alternatif %> kunci jawaban</dd>
+      <dt><%= t('Akun admin') %></dt><dd><%= s.admin %></dd>
+      <dt><%= t('Selesai Side A') %></dt><dd><%= s.selesai_a %> <%= t('konseli') %></dd>
+      <dt><%= t('Jawaban alternatif') %></dt><dd><%= s.alternatif %> <%= t('kunci jawaban') %></dd>
     </dl>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/konseli/tambah"><i class="bi bi-person-plus me-1"></i>Tambah konseli</a>
-      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/cetak/konseling" target="_blank"><i class="bi bi-printer me-1"></i>Cetak konseling</a>
+      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/konseli/tambah"><i class="bi bi-person-plus me-1"></i><%= t('Tambah konseli') %></a>
+      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/cetak/konseling" target="_blank"><i class="bi bi-printer me-1"></i><%= t('Cetak konseling') %></a>
     </div>
   </div></div>
 </div>

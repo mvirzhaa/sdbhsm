@@ -9,6 +9,20 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const db = require('../src/db');
 
+// [lat, lng, kota, provinsi, sumber] - koordinat perkiraan (dibulatkan) pusat kota
+const places = [
+  null,
+  [-6.40, 106.82, 'Kota Depok', 'Jawa Barat', 'android'],
+  [-6.48, 106.85, 'Kabupaten Bogor', 'Jawa Barat', 'web'],
+  [-6.92, 106.93, 'Kota Sukabumi', 'Jawa Barat', 'android'],
+  [-6.59, 106.79, 'Kota Bogor', 'Jawa Barat', 'ios'],
+  [-6.82, 107.14, 'Kabupaten Cianjur', 'Jawa Barat', 'android'],
+  [-6.21, 106.85, 'Jakarta Selatan', 'DKI Jakarta', 'web'],
+  [-6.24, 107.00, 'Kota Bekasi', 'Jawa Barat', 'android'],
+  [-6.56, 106.73, 'Kabupaten Bogor', 'Jawa Barat', 'web'],
+  null,
+];
+
 const people = [
   ['Aisyah', 'Putri Rahmawati', 'aisyah', 'P', 'Bogor'],
   ['Fajar', 'Nugraha', 'fajar', 'L', 'Depok'],
@@ -48,7 +62,7 @@ const testis = [
   const hashAdmin = await bcrypt.hash('admin123', 10);
   const hash = await bcrypt.hash('konseli123', 10);
   await db.tx(async (c) => {
-    await c.query(`TRUNCATE answers, testimonials, activity_log, session, alternative_answers RESTART IDENTITY`);
+    await c.query(`TRUNCATE answers, testimonials, activity_log, session, alternative_answers, user_locations RESTART IDENTITY`);
     await c.query(fs.readFileSync(path.join(__dirname, '..', 'database', 'seed.sql'), 'utf8').replace(/\b(BEGIN|COMMIT);/g, ''));
     await c.query(`DELETE FROM users`);
     await c.query(`ALTER SEQUENCE users_member_id_seq RESTART WITH 1`);
@@ -68,6 +82,14 @@ const testis = [
           i % 2 ? 'Bapak ' + l.split(' ')[0] : null, i % 2 ? 'Ibu Siti' : null, created]
       );
       const id = rows[0].member_id;
+      const pl = places[i];
+      if (pl) {
+        await c.query(`UPDATE users SET location_consent = TRUE, location_consent_at = $2 WHERE member_id = $1`, [id, created]);
+        await c.query(`INSERT INTO user_locations (member_id, latitude, longitude, accuracy_m, source, city, region, country, created_at)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,'Indonesia',$8)`, [id, pl[0], pl[1], 1200, pl[4], pl[2], pl[3], new Date(created.getTime() + 3000000)]);
+      } else if (i === 9) {
+        await c.query(`UPDATE users SET location_consent = FALSE, location_consent_at = now() WHERE member_id = $1`, [id]);
+      }
       if (i === 0) continue; // aisyah: belum mulai (untuk demo alur dari awal)
       const doneA = i === 9 ? 3 : 6;               // yusuf baru sampai pertanyaan 3
       const doneB = i >= 7 ? 0 : 6;                // ilham & kamila belum Side B

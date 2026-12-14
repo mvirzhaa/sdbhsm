@@ -2,26 +2,42 @@
 <%- include('../partials/nav') %>
 <main class="container py-4">
   <%- include('../partials/flash') %>
+  <% if (user.role === 'konseli' && location.consent === null) { %>
+  <div class="panel panel-pad consent-card mb-4">
+    <div class="d-flex gap-3 align-items-start">
+      <i class="bi bi-geo-alt-fill fs-3 text-warning lh-1"></i>
+      <div class="flex-grow-1">
+        <div class="fw-bold"><%= t('Bantu kami memetakan sebaran pengguna SDBHSM') %></div>
+        <div class="small text-muted mb-3"><%= t('Bolehkah kami mencatat lokasi perkiraan Anda (dibulatkan ± 1 km, tanpa alamat)? Data hanya dilihat admin untuk peta sebaran dan dapat Anda cabut kapan saja di menu Akun.') %></div>
+        <form method="post" action="<%= basePath %>/lokasi/izin" class="d-flex gap-2">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="btn btn-primary btn-sm" name="consent" value="ya"><i class="bi bi-check2 me-1"></i><%= t('Izinkan') %></button>
+          <button class="btn btn-outline-secondary btn-sm" name="consent" value="tidak"><%= t('Tidak') %></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <% } %>
   <section class="hero mb-4">
     <div class="row align-items-center g-4 position-relative" style="z-index:1">
       <div class="col-lg-8">
-        <div class="eyebrow mb-2">Assalamu'alaikum, <%= user.firstname %></div>
-        <h1 class="mb-3">Bimbingan dan Konseling Islami</h1>
-        <p class="lead mb-4">Kenali diri Anda melalui enam pertanyaan kartu SDBHSM. Jawab dengan jujur pada <b>Side A</b>, renungkan evaluasinya, lalu jawab kembali pada <b>Side B</b>.</p>
+        <div class="eyebrow mb-2"><%= t('Assalamu\'alaikum, {nama}', { nama: user.firstname }) %></div>
+        <h1 class="mb-3"><%= t('Bimbingan dan Konseling Islami') %></h1>
+        <p class="lead mb-4"><%- t('Kenali diri Anda melalui enam pertanyaan kartu SDBHSM. Jawab dengan jujur pada <b>Side A</b>, renungkan evaluasinya, lalu jawab kembali pada <b>Side B</b>.') %></p>
         <% var startUrl = !progress.sideAComplete ? '/konseling/side-a/' + (progress.nextASeq || 1) : !progress.sideBComplete ? (progress.sideBDone ? '/konseling/side-b/' + progress.nextBSeq : '/konseling/evaluasi') : '/konseling'; %>
         <a href="<%= url(startUrl) %>" class="btn btn-warning btn-lg fw-semibold px-4">
-          <i class="bi bi-play-circle-fill me-2"></i><%= progress.sideADone === 0 ? 'Mulai Permainan Kartu' : progress.sideBComplete ? 'Lihat Hasil Konseling' : 'Lanjutkan Permainan' %>
+          <i class="bi bi-play-circle-fill me-2"></i><%= t(progress.sideADone === 0 ? 'Mulai Permainan Kartu' : progress.sideBComplete ? 'Lihat Hasil Konseling' : 'Lanjutkan Permainan') %>
         </a>
       </div>
-      <div class="col-lg-4 text-center d-none d-lg-block"><img src="<%= basePath %>/public/img/logo.png" class="hero-logo" alt="Kartu SDBHSM"></div>
+      <div class="col-lg-4 text-center d-none d-lg-block"><img src="<%= basePath %>/public/img/logo.png" class="hero-logo" alt="<%= t('Kartu SDBHSM') %>"></div>
     </div>
   </section>
 
   <div class="row g-4">
     <div class="col-lg-7">
       <div class="panel panel-pad h-100">
-        <div class="eyebrow">Tentang</div>
-        <h2 class="h4 page-title mb-3">Apa itu SDBHSM?</h2>
+        <div class="eyebrow"><%= t('Tentang') %></div>
+        <h2 class="h4 page-title mb-3"><%= t('Apa itu SDBHSM?') %></h2>
         <% about.forEach(function(p){ %><p><%= p %></p><% }) %>
         <div class="slogan-grid mt-3">
           <% qs.forEach(function(q){ %>
@@ -32,17 +48,17 @@
     </div>
     <div class="col-lg-5">
       <div class="panel panel-pad h-100">
-        <div class="eyebrow">Kemajuan Anda</div>
-        <h2 class="h4 page-title mb-3">Progres Konseling</h2>
+        <div class="eyebrow"><%= t('Kemajuan Anda') %></div>
+        <h2 class="h4 page-title mb-3"><%= t('Progres Konseling') %></h2>
         <div class="d-flex justify-content-between small mb-1"><span><span class="side-tag side-a">SIDE A</span></span><span><%= progress.sideADone %>/6</span></div>
         <div class="progress progress-sdb mb-3"><div class="progress-bar" style="width:<%= Math.round(progress.sideADone / 6 * 100) %>%"></div></div>
         <div class="d-flex justify-content-between small mb-1"><span><span class="side-tag side-b">SIDE B</span></span><span><%= progress.sideBDone %>/6</span></div>
         <div class="progress progress-sdb mb-4"><div class="progress-bar" style="width:<%= Math.round(progress.sideBDone / 6 * 100) %>%"></div></div>
         <ol class="small text-muted ps-3 mb-0">
-          <li class="mb-1">Jawab 6 pertanyaan <b>Side A</b> sesuai yang Anda rasakan.</li>
-          <li class="mb-1">Baca <b>Evaluasi Side A</b> beserta gambar dan videonya.</li>
-          <li class="mb-1">Jawab kembali 6 pertanyaan pada <b>Side B</b> dan simak umpan baliknya.</li>
-          <li>Bandingkan hasil dan baca <b>Muhasabah</b>, lalu tulis testimoni.</li>
+          <li class="mb-1"><%- t('Jawab 6 pertanyaan <b>Side A</b> sesuai yang Anda rasakan.') %></li>
+          <li class="mb-1"><%- t('Baca <b>Evaluasi Side A</b> beserta gambar dan videonya.') %></li>
+          <li class="mb-1"><%- t('Jawab kembali 6 pertanyaan pada <b>Side B</b> dan simak umpan baliknya.') %></li>
+          <li><%- t('Bandingkan hasil dan baca <b>Muhasabah</b>, lalu tulis testimoni.') %></li>
         </ol>
       </div>
     </div>

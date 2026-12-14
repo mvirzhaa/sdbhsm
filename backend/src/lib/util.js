@@ -47,10 +47,10 @@ function str(v, max = 500) {
   return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 }
 
-function fmtDate(d) {
+function fmtDate(d, lang) {
   if (!d) return '-';
   const dt = new Date(d);
-  return dt.toLocaleString('id-ID', {
+  return dt.toLocaleString(lang === 'en' ? 'en-GB' : 'id-ID', {
     day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
     timeZone: process.env.TZ_DISPLAY || 'Asia/Jakarta',
   });

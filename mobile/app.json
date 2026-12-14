@@ -31,7 +31,23 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SDBHSM memakai lokasi perkiraan Anda (bila Anda izinkan) untuk peta sebaran pengguna."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "SDBHSM memakai mikrofon agar Anda dapat menjawab pertanyaan dengan suara.",
+          "speechRecognitionPermission": "SDBHSM mengubah suara Anda menjadi teks jawaban.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
     ],
     "extra": {
       "apiUrl": "http://10.0.2.2:3000"

@@ -1,0 +1,31 @@
+digraph G { graph [fontname="Helvetica", rankdir=TB, nodesep=0.45, ranksep=0.42, newrank=true, splines=ortho, bgcolor=white, pad=0.3, label=<<B>AD-13 Memilih Bahasa (Indonesia / Inggris)</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=13]; edge [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.8];
+subgraph cluster_0 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr0 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Pengguna</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.28, fixedsize=true];
+  a1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menekan tombol ID / EN<BR/>(atas halaman atau menu Akun)>, margin="0.18,0.08"];
+  a2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Melanjutkan memakai aplikasi<BR/>dalam bahasa pilihan>, margin="0.18,0.08"];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true, color=black];
+}
+subgraph cluster_1 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr1 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Sistem</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  d1 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Platform?>, fontsize=12, margin="0.05"];
+  b1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Web: simpan cookie lang<BR/>(1 tahun)>, margin="0.18,0.08"];
+  b2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Mobile: simpan di<BR/>penyimpanan aman HP>, margin="0.18,0.08"];
+  b3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Kirim header X-Lang<BR/>pada setiap panggilan API>, margin="0.18,0.08"];
+  b4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Terjemahkan antarmuka, pesan,<BR/>pertanyaan, umpan balik, evaluasi>, margin="0.18,0.08"];
+}
+{ rank=min; lanehdr0; lanehdr1; }
+lanehdr0 -> lanehdr1 [style=invis];
+lanehdr0 -> s [style=invis];
+lanehdr1 -> d1 [style=invis];
+s -> a1 [];
+a1 -> d1 [];
+d1 -> b1 [xlabel=<web>];
+d1 -> b2 [xlabel=<mobile>];
+b2 -> b3 [];
+b1 -> b4 [];
+b3 -> b4 [];
+b4 -> a2 [];
+a2 -> e [];
+}

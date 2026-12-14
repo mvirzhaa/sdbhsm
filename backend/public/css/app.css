@@ -138,3 +138,13 @@ footer.site { color: var(--muted); font-size: .85rem; padding: 1.5rem 0; text-al
 .print-table th { background: #eee; }
 @media print { .no-print { display: none !important; } .print-page { padding: 0; } body { background: #fff; } }
 @media (min-width: 993px) { .admin-shell { background: linear-gradient(to right, #13284a 250px, transparent 250px); } .sidebar { align-self: start; } }
+
+/* ---------- Suara, lokasi, peta, bahasa ---------- */
+.voice-btn { min-width: 52px; }
+.voice-on { animation: voicePulse 1.2s infinite; }
+@keyframes voicePulse { 0% { box-shadow: 0 0 0 0 rgba(220,53,69,.5); } 70% { box-shadow: 0 0 0 12px rgba(220,53,69,0); } 100% { box-shadow: 0 0 0 0 rgba(220,53,69,0); } }
+.sebaran-map { height: 520px; border-radius: 10px; background: #dfe9f3; }
+.map-legend { background: #fff; padding: .4rem .6rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-size: .8rem; display: flex; gap: .7rem; }
+.map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.lang-switch .btn { padding: .15rem .5rem; font-size: .78rem; font-weight: 700; }
+.consent-card { border-left: 4px solid var(--gold); }

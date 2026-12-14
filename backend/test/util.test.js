@@ -17,3 +17,12 @@ test('htmlToText menghapus tag', () => {
   assert.strictEqual(htmlToText('<b>A</b><p>B</p>'), 'A\n\nB');
   assert.strictEqual(escapeHtml('"&'), '&quot;&amp;');
 });
+
+test('i18n menerjemahkan kunci, pola, dan isian', () => {
+  const { makeT } = require('../src/i18n');
+  const en = makeT('en'); const id = makeT('id');
+  assert.strictEqual(en('Masuk'), 'Sign in');
+  assert.strictEqual(id('Masuk'), 'Masuk');
+  assert.strictEqual(en('Selamat datang, Aisyah!'), 'Welcome, Aisyah!');
+  assert.strictEqual(en('SIDE A · PERTANYAAN {n} DARI 6', { n: 3 }), 'SIDE A · QUESTION 3 OF 6');
+});

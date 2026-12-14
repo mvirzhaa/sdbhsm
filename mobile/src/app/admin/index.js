@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { C, Card, H2, Letter, Loading, Row, Screen } from '../../components/ui';
+import { t } from '../../lib/i18n';
 
 export default function AdminHome() {
   const { user, ready } = useAuth();
@@ -23,7 +24,7 @@ export default function AdminHome() {
   ];
   const menu = [
     ['people', 'Data Konseli', '/admin/konseli'], ['journal', 'Data Konseling', '/admin/konseling'],
-    ['chatbubble-ellipses', 'Testimoni', '/admin/testimoni'], ['checkbox', 'Jawaban Alternatif', '/admin/alternatif'],
+    ['chatbubble-ellipses', 'Testimoni', '/admin/testimoni'], ['checkbox', 'Jawaban Alternatif', '/admin/alternatif'], ['location', 'Sebaran Lokasi', '/admin/sebaran'],
   ];
   const max = Math.max(1, ...s.perQuestion.map((q) => q.side_a));
   return (
@@ -32,12 +33,12 @@ export default function AdminHome() {
         {stats.map((x) => (
           <View key={x[4]} style={st.stat}>
             <View style={[st.ico, { backgroundColor: x[1] }]}><Ionicons name={x[0]} size={20} color={x[2]} /></View>
-            <Text style={st.num}>{x[3]}</Text><Text style={st.lbl}>{x[4]}</Text>
+            <Text style={st.num}>{x[3]}</Text><Text style={st.lbl}>{t(x[4])}</Text>
           </View>
         ))}
       </View>
       <Card>
-        <H2>Jawaban per pertanyaan</H2>
+        <H2>{t('Jawaban per pertanyaan')}</H2>
         {s.perQuestion.map((q) => (
           <Row key={q.seq} style={{ marginBottom: 10 }}>
             <Letter seq={q.seq} letter={q.letter} size={26} />
@@ -49,11 +50,11 @@ export default function AdminHome() {
             <Text style={{ width: 70, textAlign: 'right', fontSize: 12, color: C.muted }}>{q.side_a}/{q.side_b}/{q.sadar}</Text>
           </Row>
         ))}
-        <Text style={{ fontSize: 12, color: C.muted }}>■ Side A  ■ Side B  ■ Jawaban "sadar"</Text>
+        <Text style={{ fontSize: 12, color: C.muted }}>{t('■ Side A  ■ Side B  ■ Jawaban "sadar"')}</Text>
       </Card>
       {menu.map((m) => (
         <Pressable key={m[2]} onPress={() => router.push(m[2])} style={st.menu}>
-          <Ionicons name={m[0]} size={22} color={C.navy} /><Text style={st.menuT}>{m[1]}</Text><Ionicons name="chevron-forward" size={20} color={C.muted} />
+          <Ionicons name={m[0]} size={22} color={C.navy} /><Text style={st.menuT}>{t(m[1])}</Text><Ionicons name="chevron-forward" size={20} color={C.muted} />
         </Pressable>
       ))}
     </Screen>

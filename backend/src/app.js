@@ -9,6 +9,7 @@ const config = require('./config');
 const db = require('./db');
 const { webLocals, verifyCsrf } = require('./lib/middleware');
 const { AppError } = require('./lib/util');
+const i18n = require('./i18n');
 
 const app = express();
 if (config.trustProxy) app.set('trust proxy', 1);
@@ -21,13 +22,14 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com'],
+      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com', 'https://*.tile.openstreetmap.org'],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com'],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
       styleSrcAttr: ["'unsafe-inline'"], // atribut style sederhana pada template
       fontSrc: ["'self'"],
       mediaSrc: ["'self'"],
+      connectSrc: ["'self'"],
       upgradeInsecureRequests: config.isProd ? [] : null,
     },
   },
@@ -53,6 +55,7 @@ const router = express.Router();
 
 router.use('/public', express.static(path.join(__dirname, '..', 'public'), { maxAge: config.isProd ? '7d' : 0 }));
 router.use('/uploads', express.static(path.join(__dirname, '..', 'public', 'uploads'), { maxAge: config.isProd ? '7d' : 0 }));
+router.use(i18n.middleware);
 router.get(['/favicon.ico', '/favicon.png'], (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'favicon.png')));
 
 // ---------------- REST API (mobile) ----------------
@@ -77,6 +80,7 @@ router.use(session({
 }));
 router.use(webLocals);
 router.use(verifyCsrf);
+router.use('/', express.json({ limit: '10kb' }), require('./routes/location'));
 router.use('/', require('./routes/web'));
 router.use('/admin', require('./routes/admin'));
 
@@ -91,13 +95,15 @@ app.use((err, req, res, next) => {
   if (status >= 500) console.error('[error]', err);
   const message = status >= 500 ? 'Terjadi kesalahan pada server' : err.message;
   if (req.originalUrl.startsWith(`${config.basePath}/api/`)) {
-    return res.status(status).json({ error: { message, details: err.details } });
+    const tt = req.t || ((x) => x);
+    const details = err.details ? Object.fromEntries(Object.entries(err.details).map(([k, v]) => [k, tt(v)])) : undefined;
+    return res.status(status).json({ error: { message: tt(message), details } });
   }
   res.status(status);
   try {
     res.locals.basePath = res.locals.basePath ?? config.basePath;
     res.locals.url = res.locals.url ?? ((p) => (p && typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') ? `${config.basePath}${p}` : p));
-    res.render('error', { title: 'Kesalahan', status, message });
+    res.render('error', { title: 'Kesalahan', status, message: (req.t || ((x) => x))(message) });
   } catch {
     res.type('text').send(`${status} - ${message}`);
   }

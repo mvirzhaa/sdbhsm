@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../lib/api';
+import { t } from '../../lib/i18n';
 import { C, s } from '../../components/ui';
 import { confirm, fmtDate, notify } from '../../lib/format';
 
@@ -19,7 +20,7 @@ export default function AdminTestimoni() {
       contentContainerStyle={{ padding: 16 }}
       data={d?.rows || []}
       keyExtractor={(r) => String(r.id)}
-      ListHeaderComponent={<Text style={{ color: C.muted, marginBottom: 8 }}>{d ? `${d.total} testimoni` : 'Memuat…'}</Text>}
+      ListHeaderComponent={<Text style={{ color: C.muted, marginBottom: 8 }}>{d ? t('{n} testimoni', { n: d.total }) : t('Memuat…')}</Text>}
       renderItem={({ item: r }) => (
         <View style={[s.card, { padding: 14, marginBottom: 10 }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>

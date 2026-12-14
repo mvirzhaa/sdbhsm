@@ -71,8 +71,9 @@ router.post('/logout', (req, res) => {
 // ---------------- Beranda konseli ----------------
 router.get('/dashboard', requireLogin, async (req, res) => {
   const progress = await counseling.progress(req.user.member_id);
-  const qs = await counseling.questions();
-  res.render('konseli/dashboard', { title: 'Beranda', progress, qs, about: content.ABOUT });
+  const qs = await counseling.questions(req.lang);
+  const location = await require('../services/location').getConsent(req.user.member_id);
+  res.render('konseli/dashboard', { title: 'Beranda', progress, qs, about: content.about(req.lang), location });
 });
 
 // ---------------- Side A ----------------
@@ -82,9 +83,9 @@ router.get('/konseling/side-a/:seq', requireLogin, async (req, res) => {
   const allowed = p.nextASeq || p.total;
   if (!(seq >= 1 && seq <= p.total)) return res.redirect('/konseling/side-a/1');
   if (seq > allowed) return res.redirect(`/konseling/side-a/${allowed}`);
-  const q = await counseling.questionBySeq(seq);
-  const title = await counseling.sideATitle(req.user.member_id, q);
-  const ans = (await counseling.answersOf(req.user.member_id)).find((a) => a.seq === seq);
+  const q = await counseling.questionBySeq(seq, req.lang);
+  const title = await counseling.sideATitle(req.user.member_id, q, req.lang);
+  const ans = (await counseling.answersOf(req.user.member_id, req.lang)).find((a) => a.seq === seq);
   const media = await counseling.media(q.question_id);
   res.render('konseli/side-a', { title: `Side A - ${q.letter}`, q, qTitle: title, progress: p, media, old: { answer: ans ? ans.answer_side_a : '' } });
 });
@@ -95,10 +96,10 @@ router.post('/konseling/side-a/:seq', requireLogin, async (req, res) => {
     const r = await counseling.saveSideA(req.user.member_id, seq, req.body.answer);
     res.redirect(r.nextSeq ? `/konseling/side-a/${r.nextSeq}` : '/konseling/evaluasi');
   } catch (e) {
-    const q = await counseling.questionBySeq(seq);
+    const q = await counseling.questionBySeq(seq, req.lang);
     const p = await counseling.progress(req.user.member_id);
     formError(res, 'konseli/side-a', e, {
-      title: `Side A - ${q.letter}`, q, qTitle: await counseling.sideATitle(req.user.member_id, q),
+      title: `Side A - ${q.letter}`, q, qTitle: await counseling.sideATitle(req.user.member_id, q, req.lang),
       progress: p, media: await counseling.media(q.question_id), old: { answer: req.body.answer },
     });
   }
@@ -109,9 +110,9 @@ router.get('/konseling/evaluasi', requireLogin, async (req, res) => {
   const p = await counseling.progress(req.user.member_id);
   if (!p.sideADone) { flash(req, 'info', 'Mulai permainan kartu terlebih dahulu.'); return res.redirect('/dashboard'); }
   if (!p.sideAComplete) return res.redirect(`/konseling/side-a/${p.nextASeq}`);
-  const answers = await counseling.answersOf(req.user.member_id);
+  const answers = await counseling.answersOf(req.user.member_id, req.lang);
   const a = Object.fromEntries(answers.map((x) => [x.seq, x.answer_side_a]));
-  res.render('konseli/evaluasi', { title: 'Evaluasi Side A', answers, blocks: content.sideAEvaluation(a), progress: p });
+  res.render('konseli/evaluasi', { title: 'Evaluasi Side A', answers, blocks: content.sideAEvaluation(a, req.lang), progress: p });
 });
 
 // ---------------- Side B ----------------
@@ -122,18 +123,18 @@ router.get('/konseling/side-b/:seq', requireLogin, async (req, res) => {
   const allowed = p.nextBSeq || p.total;
   if (!(seq >= 1 && seq <= p.total)) return res.redirect('/konseling/side-b/1');
   if (seq > allowed) return res.redirect(`/konseling/side-b/${allowed}`);
-  const q = await counseling.questionBySeq(seq);
-  const fb = req.query.lihat ? await counseling.sideBFeedback(req.user, seq) : null;
+  const q = await counseling.questionBySeq(seq, req.lang);
+  const fb = req.query.lihat ? await counseling.sideBFeedback(req.user, seq, req.lang) : null;
   res.render('konseli/side-b', { title: `Side B - ${q.letter}`, q, progress: p, feedback: fb, old: {} });
 });
 
 router.post('/konseling/side-b/:seq', requireLogin, async (req, res) => {
   const seq = Number(req.params.seq);
   try {
-    await counseling.answerSideB(req.user, seq, req.body.answer);
+    await counseling.answerSideB(req.user, seq, req.body.answer, req.lang);
     res.redirect(`/konseling/side-b/${seq}?lihat=1`);
   } catch (e) {
-    const q = await counseling.questionBySeq(seq);
+    const q = await counseling.questionBySeq(seq, req.lang);
     formError(res, 'konseli/side-b', e, {
       title: `Side B - ${q.letter}`, q, progress: await counseling.progress(req.user.member_id), feedback: null, old: { answer: req.body.answer },
     });
@@ -154,15 +155,15 @@ router.post('/konseling/ulang', requireLogin, async (req, res) => {
 // ---------------- Hasil konseling ----------------
 router.get('/konseling', requireLogin, async (req, res) => {
   const p = await counseling.progress(req.user.member_id);
-  const answers = await counseling.answersOf(req.user.member_id);
+  const answers = await counseling.answersOf(req.user.member_id, req.lang);
   res.render('konseli/hasil', {
     title: 'Hasil Konseling', progress: p, answers,
-    compare: content.COMPARE_NOTE, muhasabah: content.MUHASABAH, author: content.MUHASABAH_AUTHOR,
+    compare: content.compareNote(req.lang), muhasabah: content.muhasabah(req.lang), author: content.MUHASABAH_AUTHOR,
   });
 });
 
 // ---------------- Profil ----------------
-router.get('/profil', requireLogin, (req, res) => res.render('konseli/profil', { title: 'Akun Saya' }));
+router.get('/profil', requireLogin, async (req, res) => res.render('konseli/profil', { title: 'Akun Saya', location: await require('../services/location').getConsent(req.user.member_id) }));
 
 router.get('/profil/edit', requireLogin, (req, res) => res.render('konseli/profil-edit', { title: 'Ubah Profil', old: req.user }));
 

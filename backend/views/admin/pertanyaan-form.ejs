@@ -2,20 +2,27 @@
 <div class="panel panel-pad" style="max-width:860px">
   <form method="post" action="<%= basePath %>/admin/pertanyaan/<%= q.question_id %>/edit" novalidate>
     <input type="hidden" name="_csrf" value="<%= csrf %>">
-    <div class="mb-3"><label class="form-label" for="qt">Teks pertanyaan</label>
-      <input class="form-control <%= errors.question_text ? 'is-invalid' : '' %>" id="qt" name="question_text" value="<%= old.question_text || '' %>"><div class="invalid-feedback"><%= errors.question_text %></div></div>
-    <div class="mb-3"><label class="form-label" for="fm">Umpan balik jika jawaban sesuai jawaban alternatif</label>
-      <textarea class="form-control font-monospace small <%= errors.feedback_match ? 'is-invalid' : '' %>" id="fm" name="feedback_match" rows="3"><%= old.feedback_match || '' %></textarea><div class="invalid-feedback"><%= errors.feedback_match %></div></div>
-    <div class="mb-3"><label class="form-label" for="fr">Umpan balik jika jawaban perlu direnungkan</label>
-      <textarea class="form-control font-monospace small <%= errors.feedback_reflect ? 'is-invalid' : '' %>" id="fr" name="feedback_reflect" rows="5"><%= old.feedback_reflect || '' %></textarea><div class="invalid-feedback"><%= errors.feedback_reflect %></div>
-      <div class="form-text">Boleh memakai tag &lt;b&gt;, &lt;i&gt;, &lt;p&gt;. Isian otomatis: <code>{jawaban}</code>, <code>{nama}</code>.</div></div>
+    <div class="mb-3"><label class="form-label" for="qt"><%= t('Teks pertanyaan') %></label>
+      <input class="form-control <%= errors.question_text ? 'is-invalid' : '' %>" id="qt" name="question_text" value="<%= old.question_text || '' %>"><div class="invalid-feedback"><%= t(errors.question_text) %></div></div>
+    <div class="mb-3"><label class="form-label" for="fm"><%= t('Umpan balik jika jawaban sesuai jawaban alternatif') %></label>
+      <textarea class="form-control font-monospace small <%= errors.feedback_match ? 'is-invalid' : '' %>" id="fm" name="feedback_match" rows="3"><%= old.feedback_match || '' %></textarea><div class="invalid-feedback"><%= t(errors.feedback_match) %></div></div>
+    <div class="mb-3"><label class="form-label" for="fr"><%= t('Umpan balik jika jawaban perlu direnungkan') %></label>
+      <textarea class="form-control font-monospace small <%= errors.feedback_reflect ? 'is-invalid' : '' %>" id="fr" name="feedback_reflect" rows="5"><%= old.feedback_reflect || '' %></textarea><div class="invalid-feedback"><%= t(errors.feedback_reflect) %></div>
+      <div class="form-text"><%- t('Boleh memakai tag &lt;b&gt;, &lt;i&gt;, &lt;p&gt;. Isian otomatis: <code>{jawaban}</code>, <code>{nama}</code>.') %></div></div>
+    <h2 class="h6 fw-bold mt-4"><%= t('Versi bahasa Inggris') %> <span class="text-muted fw-normal"><%= t('(opsional; kosong = memakai teks Indonesia)') %></span></h2>
+    <div class="mb-3"><label class="form-label" for="qten"><%= t('Teks pertanyaan (EN)') %></label>
+      <input class="form-control" id="qten" name="question_text_en" value="<%= old.question_text_en || '' %>"></div>
+    <div class="mb-3"><label class="form-label" for="fmen"><%= t('Umpan balik jika sesuai (EN)') %></label>
+      <textarea class="form-control font-monospace small" id="fmen" name="feedback_match_en" rows="3"><%= old.feedback_match_en || '' %></textarea></div>
+    <div class="mb-3"><label class="form-label" for="fren"><%= t('Umpan balik jika perlu direnungkan (EN)') %></label>
+      <textarea class="form-control font-monospace small" id="fren" name="feedback_reflect_en" rows="5"><%= old.feedback_reflect_en || '' %></textarea></div>
     <div class="row g-3 mb-3">
-      <div class="col-md-4"><label class="form-label" for="mt">Media pendukung</label>
-        <select class="form-select" id="mt" name="reflect_media_type"><option value="">Tidak ada</option>
-          <% [['image','Gambar (URL)'],['youtube','YouTube (ID video)'],['video','Video MP4 (URL)']].forEach(function(o){ %><option value="<%= o[0] %>" <%= old.reflect_media_type === o[0] ? 'selected' : '' %>><%= o[1] %></option><% }) %></select></div>
-      <div class="col-md-8"><label class="form-label" for="mu">URL / ID media</label><input class="form-control" id="mu" name="reflect_media_url" value="<%= old.reflect_media_url || '' %>" placeholder="/uploads/img/... atau ID YouTube"></div>
+      <div class="col-md-4"><label class="form-label" for="mt"><%= t('Media pendukung') %></label>
+        <select class="form-select" id="mt" name="reflect_media_type"><option value=""><%= t('Tidak ada') %></option>
+          <% [['image','Gambar (URL)'],['youtube','YouTube (ID video)'],['video','Video MP4 (URL)']].forEach(function(o){ %><option value="<%= o[0] %>" <%= old.reflect_media_type === o[0] ? 'selected' : '' %>><%= t(o[1]) %></option><% }) %></select></div>
+      <div class="col-md-8"><label class="form-label" for="mu"><%= t('URL / ID media') %></label><input class="form-control" id="mu" name="reflect_media_url" value="<%= old.reflect_media_url || '' %>" placeholder="<%= t('/uploads/img/... atau ID YouTube') %>"></div>
     </div>
-    <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-save me-1"></i>Simpan</button><a class="btn btn-outline-secondary" href="<%= basePath %>/admin/pertanyaan">Batal</a></div>
+    <div class="d-flex gap-2"><button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= t('Simpan') %></button><a class="btn btn-outline-secondary" href="<%= basePath %>/admin/pertanyaan"><%= t('Batal') %></a></div>
   </form>
 </div>
 <%- include('../partials/admin-end') %>

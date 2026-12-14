@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, RefreshControl, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { t } from '../lib/i18n';
 
 export const C = {
   navy: '#1f3a68', navy2: '#2c4f8a', aku: '#4472c4', paper: '#f6f4ee', ink: '#1d2433', muted: '#667085',
@@ -55,7 +56,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       {loading ? <ActivityIndicator color={v.fg} /> : (
         <View style={s.btnRow}>
           {icon ? <Ionicons name={icon} size={small ? 16 : 18} color={v.fg} style={{ marginRight: 8 }} /> : null}
-          <Text style={[s.btnText, small && { fontSize: 14 }, { color: v.fg }]}>{title}</Text>
+          <Text style={[s.btnText, small && { fontSize: 14 }, { color: v.fg }]}>{typeof title === 'string' ? t(title) : title}</Text>
         </View>
       )}
     </Pressable>
@@ -125,7 +126,7 @@ export function Alert({ type = 'danger', children }) {
   return (
     <View style={[s.alert, { backgroundColor: m[0] }]}>
       <Ionicons name={m[2]} size={18} color={m[1]} style={{ marginRight: 8 }} />
-      <Text style={{ color: m[1], flex: 1 }}>{children}</Text>
+      <Text style={{ color: m[1], flex: 1 }}>{typeof children === 'string' ? t(children) : children}</Text>
     </View>
   );
 }

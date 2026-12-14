@@ -29,7 +29,7 @@ async function webLocals(req, res, next) {
     res.locals.basePath = config.basePath;
     res.locals.url = (p) => (p && typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') ? `${config.basePath}${p}` : p);
     res.locals.path = req.path;
-    res.locals.fmtDate = fmtDate;
+    res.locals.fmtDate = (d) => fmtDate(d, req.lang);
     res.locals.fullName = fullName;
     res.locals.letterColors = LETTER_COLORS;
     res.locals.errors = {};

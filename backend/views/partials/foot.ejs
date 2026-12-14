@@ -1,5 +1,6 @@
 <script src="<%= basePath %>/public/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <% if (typeof withChart !== 'undefined' && withChart) { %><script src="<%= basePath %>/public/vendor/chartjs/chart.umd.min.js"></script><% } %>
+<% if (typeof withMap !== 'undefined' && withMap) { %><script src="<%= basePath %>/public/vendor/leaflet/leaflet.js"></script><script src="<%= basePath %>/public/vendor/leaflet/leaflet.markercluster.js"></script><% } %>
 <script src="<%= basePath %>/public/js/app.js"></script>
 </body>
 </html>

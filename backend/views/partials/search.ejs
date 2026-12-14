@@ -2,6 +2,6 @@
 <form class="d-flex gap-2 flex-wrap" method="get" action="<%= url(action) %>">
   <div class="input-group" style="max-width:340px"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" name="q" value="<%= q %>" placeholder="<%= placeholder %>"></div>
   <%- typeof extraHtml !== 'undefined' ? extraHtml : '' %>
-  <button class="btn btn-outline-primary">Cari</button>
-  <% if (q) { %><a class="btn btn-link" href="<%= url(action) %>">Reset</a><% } %>
+  <button class="btn btn-outline-primary"><%= t('Cari') %></button>
+  <% if (q) { %><a class="btn btn-link" href="<%= url(action) %>"><%= t('Reset') %></a><% } %>
 </form>
