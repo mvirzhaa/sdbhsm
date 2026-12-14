@@ -137,7 +137,7 @@
     fetch(bp + '/public/vendor/geo/asia-tenggara.geojson').then(function (r) { return r.json(); }).then(function (g) {
       window.L.geoJSON(g, { style: function (f) { var id = f.properties.name === 'Indonesia'; return { color: '#9aa3b5', weight: 1, fillColor: id ? '#e8e2cf' : '#f1efe8', fillOpacity: 1 }; } }).addTo(map).bringToBack();
     }).catch(function () {});
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+    window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }).addTo(map);
     var colors = { web: '#1f3a68', android: '#70ad47', ios: '#ed7d31' };
     var group = window.L.markerClusterGroup ? window.L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 40 }) : window.L.featureGroup();
     var esc = function (v) { var d = document.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; };
