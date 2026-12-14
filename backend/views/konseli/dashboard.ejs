@@ -9,11 +9,11 @@
         <h1 class="mb-3">Bimbingan dan Konseling Islami</h1>
         <p class="lead mb-4">Kenali diri Anda melalui enam pertanyaan kartu SDBHSM. Jawab dengan jujur pada <b>Side A</b>, renungkan evaluasinya, lalu jawab kembali pada <b>Side B</b>.</p>
         <% var startUrl = !progress.sideAComplete ? '/konseling/side-a/' + (progress.nextASeq || 1) : !progress.sideBComplete ? (progress.sideBDone ? '/konseling/side-b/' + progress.nextBSeq : '/konseling/evaluasi') : '/konseling'; %>
-        <a href="<%= startUrl %>" class="btn btn-warning btn-lg fw-semibold px-4">
+        <a href="<%= url(startUrl) %>" class="btn btn-warning btn-lg fw-semibold px-4">
           <i class="bi bi-play-circle-fill me-2"></i><%= progress.sideADone === 0 ? 'Mulai Permainan Kartu' : progress.sideBComplete ? 'Lihat Hasil Konseling' : 'Lanjutkan Permainan' %>
         </a>
       </div>
-      <div class="col-lg-4 text-center d-none d-lg-block"><img src="/public/img/logo.png" class="hero-logo" alt="Kartu SDBHSM"></div>
+      <div class="col-lg-4 text-center d-none d-lg-block"><img src="<%= basePath %>/public/img/logo.png" class="hero-logo" alt="Kartu SDBHSM"></div>
     </div>
   </section>
 

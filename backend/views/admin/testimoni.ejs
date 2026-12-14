@@ -1,16 +1,16 @@
 <%- include('../partials/admin-start') %>
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
   <%- include('../partials/search', { action: '/admin/testimoni', q: q, placeholder: 'Cari nama atau isi testimoni…' }) %>
-  <a href="/admin/cetak/testimoni" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
+  <a href="<%= basePath %>/admin/cetak/testimoni" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
 </div>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
   <thead><tr><th>Nama</th><th>Testimoni</th><th>Tanggal</th><th class="text-end">Aksi</th></tr></thead>
   <tbody>
   <% data.rows.forEach(function(r){ %>
-    <tr><td class="fw-semibold text-nowrap"><a href="/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a></td><td><%= r.testimoni %></td><td class="small text-muted text-nowrap"><%= fmtDate(r.updated_at) %></td>
-      <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="/admin/testimoni/<%= r.member_id %>/edit"><i class="bi bi-pencil"></i></a>
-        <form class="d-inline" method="post" action="/admin/testimoni/<%= r.member_id %>/hapus" data-confirm="Hapus testimoni ini?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+    <tr><td class="fw-semibold text-nowrap"><a href="<%= basePath %>/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a></td><td><%= r.testimoni %></td><td class="small text-muted text-nowrap"><%= fmtDate(r.updated_at) %></td>
+      <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="<%= basePath %>/admin/testimoni/<%= r.member_id %>/edit"><i class="bi bi-pencil"></i></a>
+        <form class="d-inline" method="post" action="<%= basePath %>/admin/testimoni/<%= r.member_id %>/hapus" data-confirm="Hapus testimoni ini?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
   <% }) %>
   <% if (!data.rows.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Belum ada testimoni</td></tr><% } %>
   </tbody>

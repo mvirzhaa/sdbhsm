@@ -7,7 +7,7 @@
       <h2 class="page-title mb-1"><%= adminMode ? 'Masuk sebagai Admin' : 'Silakan Masuk' %></h2>
       <p class="text-muted mb-4"><%= adminMode ? 'Gunakan akun konselor/admin untuk mengelola data.' : 'Untuk memulai permainan kartu SDBHSM, masuk dengan akun Anda.' %></p>
       <%- include('../partials/flash') %>
-      <form method="post" action="<%= adminMode ? '/admin/login' : '/login' %>" novalidate>
+      <form method="post" action="<%= basePath %><%= adminMode ? '/admin/login' : '/login' %>" novalidate>
         <input type="hidden" name="_csrf" value="<%= csrf %>">
         <div class="mb-3">
           <label class="form-label" for="login">Username atau Email</label>
@@ -25,10 +25,10 @@
       <% if (!adminMode) { %>
       <div class="panel p-3 mt-4 d-flex align-items-center justify-content-between gap-3">
         <div class="small text-muted">Belum memiliki akun? Daftar gratis untuk mengikuti konseling.</div>
-        <a href="/register" class="btn btn-outline-primary btn-sm text-nowrap">Daftar</a>
+        <a href="<%= basePath %>/register" class="btn btn-outline-primary btn-sm text-nowrap">Daftar</a>
       </div>
       <% } else { %>
-      <p class="small text-muted mt-4 mb-0"><a href="/login"><i class="bi bi-arrow-left"></i> Kembali ke halaman konseli</a></p>
+      <p class="small text-muted mt-4 mb-0"><a href="<%= basePath %>/login"><i class="bi bi-arrow-left"></i> Kembali ke halaman konseli</a></p>
       <% } %>
     </div>
   </section>

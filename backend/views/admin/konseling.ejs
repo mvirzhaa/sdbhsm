@@ -1,7 +1,7 @@
 <%- include('../partials/admin-start') %>
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
   <%- include('../partials/search', { action: '/admin/konseling', q: q, placeholder: 'Cari nama, email, jawaban…' }) %>
-  <a href="/admin/cetak/konseling" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
+  <a href="<%= basePath %>/admin/cetak/konseling" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
 </div>
 <div class="table-wrap"><div class="table-responsive">
 <table class="table table-hover">
@@ -9,14 +9,14 @@
   <tbody>
   <% data.rows.forEach(function(r){ %>
     <tr>
-      <td><a class="fw-semibold" href="/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a><div class="small text-muted"><%= r.email %></div></td>
+      <td><a class="fw-semibold" href="<%= basePath %>/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a><div class="small text-muted"><%= r.email %></div></td>
       <td><span class="letter sm l<%= r.seq %>" title="<%= r.question_text %>"><%= r.letter %></span></td>
       <td><%= r.answer_side_a %></td><td class="small text-muted text-nowrap"><%= fmtDate(r.date_side_a) %></td>
       <td><%= r.answer_side_b || '-' %><% if (r.side_b_matched) { %> <i class="bi bi-check2-circle text-success" title="Sesuai jawaban alternatif"></i><% } %></td>
       <td class="small text-muted text-nowrap"><%= r.date_side_b ? fmtDate(r.date_side_b) : '-' %></td>
       <td class="text-end text-nowrap">
-        <a class="btn btn-sm btn-outline-secondary" href="/admin/konseling/<%= r.id %>/edit"><i class="bi bi-pencil"></i></a>
-        <form class="d-inline" method="post" action="/admin/konseling/<%= r.id %>/hapus" data-confirm="Hapus jawaban ini?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        <a class="btn btn-sm btn-outline-secondary" href="<%= basePath %>/admin/konseling/<%= r.id %>/edit"><i class="bi bi-pencil"></i></a>
+        <form class="d-inline" method="post" action="<%= basePath %>/admin/konseling/<%= r.id %>/hapus" data-confirm="Hapus jawaban ini?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
       </td>
     </tr>
   <% }) %>

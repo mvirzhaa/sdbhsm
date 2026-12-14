@@ -2,8 +2,8 @@
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
   <%- include('../partials/search', { action: '/admin/konseli', q: q, placeholder: 'Cari nama, email, kontak…', extraHtml: '<select name="role" class="form-select" style="width:auto"><option value="">Semua peran</option><option value="konseli"' + (role==='konseli'?' selected':'') + '>Konseli</option><option value="admin"' + (role==='admin'?' selected':'') + '>Admin</option></select>' }) %>
   <div class="d-flex gap-2">
-    <a href="/admin/cetak/konseli" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
-    <a href="/admin/konseli/tambah" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Tambah</a>
+    <a href="<%= basePath %>/admin/cetak/konseli" target="_blank" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Cetak</a>
+    <a href="<%= basePath %>/admin/konseli/tambah" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Tambah</a>
   </div>
 </div>
 <div class="table-wrap"><div class="table-responsive">
@@ -16,9 +16,9 @@
       <td><%= r.username %></td><td><%= r.email %></td><td><%= r.contact || '-' %></td>
       <td><span class="badge <%= r.role === 'admin' ? 'text-bg-warning' : 'text-bg-light border' %>"><%= r.role === 'admin' ? 'Admin' : 'Konseli' %></span></td>
       <td class="text-end text-nowrap">
-        <a class="btn btn-sm btn-outline-primary" href="/admin/konseli/<%= r.member_id %>" title="Lihat"><i class="bi bi-eye"></i></a>
-        <a class="btn btn-sm btn-outline-secondary" href="/admin/konseli/<%= r.member_id %>/edit" title="Ubah"><i class="bi bi-pencil"></i></a>
-        <form class="d-inline" method="post" action="/admin/konseli/<%= r.member_id %>/hapus" data-confirm="Hapus <%= r.firstname %>? Semua jawaban konseling & testimoninya ikut terhapus.">
+        <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/konseli/<%= r.member_id %>" title="Lihat"><i class="bi bi-eye"></i></a>
+        <a class="btn btn-sm btn-outline-secondary" href="<%= basePath %>/admin/konseli/<%= r.member_id %>/edit" title="Ubah"><i class="bi bi-pencil"></i></a>
+        <form class="d-inline" method="post" action="<%= basePath %>/admin/konseli/<%= r.member_id %>/hapus" data-confirm="Hapus <%= r.firstname %>? Semua jawaban konseling & testimoninya ikut terhapus.">
           <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger" title="Hapus"><i class="bi bi-trash"></i></button></form>
       </td>
     </tr>

@@ -18,11 +18,11 @@
 </div>
 <div class="row g-3">
   <div class="col-xl-7"><div class="table-wrap">
-    <div class="p-3 d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold m-0">Aktivitas konseling terbaru</h2><a class="small" href="/admin/konseling">Lihat semua</a></div>
+    <div class="p-3 d-flex justify-content-between align-items-center"><h2 class="h6 fw-bold m-0">Aktivitas konseling terbaru</h2><a class="small" href="<%= basePath %>/admin/konseling">Lihat semua</a></div>
     <table class="table table-hover">
       <thead><tr><th>Konseli</th><th>Side A</th><th>Side B</th><th>Terakhir</th></tr></thead>
       <tbody>
-      <% s.recent.forEach(function(r){ %><tr><td><a href="/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a></td><td><%= r.side_a_done %>/6</td><td><%= r.side_b_done %>/6</td><td class="small text-muted"><%= fmtDate(r.last_activity) %></td></tr><% }) %>
+      <% s.recent.forEach(function(r){ %><tr><td><a href="<%= basePath %>/admin/konseli/<%= r.member_id %>"><%= r.firstname %> <%= r.lastname %></a></td><td><%= r.side_a_done %>/6</td><td><%= r.side_b_done %>/6</td><td class="small text-muted"><%= fmtDate(r.last_activity) %></td></tr><% }) %>
       <% if (!s.recent.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Belum ada aktivitas</td></tr><% } %>
       </tbody>
     </table>
@@ -35,8 +35,8 @@
       <dt>Jawaban alternatif</dt><dd><%= s.alternatif %> kunci jawaban</dd>
     </dl>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-sm btn-outline-primary" href="/admin/konseli/tambah"><i class="bi bi-person-plus me-1"></i>Tambah konseli</a>
-      <a class="btn btn-sm btn-outline-primary" href="/admin/cetak/konseling" target="_blank"><i class="bi bi-printer me-1"></i>Cetak konseling</a>
+      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/konseli/tambah"><i class="bi bi-person-plus me-1"></i>Tambah konseli</a>
+      <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/cetak/konseling" target="_blank"><i class="bi bi-printer me-1"></i>Cetak konseling</a>
     </div>
   </div></div>
 </div>

@@ -1,10 +1,10 @@
 <%- include('../partials/admin-start') %>
 <div class="panel panel-pad" style="max-width:860px">
-  <form method="post" action="<%= mode === 'create' ? '/admin/konseli/tambah' : '/admin/konseli/' + k.member_id + '/edit' %>" novalidate>
+  <form method="post" action="<%= basePath %><%= mode === 'create' ? '/admin/konseli/tambah' : '/admin/konseli/' + k.member_id + '/edit' %>" novalidate>
     <input type="hidden" name="_csrf" value="<%= csrf %>">
     <%- include('../partials/profile-fields', { old: old, errors: errors, requirePassword: mode === 'create', showRole: true, showActive: mode === 'edit' }) %>
     <div class="d-flex gap-2 mt-4"><button class="btn btn-primary"><i class="bi bi-save me-1"></i>Simpan</button>
-      <a href="<%= mode === 'create' ? '/admin/konseli' : '/admin/konseli/' + k.member_id %>" class="btn btn-outline-secondary">Batal</a></div>
+      <a href="<%= basePath %><%= mode === 'create' ? '/admin/konseli' : '/admin/konseli/' + k.member_id %>" class="btn btn-outline-secondary">Batal</a></div>
   </form>
 </div>
 <%- include('../partials/admin-end') %>

@@ -12,7 +12,7 @@
       <% blocks.forEach(function(b){ %>
         <% if (b.type === 'heading') { %><h3><span class="letter sm l<%= b.seq %>"><%= b.letter %></span><%= b.text %></h3>
         <% } else if (b.type === 'text') { %><p><%- b.html %></p>
-        <% } else if (b.type === 'image') { %><figure class="text-center my-3"><img src="<%= b.url %>" alt="<%= b.caption %>" loading="lazy"><figcaption class="small text-muted mt-1"><%= b.caption %></figcaption></figure>
+        <% } else if (b.type === 'image') { %><figure class="text-center my-3"><img src="<%= url(b.url) %>" alt="<%= b.caption %>" loading="lazy"><figcaption class="small text-muted mt-1"><%= b.caption %></figcaption></figure>
         <% } else if (b.type === 'youtube') { %>
           <figure class="my-3"><div class="small text-muted mb-1"><i class="bi bi-youtube text-danger"></i> <%= b.caption %></div>
             <div class="ratio ratio-16x9 ratio-yt"><a href="https://www.youtube.com/watch?v=<%= b.id %>" class="yt-placeholder" data-yt="<%= b.id %>" style="background-image:url(https://i.ytimg.com/vi/<%= b.id %>/hqdefault.jpg)"><i class="bi bi-play-circle-fill" style="font-size:3.5rem"></i><span class="small">Putar video</span></a></div>
@@ -21,8 +21,8 @@
       <% }) %>
       <hr class="my-4">
       <div class="d-flex flex-wrap gap-2 justify-content-between">
-        <a href="/dashboard" class="btn btn-outline-primary"><i class="bi bi-house-door me-1"></i>Kembali</a>
-        <a href="/konseling/side-b/<%= progress.nextBSeq || 1 %>" class="btn btn-primary"><%= progress.sideBDone ? 'Lanjutkan Side B' : 'Lanjut ke Side B' %> <i class="bi bi-arrow-right ms-1"></i></a>
+        <a href="<%= basePath %>/dashboard" class="btn btn-outline-primary"><i class="bi bi-house-door me-1"></i>Kembali</a>
+        <a href="<%= basePath %>/konseling/side-b/<%= progress.nextBSeq || 1 %>" class="btn btn-primary"><%= progress.sideBDone ? 'Lanjutkan Side B' : 'Lanjut ke Side B' %> <i class="bi bi-arrow-right ms-1"></i></a>
       </div>
     </div>
   </div>

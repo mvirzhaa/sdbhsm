@@ -8,11 +8,14 @@ function required(name, fallback) {
 }
 
 const env = process.env.NODE_ENV || 'development';
+const rawBasePath = (process.env.BASE_PATH || '').trim().replace(/\/+$/, '');
+const basePath = rawBasePath && rawBasePath !== '/' ? (rawBasePath.startsWith('/') ? rawBasePath : `/${rawBasePath}`) : '';
 
 const config = {
   env,
   isProd: env === 'production',
   port: Number(process.env.PORT || 3000),
+  basePath,
   appName: process.env.APP_NAME || 'SDBHSM',
   databaseUrl: required('DATABASE_URL', env === 'production' ? undefined : 'postgres://sdbhsm:sdbhsm@localhost:5432/sdbhsm'),
   dbSsl: process.env.DB_SSL === 'true',

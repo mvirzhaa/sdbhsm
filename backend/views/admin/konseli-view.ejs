@@ -12,11 +12,11 @@
         <dt>Alamat</dt><dd><%= k.address || '-' %></dd><dt>Ayah</dt><dd><%= k.father || '-' %></dd><dt>Ibu</dt><dd><%= k.mother || '-' %></dd>
         <dt>Terdaftar</dt><dd><%= fmtDate(k.created_at) %></dd>
       </dl>
-      <div class="d-flex gap-2 mt-3"><a href="/admin/konseli/<%= k.member_id %>/edit" class="btn btn-primary btn-sm"><i class="bi bi-pencil me-1"></i>Ubah</a><a href="/admin/konseli" class="btn btn-outline-secondary btn-sm">Kembali</a></div>
+      <div class="d-flex gap-2 mt-3"><a href="<%= basePath %>/admin/konseli/<%= k.member_id %>/edit" class="btn btn-primary btn-sm"><i class="bi bi-pencil me-1"></i>Ubah</a><a href="<%= basePath %>/admin/konseli" class="btn btn-outline-secondary btn-sm">Kembali</a></div>
     </div>
     <div class="panel panel-pad">
       <h3 class="h6 fw-bold">Testimoni</h3>
-      <% if (testi) { %><p class="mb-2"><i class="bi bi-quote"></i> <%= testi.testimoni %></p><div class="small text-muted mb-2"><%= fmtDate(testi.updated_at) %></div><a class="btn btn-sm btn-outline-primary" href="/admin/testimoni/<%= k.member_id %>/edit">Ubah testimoni</a>
+      <% if (testi) { %><p class="mb-2"><i class="bi bi-quote"></i> <%= testi.testimoni %></p><div class="small text-muted mb-2"><%= fmtDate(testi.updated_at) %></div><a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/admin/testimoni/<%= k.member_id %>/edit">Ubah testimoni</a>
       <% } else { %><p class="text-muted small m-0">Belum menulis testimoni.</p><% } %>
     </div>
   </div>
@@ -29,7 +29,7 @@
         <td><span class="letter sm l<%= a.seq %> me-1"><%= a.letter %></span><span class="small"><%= a.question_text %></span></td>
         <td><%= a.answer_side_a %><div class="small text-muted"><%= fmtDate(a.date_side_a) %></div></td>
         <td><%= a.answer_side_b || '-' %><% if (a.side_b_matched) { %> <i class="bi bi-check2-circle text-success"></i><% } %><div class="small text-muted"><%= a.date_side_b ? fmtDate(a.date_side_b) : '' %></div></td>
-        <td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="/admin/konseling/<%= a.id %>/edit"><i class="bi bi-pencil"></i></a></td></tr><% }) %>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="<%= basePath %>/admin/konseling/<%= a.id %>/edit"><i class="bi bi-pencil"></i></a></td></tr><% }) %>
       <% if (!answers.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Belum mengikuti konseling</td></tr><% } %>
       </tbody></table></div>
   </div></div>

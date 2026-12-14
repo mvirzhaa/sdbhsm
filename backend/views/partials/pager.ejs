@@ -3,11 +3,11 @@
   <div class="text-muted small">Menampilkan <%= data.rows.length %> dari <%= data.total %> data · Halaman <%= data.page %>/<%= data.pages %></div>
   <% if (data.pages > 1) { %>
   <nav><ul class="pagination pagination-sm m-0">
-    <li class="page-item <%= data.page <= 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= base %>?page=<%= data.page - 1 %><%= extra %>">&laquo;</a></li>
+    <li class="page-item <%= data.page <= 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= url(base) %>?page=<%= data.page - 1 %><%= extra %>">&laquo;</a></li>
     <% for (var i = Math.max(1, data.page - 2); i <= Math.min(data.pages, data.page + 2); i++) { %>
-      <li class="page-item <%= i === data.page ? 'active' : '' %>"><a class="page-link" href="<%= base %>?page=<%= i %><%= extra %>"><%= i %></a></li>
+      <li class="page-item <%= i === data.page ? 'active' : '' %>"><a class="page-link" href="<%= url(base) %>?page=<%= i %><%= extra %>"><%= i %></a></li>
     <% } %>
-    <li class="page-item <%= data.page >= data.pages ? 'disabled' : '' %>"><a class="page-link" href="<%= base %>?page=<%= data.page + 1 %><%= extra %>">&raquo;</a></li>
+    <li class="page-item <%= data.page >= data.pages ? 'disabled' : '' %>"><a class="page-link" href="<%= url(base) %>?page=<%= data.page + 1 %><%= extra %>">&raquo;</a></li>
   </ul></nav>
   <% } %>
 </div>

@@ -7,7 +7,7 @@
     <div class="panel panel-pad">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <span class="side-tag side-b">SIDE B · PERTANYAAN <%= q.seq %> DARI 6</span>
-        <a class="small" href="/konseling/evaluasi"><i class="bi bi-journal-text"></i> Evaluasi Side A</a>
+        <a class="small" href="<%= basePath %>/konseling/evaluasi"><i class="bi bi-journal-text"></i> Evaluasi Side A</a>
       </div>
       <div class="qhead mb-4"><span class="letter lg l<%= q.seq %>"><%= q.letter %></span><h2><%= q.question_text %></h2></div>
       <% if (feedback) { %>
@@ -16,19 +16,19 @@
           <span class="badge rounded-pill ms-2 <%= feedback.matched ? 'badge-sadar' : 'badge-renung' %>"><i class="bi <%= feedback.matched ? 'bi-check2-circle' : 'bi-lightbulb' %> me-1"></i><%= feedback.matched ? 'Sadar' : 'Mari renungkan' %></span>
         </div>
         <div class="feedback <%= feedback.matched ? 'ok' : '' %> mb-3"><%- feedback.feedbackHtml %></div>
-        <% if (feedback.media && feedback.media.type === 'image') { %><figure class="text-center my-3"><img src="<%= feedback.media.url %>" class="img-fluid rounded border" alt="Ilustrasi"></figure><% } %>
+        <% if (feedback.media && feedback.media.type === 'image') { %><figure class="text-center my-3"><img src="<%= url(feedback.media.url) %>" class="img-fluid rounded border" alt="Ilustrasi"></figure><% } %>
         <% if (feedback.media && feedback.media.type === 'youtube') { %><div class="ratio ratio-16x9 ratio-yt my-3"><a href="https://www.youtube.com/watch?v=<%= feedback.media.url %>" class="yt-placeholder" data-yt="<%= feedback.media.url %>"><i class="bi bi-play-circle-fill" style="font-size:3.5rem"></i><span class="small">Putar video</span></a></div><% } %>
-        <% if (feedback.media && feedback.media.type === 'video') { %><video class="w-100 rounded my-3" controls preload="none" src="<%= feedback.media.url %>"></video><% } %>
+        <% if (feedback.media && feedback.media.type === 'video') { %><video class="w-100 rounded my-3" controls preload="none" src="<%= url(feedback.media.url) %>"></video><% } %>
         <div class="d-flex flex-wrap gap-2 justify-content-between mt-4">
-          <a href="/konseling/side-b/<%= q.seq %>" class="btn btn-outline-primary"><i class="bi bi-pencil me-1"></i>Ubah jawaban</a>
+          <a href="<%= basePath %>/konseling/side-b/<%= q.seq %>" class="btn btn-outline-primary"><i class="bi bi-pencil me-1"></i>Ubah jawaban</a>
           <% if (q.seq < 6) { %>
-            <a href="/konseling/side-b/<%= q.seq + 1 %>" class="btn btn-primary">Selanjutnya <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="<%= basePath %>/konseling/side-b/<%= q.seq + 1 %>" class="btn btn-primary">Selanjutnya <i class="bi bi-arrow-right ms-1"></i></a>
           <% } else { %>
-            <a href="/konseling" class="btn btn-success"><i class="bi bi-flag-fill me-1"></i>Selesai &amp; Lihat Hasil</a>
+            <a href="<%= basePath %>/konseling" class="btn btn-success"><i class="bi bi-flag-fill me-1"></i>Selesai &amp; Lihat Hasil</a>
           <% } %>
         </div>
       <% } else { %>
-        <form method="post" action="/konseling/side-b/<%= q.seq %>" novalidate>
+        <form method="post" action="<%= basePath %>/konseling/side-b/<%= q.seq %>" novalidate>
           <input type="hidden" name="_csrf" value="<%= csrf %>">
           <label class="form-label visually-hidden" for="answer">Jawaban</label>
           <input class="form-control form-control-lg <%= errors.answer ? 'is-invalid' : '' %>" id="answer" name="answer" placeholder="<%= q.question_text %>" value="<%= old.answer || '' %>" maxlength="500" required autofocus autocomplete="off">

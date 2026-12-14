@@ -1,7 +1,7 @@
 <%- include('../partials/head', { bodyClass: 'bg-white' }) %>
 <div class="print-page">
-  <div class="no-print mb-3 d-flex gap-2"><button class="btn btn-primary btn-sm" data-print><i class="bi bi-printer me-1"></i>Cetak / Simpan PDF</button><a class="btn btn-outline-secondary btn-sm" href="/admin">Kembali</a></div>
-  <div class="print-head"><img src="/public/img/logo.png" alt=""><div><h1 class="h4 m-0">SDBHSM – Bimbingan dan Konseling Islami</h1><div><%= title %></div></div></div>
+  <div class="no-print mb-3 d-flex gap-2"><button class="btn btn-primary btn-sm" data-print><i class="bi bi-printer me-1"></i>Cetak / Simpan PDF</button><a class="btn btn-outline-secondary btn-sm" href="<%= basePath %>/admin">Kembali</a></div>
+  <div class="print-head"><img src="<%= basePath %>/public/img/logo.png" alt=""><div><h1 class="h4 m-0">SDBHSM – Bimbingan dan Konseling Islami</h1><div><%= title %></div></div></div>
   <p class="small">Dicetak: <%= fmtDate(new Date()) %> oleh <%= fullName(printedBy) %> · Jumlah data: <%= rows.length %><% if (kind === 'konseling') { %> baris (<%= new Set(rows.map(function(r){return r.member_id})).size %> konseli)<% } %></p>
   <table class="print-table">
   <% if (kind === 'konseli') { %>
