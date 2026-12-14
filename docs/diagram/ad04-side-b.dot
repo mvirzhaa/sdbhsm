@@ -1,0 +1,47 @@
+digraph G { graph [fontname="Helvetica", rankdir=TB, nodesep=0.45, ranksep=0.42, newrank=true, splines=ortho, bgcolor=white, pad=0.3, label=<<B>AD-04 Menjawab Side B dan Umpan Balik</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=13]; edge [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.8];
+subgraph cluster_0 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr0 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Konseli</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.28, fixedsize=true];
+  a1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menekan "Lanjut ke Side B">, margin="0.18,0.08"];
+  a2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Mengetik jawaban<BR/>setelah merenung>, margin="0.18,0.08"];
+  a3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Membaca umpan balik<BR/>"Anda sadar…">, margin="0.18,0.08"];
+  a4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Membaca renungan<BR/>(+ gambar/video)>, margin="0.18,0.08"];
+  a5 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menekan "Selanjutnya">, margin="0.18,0.08"];
+  a6 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menekan "Selesai &amp;<BR/>Lihat Hasil">, margin="0.18,0.08"];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true, color=black];
+}
+subgraph cluster_1 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr1 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Sistem</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  d0 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Side A<BR/>lengkap?>, fontsize=12, margin="0.05"];
+  b1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Tampilkan pertanyaan n>, margin="0.18,0.08"];
+  b2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Bandingkan jawaban dengan<BR/>tabel alternative_answers<BR/>(tanpa beda huruf besar/kecil)>, margin="0.18,0.08"];
+  d1 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Cocok?>, fontsize=12, margin="0.05"];
+  b3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Simpan Side B,<BR/>side_b_matched = true>, margin="0.18,0.08"];
+  b4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Simpan Side B,<BR/>side_b_matched = false>, margin="0.18,0.08"];
+  d2 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<n &lt; 6?>, fontsize=12, margin="0.05"];
+  b5 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Arahkan ke Side A>, margin="0.18,0.08"];
+}
+{ rank=min; lanehdr0; lanehdr1; }
+lanehdr0 -> lanehdr1 [style=invis];
+lanehdr0 -> s [style=invis];
+lanehdr1 -> d0 [style=invis];
+s -> a1 [];
+a1 -> d0 [];
+d0 -> b1 [xlabel=<ya>];
+d0 -> b5 [xlabel=<tidak>];
+b1 -> a2 [];
+a2 -> b2 [];
+b2 -> d1 [];
+d1 -> b3 [xlabel=<ya>];
+d1 -> b4 [xlabel=<tidak>];
+b3 -> a3 [];
+b4 -> a4 [];
+a3 -> d2 [];
+a4 -> d2 [];
+d2 -> a5 [xlabel=<ya>];
+a5 -> b1 [xlabel=<n+1>, constraint=false];
+d2 -> a6 [xlabel=<tidak>];
+a6 -> e [];
+b5 -> e [];
+}

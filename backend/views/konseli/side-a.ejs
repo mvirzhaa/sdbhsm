@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container py-4">
+  <div class="qcard">
+    <%- include('../partials/steps', { current: q.seq, done: progress.sideADone }) %>
+    <%- include('../partials/flash') %>
+    <div class="panel panel-pad">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="side-tag side-a">SIDE A · PERTANYAAN <%= q.seq %> DARI 6</span>
+        <% if (q.seq > 1) { %><a class="small" href="/konseling/side-a/<%= q.seq - 1 %>"><i class="bi bi-arrow-left"></i> Sebelumnya</a><% } %>
+      </div>
+      <div class="qhead mb-4"><span class="letter lg l<%= q.seq %>"><%= q.letter %></span><h2><%= qTitle %></h2></div>
+      <% if (media && media.length) { media.filter(function(m){return m.media_type==='audio'}).forEach(function(m){ %>
+        <div class="mb-3"><div class="small text-muted mb-1"><i class="bi bi-volume-up"></i> Dengarkan pertanyaan</div><audio controls preload="none" src="<%= m.file_name %>" class="w-100"></audio></div>
+      <% }) } %>
+      <form method="post" action="/konseling/side-a/<%= q.seq %>" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="form-label visually-hidden" for="answer">Jawaban</label>
+        <input class="form-control form-control-lg <%= errors.answer ? 'is-invalid' : '' %>" id="answer" name="answer" placeholder="<%= q.question_text %>" value="<%= old.answer || '' %>" maxlength="500" required autofocus autocomplete="off">
+        <div class="invalid-feedback"><%= errors.answer %></div>
+        <div class="form-text mb-4">Jawablah dengan spontan, sesuai apa yang terlintas di pikiran Anda saat ini.</div>
+        <button class="btn btn-primary btn-lg w-100"><%= q.seq < 6 ? 'Jawab & Lanjut' : 'Jawab & Lihat Evaluasi' %> <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/foot') %>

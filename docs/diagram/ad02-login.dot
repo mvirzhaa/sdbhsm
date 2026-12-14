@@ -1,0 +1,39 @@
+digraph G { graph [fontname="Helvetica", rankdir=TB, nodesep=0.45, ranksep=0.42, newrank=true, splines=ortho, bgcolor=white, pad=0.3, label=<<B>AD-02 Login (Web &amp; Mobile)</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=13]; edge [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.8];
+subgraph cluster_0 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr0 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Konseli / Admin</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.28, fixedsize=true];
+  a1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Membuka aplikasi /<BR/>halaman Masuk>, margin="0.18,0.08"];
+  a2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Mengisi username/email<BR/>dan password>, margin="0.18,0.08"];
+  a3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Melihat pesan gagal>, margin="0.18,0.08"];
+  a4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Masuk ke Beranda<BR/>konseli>, margin="0.18,0.08"];
+  a5 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Masuk ke Dashboard<BR/>admin>, margin="0.18,0.08"];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true, color=black];
+}
+subgraph cluster_1 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr1 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Sistem</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  b0 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Percobaan<BR/>≤ 20 / 15 mnt?>, fontsize=12, margin="0.05"];
+  b1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Cari user berdasarkan<BR/>username ATAU email>, margin="0.18,0.08"];
+  d1 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Password<BR/>cocok &amp; aktif?>, fontsize=12, margin="0.05"];
+  b2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Buat sesi (web) atau<BR/>token JWT (mobile)>, margin="0.18,0.08"];
+  d2 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Peran?>, fontsize=12, margin="0.05"];
+}
+{ rank=min; lanehdr0; lanehdr1; }
+lanehdr0 -> lanehdr1 [style=invis];
+lanehdr0 -> s [style=invis];
+lanehdr1 -> b0 [style=invis];
+s -> a1 [];
+a1 -> a2 [];
+a2 -> b0 [];
+b0 -> b1 [xlabel=<ya>];
+b0 -> a3 [xlabel=<tidak>];
+b1 -> d1 [];
+d1 -> b2 [xlabel=<ya>];
+d1 -> a3 [xlabel=<tidak>];
+a3 -> a2 [constraint=false];
+b2 -> d2 [];
+d2 -> a4 [xlabel=<konseli>];
+d2 -> a5 [xlabel=<admin>];
+a4 -> e [];
+a5 -> e [];
+}

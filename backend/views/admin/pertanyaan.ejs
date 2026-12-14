@@ -1,0 +1,14 @@
+<%- include('../partials/admin-start') %>
+<p class="text-muted">Enam slogan kartu SDBHSM beserta teks umpan balik Side B. Gunakan <code>{jawaban}</code> dan <code>{nama}</code> sebagai isian otomatis.</p>
+<div class="row g-3">
+<% qs.forEach(function(q){ %>
+  <div class="col-lg-6"><div class="panel panel-pad h-100">
+    <div class="d-flex align-items-center gap-3 mb-3"><span class="letter l<%= q.seq %>"><%= q.letter %></span><h2 class="h6 fw-bold m-0 flex-grow-1"><%= q.question_text %></h2>
+      <a class="btn btn-sm btn-outline-secondary" href="/admin/pertanyaan/<%= q.question_id %>/edit"><i class="bi bi-pencil"></i> Ubah</a></div>
+    <div class="small"><div class="text-success fw-semibold mb-1"><i class="bi bi-check2-circle"></i> Jika jawaban sesuai</div><div class="feedback ok py-2 mb-3"><%- q.feedback_match %></div>
+      <div class="text-warning-emphasis fw-semibold mb-1"><i class="bi bi-lightbulb"></i> Jika perlu direnungkan</div><div class="feedback py-2"><%- q.feedback_reflect %></div>
+      <% if (q.reflect_media_url) { %><div class="mt-2 text-muted"><i class="bi bi-paperclip"></i> Media: <%= q.reflect_media_type %> – <%= q.reflect_media_url %></div><% } %></div>
+  </div></div>
+<% }) %>
+</div>
+<%- include('../partials/admin-end') %>

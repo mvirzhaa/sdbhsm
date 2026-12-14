@@ -1,0 +1,6 @@
+<%# params: current (1..6), done (jumlah selesai) %>
+<div class="steps" aria-label="Kemajuan">
+  <% ['S','D','B','H','S','M'].forEach(function(l, i){ var n=i+1; %>
+    <span class="s <%= n <= done ? 'done l' + n : '' %> <%= n === current ? 'now' : '' %>" title="Pertanyaan <%= n %>"><%= l %></span>
+  <% }) %>
+</div>

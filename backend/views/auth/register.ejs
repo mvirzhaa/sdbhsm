@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<div class="auth-wrap">
+  <%- include('../partials/auth-side') %>
+  <section class="auth-form">
+    <div class="auth-card" style="max-width:520px">
+      <div class="eyebrow">Pendaftaran</div>
+      <h2 class="page-title mb-1">Buat Akun Konseli</h2>
+      <p class="text-muted mb-4">Silakan isi lengkap formulir berikut.</p>
+      <%- include('../partials/flash') %>
+      <form method="post" action="/register" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="firstname">Nama depan <span class="text-danger">*</span></label>
+            <input class="form-control <%= errors.firstname ? 'is-invalid' : '' %>" id="firstname" name="firstname" value="<%= old.firstname || '' %>" required>
+            <div class="invalid-feedback"><%= errors.firstname %></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="lastname">Nama belakang <span class="text-danger">*</span></label>
+            <input class="form-control <%= errors.lastname ? 'is-invalid' : '' %>" id="lastname" name="lastname" value="<%= old.lastname || '' %>" required>
+            <div class="invalid-feedback"><%= errors.lastname %></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="username">Username <span class="text-danger">*</span></label>
+            <input class="form-control <%= errors.username ? 'is-invalid' : '' %>" id="username" name="username" value="<%= old.username || '' %>" autocomplete="username" required>
+            <div class="invalid-feedback"><%= errors.username %></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="contact">Kontak (HP/WA)</label>
+            <input class="form-control" id="contact" name="contact" value="<%= old.contact || '' %>" inputmode="tel">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="email">Email <span class="text-danger">*</span></label>
+            <input class="form-control <%= errors.email ? 'is-invalid' : '' %>" type="email" id="email" name="email" value="<%= old.email || '' %>" autocomplete="email" required>
+            <div class="invalid-feedback"><%= errors.email %></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="password">Password <span class="text-danger">*</span></label>
+            <div class="input-group has-validation">
+              <input class="form-control <%= errors.password ? 'is-invalid' : '' %>" type="password" id="password" name="password" autocomplete="new-password" minlength="6" required>
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+              <div class="invalid-feedback"><%= errors.password %></div>
+            </div>
+            <div class="form-text">Minimal 6 karakter.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label d-block">Jenis kelamin</label>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gL" value="L" <%= old.gender === 'L' ? 'checked' : '' %>><label class="form-check-label" for="gL">Laki-laki</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gP" value="P" <%= old.gender === 'P' ? 'checked' : '' %>><label class="form-check-label" for="gP">Perempuan</label></div>
+          </div>
+        </div>
+        <button class="btn btn-primary w-100 py-2 mt-4"><i class="bi bi-person-plus me-1"></i>Daftar</button>
+      </form>
+      <p class="text-center text-muted small mt-4 mb-0">Sudah memiliki akun? <a href="/login">Masuk di sini</a></p>
+    </div>
+  </section>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,17 @@
+digraph A { graph [fontname="Helvetica", rankdir=LR, nodesep=0.5, ranksep=0.9, bgcolor=white, pad=0.3, compound=true, label=<<B>Arsitektur Sistem SDBHSM v2</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, margin="0.2,0.1"]; edge [fontname="Helvetica", fontsize=11, color="#444444"];
+subgraph cluster_c { label=<<B>Klien</B>>; style="rounded,filled"; fillcolor="#f7f5ef"; color="#9aa3b5";
+  br [label=<<B>Browser</B><BR/><FONT POINT-SIZE="10">Konseli &amp; Admin<BR/>HTML + Bootstrap 5</FONT>>];
+  mob [label=<<B>Aplikasi Mobile</B><BR/><FONT POINT-SIZE="10">React Native (Expo SDK 58)<BR/>Android / iOS</FONT>>];
+}
+subgraph cluster_s { label=<<B>Server Aplikasi – Node.js 20+ / Express 5</B>>; style="rounded,filled"; fillcolor="#eef3fb"; color="#1f3a68";
+  web [label=<<B>Rute Web (EJS)</B><BR/><FONT POINT-SIZE="10">sesi + CSRF<BR/>/login /konseling /admin</FONT>>];
+  api [label=<<B>REST API /api/v1</B><BR/><FONT POINT-SIZE="10">JSON + JWT Bearer</FONT>>];
+  mw [label=<<B>Middleware</B><BR/><FONT POINT-SIZE="10">Helmet (CSP), rate limit,<BR/>otorisasi peran</FONT>>];
+  svc [label=<<B>Lapisan Layanan</B><BR/><FONT POINT-SIZE="10">users, counseling, testimonials,<BR/>alternatives, questions, stats</FONT>>];
+  st [label=<<B>Berkas Statis</B><BR/><FONT POINT-SIZE="10">/public, /uploads (gambar, audio)</FONT>>];
+}
+db [shape=cylinder, fillcolor="#fff3dc", color="#c9962b", label=<<B>PostgreSQL 14+</B><BR/><FONT POINT-SIZE="10">tabel, view, trigger,<BR/>tabel session</FONT>>];
+yt [label=<<B>YouTube</B><BR/><FONT POINT-SIZE="10">video evaluasi (embed)</FONT>>, style="rounded,dashed", color="#9aa3b5"];
+br -> web [xlabel="HTTPS"]; mob -> api [xlabel="HTTPS + JWT"]; web -> mw; api -> mw; mw -> svc; svc -> db [xlabel="pg (pool)"]; br -> st [style=dashed]; mob -> st [style=dashed]; br -> yt [style=dashed, constraint=false];
+}

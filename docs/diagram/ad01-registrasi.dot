@@ -1,0 +1,42 @@
+digraph G { graph [fontname="Helvetica", rankdir=TB, nodesep=0.45, ranksep=0.42, newrank=true, splines=ortho, bgcolor=white, pad=0.3, label=<<B>AD-01 Registrasi Akun</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=13]; edge [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.8];
+subgraph cluster_0 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr0 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Pengunjung</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.28, fixedsize=true];
+  a1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Membuka halaman Daftar>, margin="0.18,0.08"];
+  a2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Mengisi nama, username,<BR/>kontak, email, password,<BR/>jenis kelamin>, margin="0.18,0.08"];
+  a3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menekan tombol Daftar>, margin="0.18,0.08"];
+  a4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Memperbaiki isian>, margin="0.18,0.08"];
+  a5 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Melihat pesan berhasil<BR/>lalu login>, margin="0.18,0.08"];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true, color=black];
+}
+subgraph cluster_1 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr1 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Sistem</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  b1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menampilkan formulir<BR/>pendaftaran>, margin="0.18,0.08"];
+  b2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Memvalidasi data<BR/>(wajib, format email, password ≥ 6)>, margin="0.18,0.08"];
+  d1 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Valid?>, fontsize=12, margin="0.05"];
+  b3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Cek username/email<BR/>di tabel users>, margin="0.18,0.08"];
+  d2 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Sudah<BR/>terdaftar?>, fontsize=12, margin="0.05"];
+  b4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Hash password (bcrypt)<BR/>simpan user peran konseli>, margin="0.18,0.08"];
+  b5 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Tampilkan pesan<BR/>kesalahan per kolom>, margin="0.18,0.08"];
+}
+{ rank=min; lanehdr0; lanehdr1; }
+lanehdr0 -> lanehdr1 [style=invis];
+lanehdr0 -> s [style=invis];
+lanehdr1 -> b1 [style=invis];
+s -> a1 [];
+a1 -> b1 [];
+b1 -> a2 [];
+a2 -> a3 [];
+a3 -> b2 [];
+b2 -> d1 [];
+d1 -> b3 [xlabel=<ya>];
+d1 -> b5 [xlabel=<tidak>];
+b3 -> d2 [];
+d2 -> b4 [xlabel=<tidak>];
+d2 -> b5 [xlabel=<ya>];
+b5 -> a4 [];
+a4 -> a3 [constraint=false];
+b4 -> a5 [];
+a5 -> e [];
+}

@@ -1,0 +1,37 @@
+<%- include('../partials/admin-start') %>
+<div class="row g-3">
+  <div class="col-xl-5">
+    <div class="panel panel-pad mb-3">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="letter lg" style="background:var(--aku)"><%= k.firstname.charAt(0).toUpperCase() %></div>
+        <div><h2 class="h5 fw-bold m-0"><%= fullName(k) %></h2><div class="small text-muted">@<%= k.username %> · <%= k.role === 'admin' ? 'Admin' : 'Konseli' %><%= k.is_active ? '' : ' · nonaktif' %></div></div>
+      </div>
+      <dl class="dl-grid">
+        <dt>Email</dt><dd><%= k.email %></dd><dt>Kontak</dt><dd><%= k.contact || '-' %></dd>
+        <dt>Jenis kelamin</dt><dd><%= k.gender === 'L' ? 'Laki-laki' : k.gender === 'P' ? 'Perempuan' : '-' %></dd>
+        <dt>Alamat</dt><dd><%= k.address || '-' %></dd><dt>Ayah</dt><dd><%= k.father || '-' %></dd><dt>Ibu</dt><dd><%= k.mother || '-' %></dd>
+        <dt>Terdaftar</dt><dd><%= fmtDate(k.created_at) %></dd>
+      </dl>
+      <div class="d-flex gap-2 mt-3"><a href="/admin/konseli/<%= k.member_id %>/edit" class="btn btn-primary btn-sm"><i class="bi bi-pencil me-1"></i>Ubah</a><a href="/admin/konseli" class="btn btn-outline-secondary btn-sm">Kembali</a></div>
+    </div>
+    <div class="panel panel-pad">
+      <h3 class="h6 fw-bold">Testimoni</h3>
+      <% if (testi) { %><p class="mb-2"><i class="bi bi-quote"></i> <%= testi.testimoni %></p><div class="small text-muted mb-2"><%= fmtDate(testi.updated_at) %></div><a class="btn btn-sm btn-outline-primary" href="/admin/testimoni/<%= k.member_id %>/edit">Ubah testimoni</a>
+      <% } else { %><p class="text-muted small m-0">Belum menulis testimoni.</p><% } %>
+    </div>
+  </div>
+  <div class="col-xl-7"><div class="table-wrap">
+    <div class="p-3"><h3 class="h6 fw-bold m-0">Jawaban Konseling</h3></div>
+    <div class="table-responsive"><table class="table">
+      <thead><tr><th>Pertanyaan</th><th>Side A</th><th>Side B</th><th></th></tr></thead>
+      <tbody>
+      <% answers.forEach(function(a){ %><tr>
+        <td><span class="letter sm l<%= a.seq %> me-1"><%= a.letter %></span><span class="small"><%= a.question_text %></span></td>
+        <td><%= a.answer_side_a %><div class="small text-muted"><%= fmtDate(a.date_side_a) %></div></td>
+        <td><%= a.answer_side_b || '-' %><% if (a.side_b_matched) { %> <i class="bi bi-check2-circle text-success"></i><% } %><div class="small text-muted"><%= a.date_side_b ? fmtDate(a.date_side_b) : '' %></div></td>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="/admin/konseling/<%= a.id %>/edit"><i class="bi bi-pencil"></i></a></td></tr><% }) %>
+      <% if (!answers.length) { %><tr><td colspan="4" class="text-center text-muted py-4">Belum mengikuti konseling</td></tr><% } %>
+      </tbody></table></div>
+  </div></div>
+</div>
+<%- include('../partials/admin-end') %>

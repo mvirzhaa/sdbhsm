@@ -1,0 +1,20 @@
+<%- include('../partials/head', { bodyClass: 'bg-white' }) %>
+<div class="print-page">
+  <div class="no-print mb-3 d-flex gap-2"><button class="btn btn-primary btn-sm" data-print><i class="bi bi-printer me-1"></i>Cetak / Simpan PDF</button><a class="btn btn-outline-secondary btn-sm" href="/admin">Kembali</a></div>
+  <div class="print-head"><img src="/public/img/logo.png" alt=""><div><h1 class="h4 m-0">SDBHSM – Bimbingan dan Konseling Islami</h1><div><%= title %></div></div></div>
+  <p class="small">Dicetak: <%= fmtDate(new Date()) %> oleh <%= fullName(printedBy) %> · Jumlah data: <%= rows.length %><% if (kind === 'konseling') { %> baris (<%= new Set(rows.map(function(r){return r.member_id})).size %> konseli)<% } %></p>
+  <table class="print-table">
+  <% if (kind === 'konseli') { %>
+    <thead><tr><th>No</th><th>Nama</th><th>Username</th><th>Email</th><th>Kontak</th><th>L/P</th><th>Alamat</th><th>Terdaftar</th></tr></thead>
+    <tbody><% rows.forEach(function(r,i){ %><tr><td><%= i+1 %></td><td><%= r.firstname %> <%= r.lastname %></td><td><%= r.username %></td><td><%= r.email %></td><td><%= r.contact || '' %></td><td><%= r.gender || '' %></td><td><%= r.address || '' %></td><td><%= fmtDate(r.created_at) %></td></tr><% }) %></tbody>
+  <% } else if (kind === 'konseling') { %>
+    <thead><tr><th>No</th><th>Nama</th><th>Email</th><th>Pertanyaan</th><th>Jawaban Side A</th><th>Tanggal A</th><th>Jawaban Side B</th><th>Tanggal B</th></tr></thead>
+    <tbody><% rows.forEach(function(r,i){ %><tr><td><%= i+1 %></td><td><%= r.firstname %> <%= r.lastname %></td><td><%= r.email %></td><td><%= r.question_text %></td><td><%= r.answer_side_a %></td><td><%= fmtDate(r.date_side_a) %></td><td><%= r.answer_side_b || '' %><%= r.side_b_matched ? ' ✓' : '' %></td><td><%= r.date_side_b ? fmtDate(r.date_side_b) : '' %></td></tr><% }) %></tbody>
+  <% } else { %>
+    <thead><tr><th>No</th><th>Nama</th><th>Email</th><th>Testimoni</th><th>Tanggal</th></tr></thead>
+    <tbody><% rows.forEach(function(r,i){ %><tr><td><%= i+1 %></td><td><%= r.firstname %> <%= r.lastname %></td><td><%= r.email %></td><td><%= r.testimoni %></td><td><%= fmtDate(r.updated_at) %></td></tr><% }) %></tbody>
+  <% } %>
+  </table>
+  <% if (kind === 'konseling') { %><p class="small mt-2">✓ = jawaban Side B sesuai jawaban alternatif (sadar)</p><% } %>
+</div>
+<%- include('../partials/foot') %>

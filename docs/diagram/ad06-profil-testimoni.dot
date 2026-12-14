@@ -1,0 +1,33 @@
+digraph G { graph [fontname="Helvetica", rankdir=TB, nodesep=0.45, ranksep=0.42, newrank=true, splines=ortho, bgcolor=white, pad=0.3, label=<<B>AD-06 Mengelola Profil dan Testimoni</B>>, labelloc=t, fontsize=20, fontcolor="#1f3a68"];
+node [fontname="Helvetica", fontsize=13]; edge [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.8];
+subgraph cluster_0 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr0 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Konseli</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.28, fixedsize=true];
+  d0 [shape=diamond, style=filled, fillcolor="#fff3dc", color="#c9962b", label=<Menu?>, fontsize=12, margin="0.05"];
+  a1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Mengubah data profil<BR/>(password opsional)>, margin="0.18,0.08"];
+  a2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Menulis / mengubah<BR/>testimoni>, margin="0.18,0.08"];
+  a3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Melihat pesan berhasil>, margin="0.18,0.08"];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true, color=black];
+}
+subgraph cluster_1 { label=""; fontsize=15; style="filled"; fillcolor="#f7f5ef"; color="#9aa3b5"; penwidth=1.2;
+  lanehdr1 [shape=box, style="filled", fillcolor="#1f3a68", fontcolor=white, label=<<B>Sistem</B>>, width=2.8, height=0.35, fixedsize=false, color="#1f3a68"];
+  b1 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Validasi; cek username/email<BR/>unik (kecuali milik sendiri)>, margin="0.18,0.08"];
+  b2 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Update users;<BR/>hash password jika diisi>, margin="0.18,0.08"];
+  b3 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Validasi tidak kosong>, margin="0.18,0.08"];
+  b4 [shape=box, style="rounded,filled", fillcolor=white, color="#1f3a68", penwidth=1.3, label=<Upsert testimonials<BR/>(1 per konseli)>, margin="0.18,0.08"];
+}
+{ rank=min; lanehdr0; lanehdr1; }
+lanehdr0 -> lanehdr1 [style=invis];
+lanehdr0 -> s [style=invis];
+lanehdr1 -> b1 [style=invis];
+s -> d0 [];
+d0 -> a1 [xlabel=<Akun>];
+d0 -> a2 [xlabel=<Testimoni>];
+a1 -> b1 [];
+b1 -> b2 [];
+a2 -> b3 [];
+b3 -> b4 [];
+b2 -> a3 [];
+b4 -> a3 [];
+a3 -> e [];
+}

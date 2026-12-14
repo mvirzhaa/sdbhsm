@@ -1,0 +1,10 @@
+<div class="table-responsive">
+<table class="table table-striped align-middle compare-table">
+  <thead><tr><th style="width:44%">Pertanyaan</th><th>Jawaban Side A</th><th class="d-none d-md-table-cell">Tanggal</th></tr></thead>
+  <tbody>
+  <% answers.forEach(function(a){ %>
+    <tr><td><span class="letter sm l<%= a.seq %> me-2"><%= a.letter %></span><%= a.question_text %></td><td class="fw-semibold"><%= a.answer_side_a %></td><td class="d-none d-md-table-cell small text-muted"><%= fmtDate(a.date_side_a) %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>

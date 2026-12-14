@@ -1,0 +1,18 @@
+<%- include('head') %>
+<div class="mobile-adminbar"><span class="fw-bold"><i class="bi bi-grid me-2"></i>SDBHSM Admin</span><button class="btn btn-sm btn-outline-light" data-toggle-sidebar aria-label="Menu"><i class="bi bi-list"></i></button></div>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/public/img/logo.png" alt=""><div>SDBHSM<small>Panel Konselor / Admin</small></div></div>
+    <% [['dashboard','/admin','bi-speedometer2','Dashboard'],['konseli','/admin/konseli','bi-people','Konseli'],['konseling','/admin/konseling','bi-journal-text','Konseling'],['testimoni','/admin/testimoni','bi-chat-quote','Testimoni'],['alternatif','/admin/alternatif','bi-check2-square','Jawaban Alternatif'],['pertanyaan','/admin/pertanyaan','bi-card-text','Pertanyaan & Umpan Balik']].forEach(function(m){ %>
+      <a class="nav-item-a <%= menu === m[0] ? 'active' : '' %>" href="<%= m[1] %>"><i class="bi <%= m[2] %>"></i><%= m[3] %></a>
+    <% }) %>
+    <hr class="border-secondary">
+    <a class="nav-item-a" href="/dashboard"><i class="bi bi-box-arrow-up-right"></i>Halaman Konseli</a>
+    <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="nav-item-a w-100 border-0 bg-transparent text-start" style="display:flex;align-items:center;gap:.75rem;color:rgba(255,255,255,.75);padding:.6rem .8rem"><i class="bi bi-box-arrow-right"></i>Keluar</button></form>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-top">
+      <div><div class="eyebrow">Admin</div><h1 class="h3 page-title m-0"><%= title %></h1></div>
+      <div class="d-flex align-items-center gap-2 text-muted small"><i class="bi bi-person-badge"></i><%= fullName(user) %></div>
+    </div>
+    <%- include('flash') %>

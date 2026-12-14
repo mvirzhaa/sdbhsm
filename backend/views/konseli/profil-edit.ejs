@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container py-4">
+  <div class="mx-auto" style="max-width:760px">
+    <%- include('../partials/flash') %>
+    <div class="panel panel-pad">
+      <div class="eyebrow">Akun</div>
+      <h1 class="h3 page-title mb-4">Ubah Profil</h1>
+      <form method="post" action="/profil/edit" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <%- include('../partials/profile-fields', { old: old, errors: errors, requirePassword: false, showRole: false }) %>
+        <div class="d-flex gap-2 mt-4"><button class="btn btn-primary"><i class="bi bi-save me-1"></i>Simpan</button><a href="/profil" class="btn btn-outline-secondary">Batal</a></div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/foot') %>
